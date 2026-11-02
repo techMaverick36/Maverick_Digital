@@ -52,7 +52,7 @@ export default function CaseStudy() {
 							</nav>
 							<p className="chip mt-7">
 								<span className="chip-dot" aria-hidden="true" />
-								{p.sector} website, Uganda
+								{p.sector} website{p.location && `, ${p.location}`}
 							</p>
 							<h1 id="page-title" className="h-hero mt-5 max-w-4xl text-[2.6rem] text-white md:text-6xl">
 								{p.title}

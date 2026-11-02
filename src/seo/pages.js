@@ -33,7 +33,7 @@ export const homeMeta = {
 
 export const portfolioMeta = {
 	title: "Website Design Portfolio, Uganda",
-	description: `Websites we have designed and built for Ugandan businesses, including ${projects
+	description: `Websites we have designed and built for businesses in Uganda and beyond, including ${projects
 		.slice(0, 4)
 		.map((p) => p.title)
 		.join(", ")}. Every one is live.`,
@@ -50,7 +50,7 @@ export const guidesMeta = {
 
 export const caseStudyMeta = (p) => ({
 	title: `${p.title} Website Case Study`,
-	description: `${p.title}: ${p.delivered.charAt(0).toLowerCase()}${p.delivered.slice(1)}. See how ${SITE_NAME} designed and built this ${p.sector.toLowerCase()} website in Uganda.`,
+	description: `${p.title}: ${p.delivered.charAt(0).toLowerCase()}${p.delivered.slice(1)}. See how ${SITE_NAME} designed and built this ${p.sector.toLowerCase()} website${p.location ? ` in ${p.location}` : ""}.`,
 	path: `/work/${p.slug}`,
 	image: `/og/${p.slug}.jpg`,
 	type: "article",

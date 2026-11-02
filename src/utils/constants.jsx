@@ -159,41 +159,145 @@ export const techStack = [
 /* Each project also has a case study page at /work/<slug>.
    The brief and "built" lists are written from the project facts below; review them with each client.
    To show a Results section, add e.g. results: [{ value: "3x", label: "more enquiries", source: "Google Analytics, Jan to Jun 2026" }]
-   only with a real source. Never estimate. */
+   only with a real source. Never estimate.
+   location is shown on the case study ("Tourism website, Uganda"); leave it out when unknown. */
 export const projects = [
 	{
-		id: 1,
-		title: "Kainiu Investments Limited",
-		slug: "kainiu-investments",
-		sector: "Sales and distribution",
-		/* Case study page (/work/kainiu-investments) */
-		brief: "Kainiu needed its products and dealer information presented clearly online, so customers and partners could see what the company sells and how to buy from it.",
+		id: 10,
+		title: "Djamana Tours & Travels",
+		slug: "djamana-tours",
+		sector: "Tours and travel",
+		location: "Burkina Faso",
+		/* Case study page (/work/djamana-tours) */
+		brief: "Djamana Tours runs guided trips across West Africa from Ouagadougou. Travellers needed one place to compare destinations and tours, see what each trip costs, and start planning a private itinerary.",
 		built: [
-			"A redesigned company website with a clearer structure",
-			"A product gallery customers can browse on their phones",
-			"Dealer and contact details that are easy to find",
-			"Layouts that work on phones, tablets and desktops",
+			"Destination pages for Benin, Burkina Faso, Côte d'Ivoire, Ghana, Mali and Togo",
+			"Tour itineraries with length and starting price",
+			"Festival and blog pages",
+			"A custom trip planning route on every page",
 		],
 		/* What the site does for the client (shown instead of unsourced result figures) */
-		delivered: "Product gallery and dealer website",
+		delivered: "West Africa tours and trip planning",
+		category: "web",
+		tags: ["Web Design", "Development", "Travel"],
+		description:
+			"A tour company website for guided trips across six West African countries, with destination guides, itineraries, festivals and custom trip planning.",
+		image: "/djamana.webp",
+		thumb: "/thumbs/djamana.webp",
+		/* TODO: add duration and tech once confirmed */
+		stats: {},
+		link: "https://djamanatours.com/",
+	},
+	{
+		id: 11,
+		title: "Kaleef Kreations",
+		slug: "kaleef-kreations",
+		sector: "Home and Airbnb cleaning",
+		/* TODO: add location once confirmed (the live site does not state one) */
+		/* Case study page (/work/kaleef-kreations) */
+		brief: "Kaleef Kreations cleans homes and Airbnb rentals. Busy homeowners and hosts needed to see the services on offer and book a clean without a back-and-forth of calls.",
+		built: [
+			"Service pages for regular, deluxe, deep and Airbnb cleans",
+			"An appointment form that collects the address, home size and access details",
+			"Answers to common questions",
+			"Layouts that work on phones",
+		],
+		/* What the site does for the client (shown instead of unsourced result figures) */
+		delivered: "Online cleaning appointment booking",
 		category: "web",
 		tags: ["Web Design", "Development", "UI/UX"],
 		description:
-			"A redesign and development project for a sales company that needed a clearer, stronger online presence.",
-		image: "/kainiu.webp",
-		thumb: "/thumbs/kainiu.webp",
-		color: "from-[#1c4d87] to-[#162233]",
-		stats: {
-			duration: "3 months",
-			tech: "React, Node.js",
-		},
-		link: "https://www.kainiuinvestmentsltd.com/",
+			"A website for a home and Airbnb cleaning business, with a page for each type of clean and an online form to book an appointment.",
+		image: "/kaleef.webp",
+		thumb: "/thumbs/kaleef.webp",
+		/* TODO: add duration and tech once confirmed */
+		stats: {},
+		link: "https://kaleefkreations.com/",
+	},
+	{
+		id: 12,
+		title: "Uganda Equator",
+		slug: "uganda-equator",
+		sector: "Tourism",
+		location: "Uganda",
+		/* Case study page (/work/uganda-equator) */
+		brief: "The Equator crosses the Kampala–Masaka road at Kayabwe, and travellers stop there every day. The site needed to show what makes the line worth the stop and what visitors can do there and beyond.",
+		built: [
+			"Live time, daylight, next zero-shadow day and weather at the line",
+			"Pages on things to do at the Equator and other crossing points",
+			"Multi-day safari trips starting from the Equator",
+			"Contact and restaurant reservation routes",
+		],
+		/* What the site does for the client (shown instead of unsourced result figures) */
+		delivered: "Visitor guide with live Equator data",
+		category: "web",
+		tags: ["Web Design", "Development", "Travel"],
+		description:
+			"A visitor website for the Equator at Kayabwe, with live time, daylight and weather at the line, things to do and safari trips.",
+		image: "/ugandaequator.webp",
+		thumb: "/thumbs/ugandaequator.webp",
+		/* TODO: add duration and tech once confirmed */
+		stats: {},
+		link: "https://ugandaequator.com/",
+	},
+	{
+		id: 13,
+		title: "Love Nature Safari & Beyond",
+		slug: "love-nature",
+		sector: "Safari tours",
+		location: "Botswana",
+		/* Case study page (/work/love-nature) */
+		brief: "Love Nature plans safaris in Chobe, Moremi, Savuti, the Okavango Delta and Victoria Falls. Travellers needed to see each experience and send a safari request without waiting on email replies first.",
+		built: [
+			"A page for each safari experience",
+			"Guided tours, travel packages and transfer services",
+			"A safari planning form and booking forms for each experience",
+			"Answers to common questions",
+		],
+		/* What the site does for the client (shown instead of unsourced result figures) */
+		delivered: "Safari experiences with booking forms",
+		category: "web",
+		tags: ["Web Design", "Development", "Travel"],
+		description:
+			"A safari company website for trips across Botswana and Victoria Falls, with a page for each experience and forms to plan and book a safari.",
+		image: "/lovenature.webp",
+		thumb: "/thumbs/lovenature.webp",
+		/* TODO: add duration and tech once confirmed */
+		stats: {},
+		link: "https://habeebm26.sg-host.com/",
+	},
+	{
+		id: 14,
+		title: "Kalwizi Travel Agency",
+		slug: "kalwizi-travel",
+		sector: "Travel agency",
+		location: "Botswana",
+		/* Case study page (/work/kalwizi-travel) */
+		brief: "Kalwizi is a travel agency in Kasane, the gateway to Chobe. Visitors needed to see the safari experiences on offer and send a booking request with their dates in one go.",
+		built: [
+			"A page for each safari experience, from game drives to Victoria Falls",
+			"Accommodation, vehicle hire and trip planning services",
+			"A booking request form with travel date and preferred experiences",
+			"Answers to common questions",
+		],
+		/* What the site does for the client (shown instead of unsourced result figures) */
+		delivered: "Safari experiences with booking requests",
+		category: "web",
+		tags: ["Web Design", "Development", "Travel"],
+		description:
+			"A travel agency website for safaris from Kasane, Botswana, with a page for each experience and a booking request form.",
+		image: "/kalwizi.webp",
+		thumb: "/thumbs/kalwizi.webp",
+		/* TODO: add duration and tech once confirmed */
+		stats: {},
+		link: "https://habeebm29.sg-host.com/",
 	},
 	{
 		id: 2,
 		title: "JOPE Forwarders Limited",
 		slug: "jope-forwarders",
 		sector: "Clearing and forwarding",
+		location: "Uganda",
 		/* Case study page (/work/jope-forwarders) */
 		brief: "Businesses moving goods want to know quickly whether a forwarder handles their cargo and how to reach them. JOPE needed a site that explains its services plainly and makes getting in touch easy.",
 		built: [
@@ -216,39 +320,40 @@ export const projects = [
 		},
 		link: "https://www.jopeforwardersug.com/",
 	},
-	{
-		id: 4,
-		title: "Byoreko Holdings Limited",
-		slug: "byoreko-holdings",
-		sector: "Products and services",
-		/* Case study page (/work/byoreko-holdings) */
-		brief: "Byoreko needed a website that presents its products and services with confidence and gives visitors a clear reason to get in touch.",
-		built: [
-			"Products and services showcase pages",
-			"A consistent look across every page",
-			"Clear calls to contact the team",
-			"Layouts that work on phones and desktops",
-		],
-		/* What the site does for the client (shown instead of unsourced result figures) */
-		delivered: "Products and services showcase",
-		category: "web",
-		tags: ["Web Design", "UI/UX"],
-		description:
-			"A business website created to showcase products and services in a way that feels clear and confident.",
-		image: "/byoreko.webp",
-		thumb: "/thumbs/byoreko.webp",
-		color: "from-[#274f8d] to-[#1a2431]",
-		stats: {
-			duration: "4 weeks",
-			tech: "Figma, React, Tailwindcss",
-		},
-		link: "https://www.byorekoholdingsltd.com/",
-	},
+	// {
+	// 	id: 4,
+	// 	title: "Byoreko Holdings Limited",
+	// 	slug: "byoreko-holdings",
+	// 	sector: "Products and services",
+	// 	/* Case study page (/work/byoreko-holdings) */
+	// 	brief: "Byoreko needed a website that presents its products and services with confidence and gives visitors a clear reason to get in touch.",
+	// 	built: [
+	// 		"Products and services showcase pages",
+	// 		"A consistent look across every page",
+	// 		"Clear calls to contact the team",
+	// 		"Layouts that work on phones and desktops",
+	// 	],
+	// 	/* What the site does for the client (shown instead of unsourced result figures) */
+	// 	delivered: "Products and services showcase",
+	// 	category: "web",
+	// 	tags: ["Web Design", "UI/UX"],
+	// 	description:
+	// 		"A business website created to showcase products and services in a way that feels clear and confident.",
+	// 	image: "/byoreko.webp",
+	// 	thumb: "/thumbs/byoreko.webp",
+	// 	color: "from-[#274f8d] to-[#1a2431]",
+	// 	stats: {
+	// 		duration: "4 weeks",
+	// 		tech: "Figma, React, Tailwindcss",
+	// 	},
+	// 	link: "https://www.byorekoholdingsltd.com/",
+	// },
 	{
 		id: 9,
 		title: "Galaxy Pet Store",
 		slug: "galaxy-pet-store",
 		sector: "Retail and pet care",
+		location: "Uganda",
 		/* Case study page (/work/galaxy-pet-store) */
 		brief: "Galaxy Pet Store sells pet products and offers grooming and boarding in Kampala. Customers needed to browse products and book services online instead of calling the shop first.",
 		built: [
@@ -279,6 +384,7 @@ export const projects = [
 		title: "Acts of Love Empowerment Foundation",
 		slug: "acts-of-love-foundation",
 		sector: "Non-profit",
+		location: "Uganda",
 		/* Case study page (/work/acts-of-love-foundation) */
 		brief: "The foundation runs outreach and support programmes for people of all ages. It needed a website that tells its story and makes it simple for donors and partners to get involved.",
 		built: [
@@ -307,6 +413,7 @@ export const projects = [
 		title: "RAC Gadgets",
 		slug: "rac-gadgets",
 		sector: "Electronics sales and repair",
+		location: "Uganda",
 		/* Case study page (/work/rac-gadgets) */
 		brief: "RAC Gadgets sells gadgets and repairs devices. The business needed a website that shows its work on video and turns visitors into WhatsApp conversations.",
 		built: [
@@ -332,6 +439,7 @@ export const projects = [
 		title: "StudyInChinaNow",
 		slug: "studyinchinanow",
 		sector: "Education",
+		location: "Uganda",
 		/* Case study page (/work/studyinchinanow) */
 		brief: "StudyInChinaNow helps African students apply to accredited Chinese universities. Students needed one place to find scholarships, check the requirements and understand how to apply.",
 		built: [
@@ -359,6 +467,7 @@ export const projects = [
 		title: "High Flyer Trading Limited",
 		slug: "high-flyer-trading",
 		sector: "Home appliance retail",
+		location: "Uganda",
 		/* Case study page (/work/high-flyer-trading) */
 		brief: "High Flyer sells home appliances and needed an online catalogue its own team could keep up to date without calling a developer for every change.",
 		built: [
@@ -379,5 +488,34 @@ export const projects = [
 			tech: "React, Tailwind CSS, CMS",
 		},
 		link: "https://highflyertadingltd.com/",
+	},
+	{
+		id: 1,
+		title: "Kainiu Investments Limited",
+		slug: "kainiu-investments",
+		sector: "Sales and distribution",
+		location: "Uganda",
+		/* Case study page (/work/kainiu-investments) */
+		brief: "Kainiu needed its products and dealer information presented clearly online, so customers and partners could see what the company sells and how to buy from it.",
+		built: [
+			"A redesigned company website with a clearer structure",
+			"A product gallery customers can browse on their phones",
+			"Dealer and contact details that are easy to find",
+			"Layouts that work on phones, tablets and desktops",
+		],
+		/* What the site does for the client (shown instead of unsourced result figures) */
+		delivered: "Product gallery and dealer website",
+		category: "web",
+		tags: ["Web Design", "Development", "UI/UX"],
+		description:
+			"A redesign and development project for a sales company that needed a clearer, stronger online presence.",
+		image: "/kainiu.webp",
+		thumb: "/thumbs/kainiu.webp",
+		color: "from-[#1c4d87] to-[#162233]",
+		stats: {
+			duration: "3 months",
+			tech: "React, Node.js",
+		},
+		link: "https://www.kainiuinvestmentsltd.com/",
 	},
 ];

@@ -32,8 +32,8 @@ export default function PortfolioPage() {
 								Every project, <span className="hl">all live.</span>
 							</h1>
 							<p className="lede mt-5">
-								{projects.length} websites for Ugandan organisations, from forwarders and retailers to a foundation and a
-								scholarship platform. Open any of them and judge the work for yourself.
+								{projects.length} websites for organisations in Uganda and beyond, from tour operators and safari companies
+								to forwarders, retailers and a foundation. Open any of them and judge the work for yourself.
 							</p>
 						</div>
 					</div>
