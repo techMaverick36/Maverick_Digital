@@ -6,7 +6,7 @@ import { useReveal } from "../utils/useReveal";
 
 /* Featured, in this exact order (project ids from utils/constants):
    Acts of Love, Kainiu, High Flyer, JOPE, RAC Gadgets. */
-const FEATURED_IDS = [5, 1, 6, 2, 7];
+const FEATURED_IDS = [13, 14, 11, 12, 10];
 const featured = FEATURED_IDS.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
 
 /* What was delivered, as a light line of type. Unsourced result figures were removed

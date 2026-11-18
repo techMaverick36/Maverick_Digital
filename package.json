@@ -9,7 +9,8 @@
     "build": "vite build && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "check:pages": "node scripts/check-pages.mjs"
+    "check:pages": "node scripts/check-pages.mjs",
+    "google:token": "node scripts/google-token.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
