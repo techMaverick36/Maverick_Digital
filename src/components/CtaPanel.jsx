@@ -1,42 +1,29 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Phone } from "@phosphor-icons/react";
-import { BUSINESS, telHref } from "../utils/business";
+import FounderM from "./FounderM";
+import { BUSINESS, whatsappHref } from "../utils/business";
 import { bookHref } from "../utils/bookingEvents";
 
-/* Closing call to action for inner pages: book (with a topic preselected) or call. */
-const CtaPanel = ({
-	id = "next-title",
-	title = "Want your business to be",
-	highlight = "next?",
-	lede = "Book a free 30-minute consultation. No obligation.",
-	cta = "Book a free consultation",
-	topic,
-}) => (
-	<section aria-labelledby={id} className="px-5 pb-20 md:px-10">
-		<div
-			className="card mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 p-8 md:flex-row md:items-center md:p-10"
-			style={{ background: "var(--azure-tint)", borderColor: "transparent" }}
-		>
-			<div>
-				<h2 id={id} className="h-section text-3xl md:text-4xl">
-					{title} <span className="hl">{highlight}</span>
-				</h2>
-				<p className="lede mt-3">{lede}</p>
-			</div>
-			<div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-				<Link to={bookHref(topic)} className="btn btn-primary group">
-					{cta}
-					<span className="btn-disc" aria-hidden="true">
-						<ArrowUpRight size={17} weight="bold" />
-					</span>
-				</Link>
-				<a href={telHref()} className="btn btn-outline btn-plain">
-					<Phone size={18} weight="bold" aria-hidden="true" />
-					<span className="num">{BUSINESS.phones[0].display}</span>
-				</a>
-			</div>
-		</div>
-	</section>
-);
+const FIRST = BUSINESS.founder.split(" ")[0];
 
-export default CtaPanel;
+/* Last section of every inner page: book (with a topic preselected) or WhatsApp. The M stands on the blue contact strip. */
+export default function CtaPanel({ title, text = `30 minutes with ${FIRST}. You leave with a clear recommendation and an idea of the cost.`, topic, message = `Hello ${FIRST}, I would like to talk about a project.` }) {
+	return (
+		<section className="cta dark in" aria-labelledby="cta-title">
+			<div>
+				<h2 id="cta-title">{title}</h2>
+				<p className="sub">{text}</p>
+				<div className="actions">
+					<Link to={bookHref(topic)} className="btn">
+						Book a free call
+					</Link>
+					<a href={whatsappHref(message)} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
+						WhatsApp {FIRST}
+					</a>
+				</div>
+			</div>
+			<div className="mini-m">
+				<FounderM src="/martin-cutout-440.webp" width="440" height="550" loading="lazy" alt={`${BUSINESS.founder}, founder`} />
+			</div>
+		</section>
+	);
+}

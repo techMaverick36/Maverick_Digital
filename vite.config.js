@@ -51,5 +51,6 @@ export default defineConfig(({ command, mode }) => {
   if (command === 'serve') Object.assign(process.env, loadEnv(mode, process.cwd(), ''))
   return {
     plugins: [react(), tailwindcss(), apiRoutes()],
+    define: { __BUILD_YEAR__: new Date().getFullYear() },
   }
 })

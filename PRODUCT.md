@@ -32,22 +32,26 @@ A founder-led, partner-backed studio: Martin Ssemugabi (founder) leads every pro
 - Stack: React 19 + Vite + Tailwind v4 single-page app with React Router, hosted on Netlify (confirmed from response headers, 2026-10-08). Each public page gets prerendered <head> tags at build; the booking API in api/ runs as Netlify Functions (netlify/functions, routed by public/_redirects).
 - Services: Web Design & Development, Business IT & Tech Solutions, Branding & Identity Design, UI/UX Design. Social Media Management and Data Analysis are hidden for now (still in constants.jsx).
 - Pricing: starting price UGX 1,000,000 (confirmed). Package names, inclusions, and prices above the starting price are open decisions and must be confirmed by the owner.
-- Theme: dark only, StratEdge-style (owner decision 2026-09-28, after a light version read as dull): near-black base, rounded panels, white type, Maverick azure as the single accent. No theme toggle.
+- Theme: light, no toggle (owner decision 2026-12-24, replaces the dark-only choice of 2026-09-28): white and light grey sections, charcoal (#191c1f) for contrast, logo blue (#0b72e0) for brand shapes only. Main buttons are black on light and white on dark. Corners 2px. Headings Big Shoulders, body Commissioner. The owner does not want: dark blue pages, eyebrow pills, round buttons with arrows, large rounded corners, gradients, borders on cards, or hover effects for show.
 - Open: Google Business Profile URL, business hours, star rating, typical turnaround, payment terms.
 
 ## Brand Commitments
 
 - Name: Maverick Digital Hub. Brand colours are blue, white, and black (azure #1a8cf0). Logo (2026-12-24): the M of "Maverick" has a mouse pointer as its left leg; master files in `brand/`. Never set the M mark beside the full name, it reads as a double M.
 - Voice: warm, confident, plain English that sells outcomes to business owners without jargon; no exclamation marks, no hype words.
-- Standing direction (owner's choice, 2026-09-28): the lively corporate-services standard, at the craft level of the owner's references (Biztop, Creatix and Finoza consulting templates): deep colour fields alternating with light sections, real photography, floating proof cards over photos, pill buttons, a contact bar above the nav. Executed in Maverick's own blue, white and black; never copy the references' green and lime or their layouts one to one. A quiet, all-white document look was tried and rejected as boring. Executed since 2026-09-28 in the dark-only theme (see Theme): the light-section, contact-bar and photo-hero parts of this direction are superseded; its liveliness, rounded panels, pill buttons and floating proof cards stand.
+- Standing direction (owner approved the homepage preview, version 5, on 2026-12-24): a company site that is also a portfolio and an information site, with the right information visible at a glance. The M and V shapes from the logo carry the layout, with the founder standing inside the M. Only the founder appears as a person; no stock people on the home page. Every page is written into its HTML at build time so search engines and AI tools can read it. The work, case study, guide and service pages use the same style (2026-12-24).
+- Case study pages: only facts visible on the client's live site or confirmed by the owner. Notes and close-up crops are in `src/content/work.js`.
+- Guides: each one opens with a direct answer of 40 to 60 words, because search engines and AI tools quote it. Prices from other companies stay out until the owner confirms them.
+- Service pages for one kind of customer (online shops, tour companies) exist only where there are live client projects to show. No near-copies per town or industry: Google treats those as spam.
+- Link preview images are in `public/og/` (1200x630): one per project, guide and service.
 
 ## Evidence on Hand
 
 - Live client websites with screenshots in `public/` and `public/thumbs/`: Kainiu Investments, JOPE Forwarders, Byoreko Holdings, Galaxy Pet Store, Acts of Love Empowerment Foundation, RAC Gadgets, StudyInChinaNow, High Flyer Trading.
 - Project facts in `src/utils/constants.jsx`: duration, tech, and a `delivered` line (what the site does). Result percentages were removed on 2026-09-28 because they were unsourced and repeated (four projects claimed ~95% satisfaction). Only reinstate a result with its source and timeframe.
 - Three client testimonials in `src/utils/constants.jsx` (two attributed to the same name; owner to confirm).
-- Founder headshot `public/Martin2.jpeg`; 3D cartoon illustrations of the founder in `public/cartoons/`.
-- Mood photography supplied by the owner in `public/photos/` (from `public/Image1-4.jpg`; Image1 and Image2 are AI-generated and had a Gemini watermark, cropped out). Illustrative only: not photos of Maverick's own team or office.
+- Original founder portraits: `public/Martin2.jpeg` and `public/martin.jpeg`.
+- Stock photos, 3D cartoons and duplicate screenshots were removed on 2026-12-24 at the owner's request. They remain in the Git history.
 - One Google review exists (text and rating not provided).
 - Absent, must not be fabricated: client logos (several clients have none), photos of the founder at work, team photos, review counts or ratings, awards, registration details.
 

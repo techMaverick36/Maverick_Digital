@@ -1,8 +1,9 @@
 import { BUSINESS, formatUGX } from "../utils/business.js";
-import { projects } from "../utils/constants.jsx";
+import { projects, shortTitle } from "../utils/constants.jsx";
 import { FAQ } from "../utils/faq.js";
 import { guides } from "../content/guides.js";
 import { servicePages } from "../content/services.js";
+import { caseNotes } from "../content/work.js";
 
 /*
  * Titles, descriptions, preview images and structured data for every public page.
@@ -24,51 +25,65 @@ const crumbs = (site, items) => ({
 	itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${site}${path}` })),
 });
 
+/* A page that lists other pages, in the order shown */
+const itemList = (site, name, items) => ({
+	"@context": "https://schema.org",
+	"@type": "ItemList",
+	name,
+	itemListElement: items.map(([label, path], i) => ({ "@type": "ListItem", position: i + 1, name: label, url: `${site}${path}` })),
+});
+
+const upperFirst = (t) => t[0].toUpperCase() + t.slice(1);
+
 export const homeMeta = {
 	title: "Web Design Company in Kampala, Uganda",
-	description: `Web design company in Kampala. Professional websites, online shops and branding for Ugandan businesses, from ${formatUGX(BUSINESS.startingPrice)}. Book a free consultation.`,
+	description: `Web design company in Kampala. Professional websites, online shops and branding for Ugandan businesses, from ${formatUGX(BUSINESS.startingPrice)}. Book a free call.`,
 	path: "/",
 	faq: FAQ,
 };
 
 export const portfolioMeta = {
 	title: "Website Design Portfolio, Uganda",
-	description: `Websites we have designed and built for businesses in Uganda and beyond, including ${projects
-		.slice(0, 4)
-		.map((p) => p.title)
-		.join(", ")}. Every one is live.`,
+	description: `${projects.length} live websites designed and built in Kampala for safari companies, shops, a forwarder, a charity and more. See each project and what it took.`,
 	path: "/portfolio",
-	schema: (site) => [crumbs(site, [["Home", "/"], ["Our work", "/portfolio"]])],
+	schema: (site) => [
+		crumbs(site, [["Home", "/"], ["Work", "/portfolio"]]),
+		itemList(site, "Client websites", projects.map((p) => [`${upperFirst(caseNotes(p.slug).kind)} for ${shortTitle(p)}`, `/work/${p.slug}`])),
+	],
 };
 
 export const guidesMeta = {
 	title: "Website Guides for Ugandan Businesses",
-	description: "Plain-English guides for business owners in Uganda: what a website costs, signs your website is outdated, accepting Mobile Money, and how to prepare for a web designer.",
+	description: "Plain-English guides for business owners in Uganda: website prices, build times, .ug or .com, Google Maps, Mobile Money and what to prepare first.",
 	path: "/guides",
-	schema: (site) => [crumbs(site, [["Home", "/"], ["Guides", "/guides"]])],
+	schema: (site) => [crumbs(site, [["Home", "/"], ["Guides", "/guides"]]), itemList(site, "Guides", guides.map((g) => [g.title, `/guides/${g.slug}`]))],
 };
 
-export const caseStudyMeta = (p) => ({
-	title: `${p.title} Website Case Study`,
-	description: `${p.title}: ${p.delivered.charAt(0).toLowerCase()}${p.delivered.slice(1)}. See how ${SITE_NAME} designed and built this ${p.sector.toLowerCase()} website${p.location ? ` in ${p.location}` : ""}.`,
-	path: `/work/${p.slug}`,
-	image: `/og/${p.slug}.jpg`,
-	type: "article",
-	schema: (site) => [
-		crumbs(site, [["Home", "/"], ["Our work", "/portfolio"], [p.title, `/work/${p.slug}`]]),
-		{
-			"@context": "https://schema.org",
-			"@type": "CreativeWork",
-			name: `${p.title} website`,
-			description: p.description,
-			url: `${site}/work/${p.slug}`,
-			image: `${site}/og/${p.slug}.jpg`,
-			creator: { "@type": "Organization", name: SITE_NAME, url: site },
-			about: { "@type": "Organization", name: p.title, url: p.link },
-			keywords: p.tags.join(", "),
-		},
-	],
-});
+export const caseStudyMeta = (p) => {
+	const what = `${upperFirst(caseNotes(p.slug).kind)} for ${shortTitle(p)}`;
+	const credit = `${p.description} Designed and built by ${SITE_NAME}.`;
+	return {
+		title: what,
+		description: credit.length <= 160 ? credit : p.description, // search results cut off around 160 characters
+		path: `/work/${p.slug}`,
+		image: `/og/${p.slug}.jpg`,
+		type: "article",
+		schema: (site) => [
+			crumbs(site, [["Home", "/"], ["Work", "/portfolio"], [shortTitle(p), `/work/${p.slug}`]]),
+			{
+				"@context": "https://schema.org",
+				"@type": "CreativeWork",
+				name: what,
+				description: p.description,
+				url: `${site}/work/${p.slug}`,
+				image: `${site}/og/${p.slug}.jpg`,
+				creator: { "@id": `${site}/#business` },
+				about: { "@type": "Organization", name: p.title, url: p.link },
+				keywords: [p.sector, ...p.tags].join(", "),
+			},
+		],
+	};
+};
 
 export const guideMeta = (g) => ({
 	title: g.title,
@@ -76,7 +91,8 @@ export const guideMeta = (g) => ({
 	path: `/guides/${g.slug}`,
 	image: `/og/guide-${g.slug}.jpg`,
 	type: "article",
-	lastmod: g.date,
+	lastmod: g.updated ?? g.date,
+	faq: g.faqs,
 	schema: (site) => [
 		crumbs(site, [["Home", "/"], ["Guides", "/guides"], [g.title, `/guides/${g.slug}`]]),
 		{
@@ -85,11 +101,13 @@ export const guideMeta = (g) => ({
 			headline: g.title,
 			description: g.description,
 			datePublished: g.date,
-			dateModified: g.date,
+			dateModified: g.updated ?? g.date,
 			image: `${site}/og/guide-${g.slug}.jpg`,
 			mainEntityOfPage: `${site}/guides/${g.slug}`,
-			author: { "@type": "Person", name: BUSINESS.founder },
-			publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: `${site}/brand-mark.png` } },
+			abstract: g.answer,
+			author: { "@id": `${site}/#founder`, "@type": "Person", name: BUSINESS.founder, url: `${site}/#about` },
+			publisher: { "@id": `${site}/#business` },
+			...(g.sources ? { citation: g.sources.map((x) => x.url) } : {}),
 		},
 	],
 });
@@ -99,6 +117,7 @@ export const serviceMeta = (s) => ({
 	title: s.seoTitle,
 	description: s.seoDescription,
 	path: `/services/${s.slug}`,
+	image: `/og/service-${s.slug}.jpg`,
 	faq: s.faqs,
 	schema: (site) => [
 		crumbs(site, [["Home", "/"], [s.name, `/services/${s.slug}`]]),
@@ -144,7 +163,22 @@ const organization = (site, image) => ({
 	telephone: BUSINESS.phones[0].tel,
 	priceRange: `From ${formatUGX(BUSINESS.startingPrice)}`,
 	currenciesAccepted: BUSINESS.currency,
-	founder: { "@type": "Person", name: BUSINESS.founder },
+	founder: {
+		"@type": "Person",
+		"@id": `${site}/#founder`,
+		name: BUSINESS.founder,
+		jobTitle: "Founder and web designer",
+		image: `${site}/Martin2.webp`,
+		url: `${site}/#about`,
+		worksFor: { "@id": `${site}/#business` },
+	},
+	contactPoint: BUSINESS.phones.map((p) => ({ "@type": "ContactPoint", contactType: "sales", telephone: p.tel, areaServed: BUSINESS.countryCode, availableLanguage: "English" })),
+	hasOfferCatalog: {
+		"@type": "OfferCatalog",
+		name: "Services",
+		itemListElement: servicePages.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: `${site}/services/${s.slug}` } })),
+	},
+	...(BUSINESS.googlePlaceId ? { hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE_NAME)}&query_place_id=${BUSINESS.googlePlaceId}` } : {}),
 	address: {
 		"@type": "PostalAddress",
 		...(BUSINESS.address?.street ? { streetAddress: BUSINESS.address.street } : {}),
@@ -177,7 +211,7 @@ export function headFor(page, site) {
 
 	const jsonLd = [
 		{ id: "organization-schema", data: organization(site, `${site}${DEFAULT_IMAGE}`) },
-		{ id: "website-schema", data: { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: site } },
+		{ id: "website-schema", data: { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: site, inLanguage: "en", publisher: { "@id": `${site}/#business` } } },
 	];
 	if (page.faq?.length) {
 		jsonLd.push({
@@ -195,7 +229,7 @@ export function headFor(page, site) {
 		title,
 		meta: [
 			{ name: "description", content: page.description },
-			{ name: "robots", content: page.noindex ? "noindex, nofollow" : "index, follow" },
+			{ name: "robots", content: page.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1" },
 			{ property: "og:type", content: page.type ?? "website" },
 			{ property: "og:site_name", content: SITE_NAME },
 			{ property: "og:locale", content: "en_UG" },

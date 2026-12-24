@@ -1,0 +1,352 @@
+/* Sections used on the home page and on inner pages (<main class="site">). */
+
+@layer components {
+	.site {
+		h2 {
+			font-size: clamp(2.5rem, 5vw, 4.4rem);
+			line-height: 0.94;
+		}
+
+		h2 span {
+			display: block;
+			padding-left: 0.95em;
+		}
+
+		.in {
+			padding-inline: var(--side);
+		}
+
+		.sec {
+			padding-block: clamp(64px, 8vw, 124px);
+		}
+
+		.grey {
+			background: var(--grey);
+		}
+
+		.dark {
+			background: var(--char);
+			color: #ffffff;
+		}
+
+		.sub {
+			color: var(--text-2);
+		}
+
+		.dark .sub {
+			color: var(--on-dark);
+		}
+
+		.two {
+			display: grid;
+			grid-template-columns: 7fr 5fr;
+			align-items: end;
+			gap: 18px 56px;
+		}
+
+		.two p {
+			max-width: 46ch;
+		}
+
+		.text-link {
+			padding-block: 8px;
+			font-weight: 650;
+			text-decoration: underline;
+		}
+
+		.btn-white {
+			background: #ffffff;
+			color: var(--char);
+		}
+
+		.stats {
+			display: grid;
+			grid-template-columns: repeat(4, auto);
+			justify-content: space-between;
+			gap: 28px 40px;
+			padding-block: clamp(44px, 5vw, 72px) clamp(52px, 6vw, 84px);
+		}
+
+		.stats div {
+			display: flex;
+			flex-direction: column-reverse;
+			justify-content: flex-end;
+			gap: 8px;
+		}
+
+		.stats dd {
+			font: 800 clamp(2.3rem, 3.7vw, 3.5rem) / 1 var(--head);
+			white-space: nowrap;
+		}
+
+		.stats dt {
+			max-width: 26ch;
+			color: var(--on-dark);
+			font-size: 16px;
+		}
+
+		/* ── All projects ── */
+
+		.projects {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 34px 14px;
+			margin-top: clamp(32px, 4vw, 56px);
+		}
+
+		.projects a {
+			display: block;
+		}
+
+		.projects h3 {
+			margin-top: 14px;
+			font-size: 1.5rem;
+		}
+
+		.projects a:hover h3 {
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+		}
+
+		.projects p {
+			margin-top: 5px;
+			font-size: 16px;
+			line-height: 1.4;
+		}
+
+		.pic {
+			aspect-ratio: 1.86;
+			overflow: hidden;
+			border-radius: 2px;
+			background: #ffffff;
+		}
+
+		.pic img {
+			width: 101.5%;
+			max-width: none;
+			height: 114%;
+			object-fit: cover;
+			object-position: left top;
+		}
+
+		.wipe {
+			--x: 50%;
+			container-type: inline-size;
+			position: relative;
+			aspect-ratio: 1600 / 768;
+			margin-right: calc(var(--side) * -1);
+			overflow: hidden;
+			background: #ffffff;
+		}
+
+		.wipe :is(img, svg) {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: var(--full, 100cqw);
+			max-width: none;
+			height: auto;
+		}
+
+		.clip {
+			position: absolute;
+			inset: 0 auto 0 0;
+			width: var(--x);
+			overflow: hidden;
+		}
+
+		.wipe input {
+			position: absolute;
+			inset: 0;
+			z-index: 3;
+			width: 100%;
+			height: 100%;
+			margin: 0;
+			opacity: 0;
+			cursor: ew-resize;
+			touch-action: pan-y;
+		}
+
+		.grip {
+			position: absolute;
+			inset: 0 auto 0 var(--x);
+			z-index: 2;
+			width: 4px;
+			margin-left: -2px;
+			background: var(--blue);
+		}
+
+		.grip::after {
+			content: "Drag";
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			padding: 12px 14px;
+			border-radius: 2px;
+			background: var(--blue);
+			color: #ffffff;
+			font-size: 16px;
+			font-weight: 650;
+			translate: -50% -50%;
+		}
+
+		.wipe input:focus-visible + .grip {
+			outline: 3px solid #ffffff;
+			outline-offset: 2px;
+		}
+
+		.steps {
+			display: grid;
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+			gap: 28px 26px;
+			margin-top: clamp(44px, 5vw, 76px);
+		}
+
+		.steps li > span {
+			display: block;
+			margin-bottom: 12px;
+			color: #5aa9f7;
+			font: 800 3.4rem/1 var(--head);
+		}
+
+		.steps h3 {
+			font-size: 1.8rem;
+		}
+
+		.steps p {
+			margin-top: 9px;
+			font-size: 16px;
+			line-height: 1.5;
+		}
+
+		/* ── Questions and guides ── */
+
+		.qa {
+			display: grid;
+			grid-template-columns: 7fr 5fr;
+			align-items: start;
+			gap: clamp(40px, 6vw, 96px);
+		}
+
+		.qa h2 {
+			margin-bottom: 32px;
+		}
+
+		details {
+			margin-bottom: 6px;
+			border-radius: 2px;
+			background: #ffffff;
+		}
+
+		summary {
+			display: flex;
+			justify-content: space-between;
+			gap: 20px;
+			padding: 18px 22px;
+			font-weight: 650;
+			list-style: none;
+			cursor: pointer;
+		}
+
+		summary::-webkit-details-marker {
+			display: none;
+		}
+
+		summary::after {
+			content: "Show";
+			color: var(--blue-dark);
+			font-size: 16px;
+			font-weight: 500;
+		}
+
+		[open] summary::after {
+			content: "Hide";
+		}
+
+		details p {
+			max-width: 62ch;
+			padding: 0 22px 22px;
+		}
+
+		.guide-list li {
+			margin-bottom: 26px;
+		}
+
+		.guide-list h3 {
+			font-size: 1.75rem;
+			line-height: 0.98;
+		}
+
+		.guide-list a:hover {
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+		}
+
+		.guide-list p {
+			margin-top: 6px;
+		}
+	}
+
+	@media (max-width: 1000px) {
+		.site {
+			.two,
+			.qa {
+				grid-template-columns: minmax(0, 1fr);
+			}
+
+			.stats {
+				grid-template-columns: 1fr 1fr;
+				justify-content: stretch;
+			}
+
+			.projects,
+			.steps {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+
+			.wipe {
+				margin-inline: calc(var(--side) * -1);
+			}
+		}
+	}
+
+	@media (max-width: 640px) {
+		.site {
+			.sec {
+				padding-block: 52px;
+			}
+
+			.stats {
+				gap: 26px 18px;
+			}
+
+			.stats dd {
+				font-size: 1.8rem;
+			}
+
+			/* the five projects in the panels are already on screen, so start with four others */
+			.projects {
+				grid-template-columns: 1fr 1fr;
+				gap: 26px 12px;
+			}
+
+			.projects h3 {
+				font-size: 1.3rem;
+			}
+
+			.projects .built {
+				display: none;
+			}
+
+			.wipe {
+				--full: 156cqw;
+				aspect-ratio: 1.35;
+			}
+
+			.steps {
+				grid-template-columns: 1fr 1fr;
+				gap: 22px 18px;
+			}
+		}
+	}
+}

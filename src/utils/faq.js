@@ -1,33 +1,31 @@
-import { BUSINESS, formatUGX } from "./business";
+import { BUSINESS, formatUGX } from "./business.js";
 
-/* Plain-text answers: rendered on the page and reused for Google's FAQ structured data. */
+/* Plain-text answers: rendered on the home page and reused for Google's FAQ structured data. */
+const FIRST = BUSINESS.founder.split(" ")[0];
+
 export const FAQ = [
 	{
 		q: "How much does a website cost in Uganda?",
-		a: `Our websites start from ${formatUGX(BUSINESS.startingPrice)}. The final fee depends on the number of pages, the features you need and whether you also need branding. You get a written quote after the free consultation, before any work begins. Remember to budget for yearly costs too: your domain name, hosting and, if you want it, maintenance.`,
+		a: `Maverick websites start from ${formatUGX(BUSINESS.startingPrice)}. The final fee depends on the number of pages, the features you need and whether you also need branding. You get a written quote before any work begins.`,
 	},
 	{
 		q: "How long does it take?",
-		a: "It depends on the scope. Our past projects have taken between two weeks and three months. We agree a timeline with you before we start.",
+		a: "It depends on the scope. Past projects have taken between two weeks and three months. The timeline is agreed with you before work starts.",
 	},
 	{
-		q: "What happens during the free consultation?",
-		a: `A 30-minute call or meeting with ${BUSINESS.founder}. We talk about your business, your goals and your budget, and recommend what makes sense for you. There is no obligation.`,
-	},
-	{
-		q: "Who will work on my project?",
-		a: `${BUSINESS.founder} leads every project personally, from the first call to launch. On larger builds he brings in trusted partner developers and designers, and he stays your single point of contact throughout.`,
+		q: "What happens on the free call?",
+		a: `A 30-minute call or meeting with ${FIRST} about your business, goals and budget, followed by a recommendation. There is no obligation.`,
 	},
 	{
 		q: "Do I need my content and photos ready?",
-		a: "No. We tell you exactly what to prepare and help you shape the text for your pages as we go.",
+		a: `No. ${FIRST} tells you exactly what to prepare and helps shape the text for your pages.`,
 	},
 	{
 		q: "Can I update the website myself?",
-		a: "Yes, where you need to. We can build your site with a simple content editor and show you how to use it.",
+		a: "Yes, where you need to. Your site can include a simple content editor, and you are shown how to use it.",
 	},
 	{
 		q: `Do you work with businesses outside ${BUSINESS.city}?`,
-		a: "Yes. We work with clients across Uganda and beyond, over the phone, WhatsApp and Google Meet.",
+		a: "Yes. Clients are across Uganda and beyond, over the phone, WhatsApp and Google Meet.",
 	},
 ];

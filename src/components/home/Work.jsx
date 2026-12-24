@@ -1,0 +1,32 @@
+import { useRef, useState } from "react";
+import ProjectTile from "../ProjectTile";
+import { homeProjects } from "../../utils/constants";
+
+/* Every client website. Phones start with four; the button shows the rest. */
+export default function Work() {
+	const [all, setAll] = useState(false);
+	const list = useRef(null);
+	const showAll = () => {
+		setAll(true);
+		requestAnimationFrame(() => list.current?.querySelector("a")?.focus());
+	};
+
+	return (
+		<section className="sec in grey" id="work" aria-labelledby="work-title">
+			<div className="two">
+				<h2 id="work-title">{homeProjects.length} client websites</h2>
+				<p className="sub">Find a business like yours and see what was built for it.</p>
+			</div>
+			<ul className="projects" ref={list} data-all={all}>
+				{homeProjects.map((p) => (
+					<ProjectTile key={p.id} project={p} />
+				))}
+			</ul>
+			{!all && (
+				<button type="button" className="btn btn-white more" onClick={showAll}>
+					Show all {homeProjects.length} websites
+				</button>
+			)}
+		</section>
+	);
+}

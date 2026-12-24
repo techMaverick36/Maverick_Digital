@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, CalendarPlus, Check, CircleNotch, Envelope, Phone, WhatsappLogo } from "@phosphor-icons/react";
-import { Section, SectionHead } from "./Section";
-import { BUSINESS, mailHref, telHref, whatsappHref } from "../utils/business";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { CalendarPlus, Check, CircleNotch, WhatsappLogo } from "@phosphor-icons/react";
+import { BUSINESS, whatsappHref } from "../utils/business";
 import {
 	BOOKABLE_DAYS,
 	BUDGETS,
@@ -47,28 +46,16 @@ const clearDraft = () => {
 	}
 };
 
-/* Progress: done steps are filled with a tick, the current step is outlined, later steps are a thin rule. */
 function Progress({ step }) {
 	return (
-		<ol className="grid grid-cols-3 gap-2" aria-label="Booking progress">
+		<ol className="progress grid grid-cols-3 gap-2" aria-label="Booking progress">
 			{STEPS.map((label, i) => {
 				const state = i < step ? "done" : i === step ? "current" : "todo";
 				return (
-					<li key={label} aria-current={state === "current" ? "step" : undefined}>
-						<span
-							className="block h-1.5 rounded-full"
-							style={{
-								background: state === "done" ? "var(--azure)" : "transparent",
-								border: state === "todo" ? "1px solid var(--rule-strong)" : "2px solid var(--azure)",
-								height: 6,
-							}}
-						/>
-						<span className="mt-2 flex items-center gap-1.5 text-[0.8rem] font-medium" style={{ color: state === "todo" ? "var(--ink-3)" : "var(--ink)" }}>
-							{state === "done" && <Check size={13} weight="bold" style={{ color: "var(--azure)" }} aria-hidden="true" />}
-							<span className="hidden sm:inline">{label}</span>
-							<span className="sm:hidden">Step {i + 1}</span>
-							<span className="sr-only">{state === "done" ? " (done)" : state === "current" ? " (current)" : ""}</span>
-						</span>
+					<li key={label} data-state={state} aria-current={state === "current" ? "step" : undefined}>
+						<span className="hidden sm:inline">{label}</span>
+						<span className="sm:hidden">Step {i + 1}</span>
+						<span className="sr-only">{state === "done" ? " (done)" : state === "current" ? " (current)" : ""}</span>
 					</li>
 				);
 			})}
@@ -79,13 +66,13 @@ function Progress({ step }) {
 function Field({ id, label, optional, hint, error, children }) {
 	return (
 		<div className="flex flex-col gap-1.5">
-			<label htmlFor={id} className="text-sm font-medium" style={{ color: "var(--ink)" }}>
+			<label htmlFor={id} className="font-semibold">
 				{label}
-				{optional && <span style={{ color: "var(--ink-3)" }}> (optional)</span>}
+				{optional && <span className="font-normal" style={{ color: "var(--ink-3)" }}> (optional)</span>}
 			</label>
 			{children}
 			{hint && !error && (
-				<p id={`${id}-hint`} className="text-[0.8rem]" style={{ color: "var(--ink-3)" }}>
+				<p id={`${id}-hint`} className="text-[0.95rem]" style={{ color: "var(--ink-3)" }}>
 					{hint}
 				</p>
 			)}
@@ -108,7 +95,7 @@ function Turnstile({ onToken }) {
 			if (!live || !ref.current || !window.turnstile) return;
 			widget = window.turnstile.render(ref.current, {
 				sitekey: TURNSTILE_KEY,
-				theme: "dark",
+				theme: "light",
 				callback: onToken,
 				"expired-callback": () => onToken(""),
 				"error-callback": () => onToken(""),
@@ -136,13 +123,20 @@ function Turnstile({ onToken }) {
 	return <div ref={ref} className="mt-6 min-h-[65px]" />;
 }
 
-const Booking = () => {
+/* False while React takes over the prerendered HTML, true from then on. */
+const never = () => () => {};
+const useHydrated = () => useSyncExternalStore(never, () => true, () => false);
+
+/* `restore`: read the saved draft and the topic in the link. Both only exist in the browser,
+   so the prerendered HTML is always the empty first step. */
+function BookingForm({ restore }) {
 	/* recomputed whenever free times are reloaded, so slots that have passed drop off */
 	const [days, setDays] = useState(() => upcomingDays(BOOKABLE_DAYS));
 	const [step, setStep] = useState(0);
-	const [draft] = useState(readDraft);
+	const [draft] = useState(() => (restore ? readDraft() : {}));
+	const [linkTopic] = useState(() => (restore ? topicFromUrl() : null));
 	/* a topic in the link (from a guide or case study) wins over the saved draft */
-	const [service, setService] = useState(() => (SERVICES.includes(topicFromUrl()) ? topicFromUrl() : SERVICES.includes(draft.service) ? draft.service : ""));
+	const [service, setService] = useState(() => [linkTopic, draft.service].find((t) => SERVICES.includes(t)) ?? "");
 	const [callType, setCallType] = useState(draft.callType ?? CALL_TYPES[0].label);
 	const [dayKey, setDayKey] = useState(days[0]?.key ?? "");
 	const [hour, setHour] = useState(null);
@@ -196,8 +190,8 @@ const Booking = () => {
 	);
 
 	useEffect(() => {
-		writeDraft({ service, callType, details });
-	}, [service, callType, details]);
+		if (restore) writeDraft({ service, callType, details });
+	}, [restore, service, callType, details]);
 
 	/* Move focus to the step heading on every step change (not on first load). */
 	useEffect(() => {
@@ -289,6 +283,8 @@ const Booking = () => {
 					? "We could not confirm your booking online just now. Send it to us on WhatsApp instead, and we will confirm your time there."
 					: "We lost the connection before we could confirm your booking. If no confirmation email arrives in the next few minutes, send it to us on WhatsApp and we will sort it out.",
 				whatsapp: whatsappHref(bookingMessage({ reference, day, hour, service, callType, details })),
+				/* Only when the server answered: with no answer the booking may exist already */
+				calendar: Boolean(res),
 			});
 			return;
 		}
@@ -309,97 +305,10 @@ const Booking = () => {
 	const needsTurnstile = Boolean(TURNSTILE_KEY) && !turnstileToken;
 
 	return (
-		<Section id="booking" tone="azure" labelledBy="book-title">
-			<SectionHead
-				id="book-title"
-				label="Free consultation"
-				title="Let’s talk about"
-				highlight="your business."
-				lede={`Pick a time for a free 30-minute consultation with ${FIRST}. It takes under a minute, your time is confirmed straight away, and there is no obligation.`}
-			/>
-			<div className="mt-14 grid gap-12 md:grid-cols-12 md:gap-10">
-				{/* Direct lines */}
-				<aside className="min-w-0 md:col-span-5" aria-label="Other ways to reach us">
-					<div className="flex items-center gap-4">
-						<div className="h-16 w-16 shrink-0 overflow-hidden rounded-[var(--r-input)]">
-							<img src="/Martin2.webp" alt="" width="1024" height="1280" loading="lazy" className="h-full w-full scale-[1.2] object-cover object-[50%_28%]" />
-						</div>
-						<p className="leading-snug">
-							<span className="block font-semibold" style={{ color: "#ffffff" }}>
-								You will speak with {FIRST} directly.
-							</span>
-							<span className="block text-sm" style={{ color: "var(--on-navy-3)" }}>
-								{BUSINESS.founder}, founder
-							</span>
-						</p>
-					</div>
-
-					<h3 className="mt-10 text-sm font-medium" style={{ color: "var(--on-navy-3)" }}>
-						Rather talk now?
-					</h3>
-					<ul className="mt-3 grid gap-2.5">
-						<li>
-							<a href={telHref()} className="btn btn-outline btn-plain w-full justify-start">
-								<Phone size={18} weight="bold" aria-hidden="true" />
-								<span className="num">Call {BUSINESS.phones[0].display}</span>
-							</a>
-						</li>
-						<li>
-							<a href={whatsappHref("Hello Martin, I would like to talk about a project.")} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-plain w-full justify-start">
-								<WhatsappLogo size={18} weight="fill" aria-hidden="true" />
-								Message on WhatsApp
-							</a>
-						</li>
-						<li>
-							<a href={mailHref("Project enquiry")} className="btn btn-outline btn-plain w-full justify-start">
-								<Envelope size={18} weight="bold" aria-hidden="true" />
-								{BUSINESS.email}
-							</a>
-						</li>
-					</ul>
-
-					<table className="facts mt-8 text-[0.95rem]">
-						<tbody>
-							<tr>
-								<th scope="row">Hours</th>
-								<td>
-									{BUSINESS.hours.map((h) => (
-										<span key={h.label} className="block">
-											{h.label}
-										</span>
-									))}
-								</td>
-							</tr>
-							<tr>
-								<th scope="row">Other line</th>
-								<td>
-									<a href={telHref(BUSINESS.phones[1].tel)} className="link num">
-										{BUSINESS.phones[1].display}
-									</a>
-								</td>
-							</tr>
-							<tr>
-								<th scope="row">Office</th>
-								<td>
-									{BUSINESS.city}, {BUSINESS.country}
-									{BUSINESS.googleProfileUrl && (
-										<a href={BUSINESS.googleProfileUrl} target="_blank" rel="noopener noreferrer" className="link mt-1 block">
-											Find us on Google
-										</a>
-									)}
-								</td>
-							</tr>
-						</tbody>
-					</table>
-				</aside>
-
-				{/* The booking card. It owns #book so every "Book" link lands on step 1,
-				    and it comes before the direct lines on phones. */}
-				<div id="book" className="min-w-0 order-first md:order-none md:col-span-7">
-					<div className="on-paper rounded-[var(--r-card)] border p-6 md:p-9" style={{ background: "var(--paper)", borderColor: "var(--navy-3)", boxShadow: "var(--shadow-float)" }}>
+		<div className="book-card on-paper">
 						{receipt ? (
 							<div className="step-in" aria-live="polite">
-								<h3 ref={headingRef} tabIndex={-1} className="font-semibold tracking-[-0.025em] flex items-center gap-3 text-2xl outline-none" style={{ color: "var(--ink)" }}>
+								<h3 ref={headingRef} tabIndex={-1} className="flex items-center gap-3 text-[2rem] outline-none">
 									{/* drawn tick: the ring closes, then the check strokes in */}
 									<svg className="booked-tick" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
 										<circle className="booked-ring" cx="16" cy="16" r="14" stroke="var(--azure)" strokeWidth="2.5" pathLength="1" />
@@ -458,15 +367,15 @@ const Booking = () => {
 									</tbody>
 								</table>
 								<div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-									<a href={receipt.calendar} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-plain">
+									<a href={receipt.calendar} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
 										<CalendarPlus size={18} weight="bold" aria-hidden="true" />
 										Add to my calendar
 									</a>
 									<a
-										href={whatsappHref(`Hello ${FIRST}, about my consultation ${receipt.reference}: `)}
+										href={whatsappHref(`Hello ${FIRST}, about my booking ${receipt.reference}: `)}
 										target="_blank"
 										rel="noopener noreferrer"
-										className="btn btn-outline btn-plain"
+										className="btn btn-outline"
 									>
 										<WhatsappLogo size={18} weight="fill" aria-hidden="true" />
 										Need to change it? WhatsApp {FIRST}
@@ -482,10 +391,10 @@ const Booking = () => {
 
 								{step === 0 && (
 									<div key="s0" className="step-in mt-8">
-										<h3 ref={headingRef} tabIndex={-1} className="font-semibold tracking-[-0.025em] text-2xl outline-none" style={{ color: "var(--ink)" }}>
-											What would you like to talk about?
+										<h3 ref={headingRef} tabIndex={-1} className="text-[2rem] outline-none">
+											What do you need?
 										</h3>
-										<div role="group" aria-label="Topic" className="mt-5 grid gap-2 sm:grid-cols-2">
+										<div role="group" aria-label="Topic" className="mt-5 grid grid-cols-2 gap-2">
 											{SERVICES.map((s) => (
 												<button
 													key={s}
@@ -512,15 +421,15 @@ const Booking = () => {
 
 								{step === 1 && (
 									<div key="s1" className="step-in mt-8">
-										<h3 ref={headingRef} tabIndex={-1} className="font-semibold tracking-[-0.025em] text-2xl outline-none" style={{ color: "var(--ink)" }}>
+										<h3 ref={headingRef} tabIndex={-1} className="text-[2rem] outline-none">
 											When suits you?
 										</h3>
-										<p className="mt-1.5 text-sm" style={{ color: "var(--ink-3)" }}>
+										<p className="mt-2" style={{ color: "var(--ink-3)" }}>
 											Times are East Africa Time. Only times {FIRST} is free are shown, and your booking is confirmed straight away.
 										</p>
 
-										<h4 className="mt-6 text-sm font-medium" style={{ color: "var(--ink)" }}>
-											How should we meet?
+										<h4 className="mt-6 font-semibold">
+											Where to talk
 										</h4>
 										<div role="group" aria-label="Meeting format" className="mt-3 grid gap-2 sm:grid-cols-3">
 											{CALL_TYPES.map((c) => (
@@ -531,7 +440,7 @@ const Booking = () => {
 											))}
 										</div>
 
-										<h4 className="mt-7 text-sm font-medium" style={{ color: "var(--ink)" }}>
+										<h4 className="mt-7 font-semibold">
 											Pick a day and time
 										</h4>
 										{availability === "loading" ? (
@@ -542,7 +451,7 @@ const Booking = () => {
 										) : !openDays.length ? (
 											<p className="mt-3 text-[0.95rem]" style={{ color: "var(--ink-2)" }}>
 												Every time in the next week is taken.{" "}
-												<a href={whatsappHref(`Hello ${FIRST}, I would like to book a consultation.`)} target="_blank" rel="noopener noreferrer" className="link">
+												<a href={whatsappHref(`Hello ${FIRST}, I would like to book a free call.`)} target="_blank" rel="noopener noreferrer" className="link">
 													Message {FIRST} on WhatsApp
 												</a>{" "}
 												to find another time.
@@ -563,9 +472,9 @@ const Booking = () => {
 																setHour(null);
 															}}
 														>
-															<span className="text-xs font-medium opacity-80">{d.weekday}</span>
+															<span className="text-[0.95rem]">{d.weekday}</span>
 															<span className="num text-lg font-semibold leading-none">{d.day}</span>
-															<span className="text-xs opacity-80">{d.month}</span>
+															<span className="text-[0.95rem]">{d.month}</span>
 														</button>
 													))}
 												</div>
@@ -600,11 +509,11 @@ const Booking = () => {
 
 								{step === 2 && (
 									<div key="s2" className="step-in mt-8">
-										<h3 ref={headingRef} tabIndex={-1} className="font-semibold tracking-[-0.025em] text-2xl outline-none" style={{ color: "var(--ink)" }}>
+										<h3 ref={headingRef} tabIndex={-1} className="text-[2rem] outline-none">
 											Who should we expect?
 										</h3>
-										<p className="mt-1.5 text-sm" style={{ color: "var(--ink-3)" }}>
-											{service}, {day?.long}, {formatHour(hour)}, {callType.toLowerCase()}.
+										<p className="mt-2" style={{ color: "var(--ink-3)" }}>
+											{service}, {day?.long}, {formatHour(hour)}, {callType}.
 										</p>
 										<div className="mt-6 grid gap-5 sm:grid-cols-2">
 											<Field id="book-fullname" label="Your name" error={errors.fullname}>
@@ -645,66 +554,75 @@ const Booking = () => {
 										{TURNSTILE_KEY && <Turnstile key={turnstileKey} onToken={setTurnstileToken} />}
 
 										{formError && (
-											<div className="mt-6 rounded-[var(--r-input)] border p-4" style={{ borderColor: "var(--rule-strong)", background: "var(--bg-2)" }} role="alert">
+											<div className="mt-6 p-4" style={{ background: "var(--azure-tint)" }} role="alert">
 												<p className="text-[0.95rem]" style={{ color: "var(--ink)" }}>
 													{formError.message}
 												</p>
 												{formError.whatsapp && (
-													<a href={formError.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-plain mt-4">
+													<a href={formError.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-outline mt-4">
 														<WhatsappLogo size={18} weight="fill" aria-hidden="true" />
 														Send my booking on WhatsApp
 													</a>
+												)}
+												{formError.calendar && BUSINESS.calendarBookingUrl && (
+													<p className="mt-4 text-[0.95rem]" style={{ color: "var(--ink)" }}>
+														Or{" "}
+														<a href={BUSINESS.calendarBookingUrl} target="_blank" rel="noopener noreferrer" className="underline">
+															choose a time on Google Calendar
+														</a>
+														.
+													</p>
 												)}
 											</div>
 										)}
 									</div>
 								)}
 
-								<div className="mt-9 flex items-center justify-between gap-4 border-t pt-6" style={{ borderColor: "var(--rule)" }}>
+								<div className="mt-8 flex items-center justify-between gap-4">
 									{step > 0 ? (
-										<button type="button" className="btn btn-outline btn-plain" disabled={submitting} onClick={() => (setErrors({}), setFormError(null), setStep((s) => s - 1))}>
-											<ArrowLeft size={17} weight="bold" aria-hidden="true" />
+										<button type="button" className="btn btn-outline" disabled={submitting} onClick={() => (setErrors({}), setFormError(null), setStep((s) => s - 1))}>
 											Back
 										</button>
 									) : (
-										<span className="text-sm" style={{ color: "var(--ink-3)" }}>
+										<span style={{ color: "var(--ink-3)" }}>
 											Free, 30 minutes
 										</span>
 									)}
 									<button
 										type="submit"
-										className="btn btn-primary btn-plain group"
+										className="btn btn-primary"
 										disabled={submitting || (step === 1 && availability === "loading") || (step === 2 && needsTurnstile)}
 										aria-busy={submitting || undefined}
 									>
-										{step === 2 ? (submitting ? "Confirming…" : "Confirm booking") : "Continue"}
-										{step === 2 ? (
-											submitting ? (
-												<CircleNotch size={18} weight="bold" className="animate-spin" aria-hidden="true" />
-											) : (
-												<Check size={18} weight="bold" aria-hidden="true" />
-											)
-										) : (
-											<ArrowRight size={17} weight="bold" className="arrow" aria-hidden="true" />
-										)}
+										{step === 2 ? (submitting ? "Confirming…" : "Book my free call") : "Continue"}
+										{submitting && <CircleNotch size={18} weight="bold" className="animate-spin" aria-hidden="true" />}
 									</button>
 								</div>
 							</form>
 						)}
-					</div>
-
-					{BUSINESS.calendarBookingUrl && (
-						<p className="mt-4 text-sm" style={{ color: "var(--ink-3)" }}>
-							Prefer Google Calendar?{" "}
-							<a href={BUSINESS.calendarBookingUrl} target="_blank" rel="noopener noreferrer" className="link">
-								Book directly in our calendar
-							</a>
-						</p>
-					)}
-				</div>
-			</div>
-		</Section>
+		</div>
 	);
-};
+}
 
-export default Booking;
+export default function Booking() {
+	const hydrated = useHydrated();
+	return (
+		<section className="sec in dark" id="book" aria-labelledby="book-title">
+			<div className="book-grid">
+				<div>
+					<h2 id="book-title">
+						Book your <span>free call</span>
+					</h2>
+					<p className="sub">30 minutes with {FIRST}. You leave with a clear recommendation and an idea of the cost.</p>
+					<p className="chat">
+						Prefer to chat?{" "}
+						<a className="text-link num" href={whatsappHref(`Hello ${FIRST}, I would like to talk about a project.`)} target="_blank" rel="noopener noreferrer">
+							WhatsApp {BUSINESS.phones[0].display}
+						</a>
+					</p>
+				</div>
+				<BookingForm key={hydrated ? "live" : "static"} restore={hydrated} />
+			</div>
+		</section>
+	);
+}

@@ -1,58 +1,58 @@
 @import "tailwindcss";
+@import "./sections.css";
+@import "./home.css";
+@import "./pages.css";
 
 /* ════════════════════════════════════════════════════════════
    Maverick Digital Hub: company site
-   Dark theme (StratEdge-style): near-black page, rounded panels one step
-   lighter (hero, work, booking, footer), white type, logo azure as the one accent.
-   Type:   Plus Jakarta Sans throughout, medium-weight headlines (owner asked for StratEdge-style type)
-   Shape:  20px cards and images, full pills for actions, 12px inputs
-   Z:      action bar 30, header 40, menu 50
+   Light theme (owner approved, 2026-12-24): white and cool grey pages, charcoal
+   sections, brand blue for the large shapes. Buttons are black or white, so the
+   next step always stands out from the blue.
+   Type:   Big Shoulders (headings), Commissioner (text)
+   Shape:  2px corners, no card borders, no gradients
+   Z:      phone bar 30, header 40, skip link 60
+   This file: header, footer, buttons, forms, booking and /admin. sections.css: sections every
+   page can use. home.css: home page. pages.css: work, service and guide pages.
    ════════════════════════════════════════════════════════════ */
 
-/* Dark theme (owner's choice, StratEdge-like): near-black base, rounded
-   panels one step lighter, white type, Maverick azure as the only accent. */
 :root {
-	--bg: #07090c; /* page */
-	--bg-2: #0b0f14; /* alternate sections */
-	/* Panels carry a real navy so the page has distinct grounds, not one black plane (critique 2026-10-01) */
-	--navy: #0c1a2d; /* rounded section panels */
-	--navy-2: #13253b; /* raised tiles on a panel */
-	--navy-3: #233a55; /* rules and outlines on a panel */
-	--paper: #131920; /* cards */
-	--mist: var(--bg-2);
-	--mist-2: #1c2530;
+	--blue: #0b72e0;
+	--blue-dark: #085bb4; /* blue as text on white or grey */
+	--char: #191c1f;
+	--char-2: #24282c;
+	--grey: #e9ebec;
+	--text-2: #4a5259;
+	--on-dark: #c4cace;
+	--side: max(16px, calc((100vw - 1280px) / 2), 4vw); /* page margin */
+	--head: "Big Shoulders Variable", "Arial Narrow", Impact, sans-serif;
 
-	--ink: #ffffff;
-	--ink-2: #b6bfcc; /* 11:1 on bg */
-	--ink-3: #8b96a6; /* 6.6:1 on bg */
-	--on-navy: #ffffff;
-	--on-navy-2: #b6bfcc;
-	--on-navy-3: #8b96a6;
-
-	--azure: #1a8cf0; /* logo colour: pills, highlights, icons */
-	--azure-hover: #3a9ff3;
-	--azure-ink: #4aa8ff; /* azure as text on dark */
-	--azure-tint: rgba(26, 140, 240, 0.14);
-	--on-azure: #05080c;
-
-	--rule: rgba(255, 255, 255, 0.08);
-	--rule-strong: rgba(255, 255, 255, 0.18);
-	--danger: #ff7a70;
-
-	--r-card: 20px;
-	--r-input: 12px;
-	--nav-h: 64px;
-	--shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 20px 44px -20px rgba(0, 0, 0, 0.8);
-	--shadow-float: 0 2px 6px rgba(0, 0, 0, 0.35), 0 28px 56px -18px rgba(0, 0, 0, 0.85);
-
-	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	/* Names the booking form and admin use */
+	--bg: #ffffff;
+	--navy: var(--char);
+	--navy-2: var(--char-2);
+	--navy-3: #454b51;
+	--paper: var(--grey);
+	--mist-2: #d8dcdf;
+	--ink: var(--char);
+	--ink-2: var(--text-2);
+	--ink-3: #566068;
+	--azure: var(--blue);
+	--azure-ink: var(--blue-dark);
+	--azure-tint: #d6e7fa;
+	--rule: #cfd4d8;
+	--rule-strong: #727b83;
+	--danger: #b3261e;
+	--r-card: 2px;
+	--r-input: 2px;
+	--shadow-card: none;
+	--shadow-float: 0 6px 24px #191c1f33;
 }
 
 @layer base {
 	html {
-		color-scheme: dark;
+		color-scheme: light;
 		scroll-behavior: smooth;
-		scroll-padding-top: calc(var(--nav-h) + 28px);
+		scroll-padding-top: 96px;
 		-webkit-text-size-adjust: 100%;
 	}
 
@@ -60,34 +60,16 @@
 		margin: 0;
 		background: var(--bg);
 		color: var(--ink);
-		font-family: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
-		font-size: 1rem;
-		line-height: 1.6;
-		-webkit-font-smoothing: antialiased;
-		text-rendering: optimizeLegibility;
-		caret-color: var(--azure);
-		scrollbar-color: #2c3746 var(--bg);
-	}
-
-	::selection {
-		background: var(--azure);
-		color: #ffffff;
-	}
-
-	:focus-visible {
-		outline: 2px solid var(--azure);
-		outline-offset: 3px;
-		border-radius: 6px;
-	}
-
-	a {
-		text-underline-offset: 0.22em;
-		text-decoration-thickness: 1px;
+		font: 400 17px/1.55 "Commissioner Variable", "Segoe UI", Arial, sans-serif;
+		overflow-x: clip;
 	}
 
 	h1,
 	h2,
 	h3 {
+		font-family: var(--head);
+		font-weight: 800;
+		line-height: 1;
 		text-wrap: balance;
 	}
 
@@ -95,19 +77,26 @@
 		text-wrap: pretty;
 	}
 
-	::-webkit-scrollbar {
-		width: 12px;
-		height: 12px;
+	a {
+		text-underline-offset: 0.22em;
+		text-decoration-thickness: 1px;
 	}
 
-	::-webkit-scrollbar-track {
-		background: var(--bg);
+	button {
+		cursor: pointer;
 	}
 
-	::-webkit-scrollbar-thumb {
-		background: #2c3746;
-		border: 3px solid var(--bg);
-		border-radius: 999px;
+	:focus-visible {
+		outline: 3px solid var(--char);
+		outline-offset: 3px;
+	}
+
+	:is(.dark, .contact-strip) :focus-visible {
+		outline-color: #ffffff;
+	}
+
+	.on-paper :focus-visible {
+		outline-color: var(--char);
 	}
 }
 
@@ -122,663 +111,439 @@
 		left: 10px;
 		z-index: 60;
 		padding: 0.6rem 1rem;
-		background: var(--navy);
+		background: var(--char);
 		color: #ffffff;
-		font-size: 0.875rem;
 		font-weight: 600;
-		border-radius: 999px;
 		transform: translateY(-180%);
-		transition: transform 200ms var(--ease-out);
 	}
 
 	.skip-link:focus-visible {
 		transform: none;
 	}
 
-	/* ── Type ── */
+	/* ── Header: links, then a solid booking block that runs to the edge of the screen ── */
 
-	.h-hero {
-		font-weight: 560;
-		letter-spacing: -0.04em;
-		line-height: 1.04;
+	.site-head {
+		position: sticky;
+		top: 0;
+		z-index: 40;
+		display: flex;
+		align-items: stretch;
+		min-height: 78px;
+		padding-left: var(--side);
+		background: #ffffff;
 	}
 
-	.h-section {
-		font-weight: 560;
-		letter-spacing: -0.035em;
-		line-height: 1.1;
-	}
-
-	.hl {
-		color: var(--azure-ink);
-	}
-
-	.on-navy .hl {
-		color: var(--azure);
-	}
-
-	.lede {
-		font-size: 1.1rem;
-		line-height: 1.7;
-		color: var(--ink-2);
-		max-width: 60ch;
-	}
-
-	.on-navy .lede {
-		color: var(--on-navy-2);
-	}
-
-	/* Section label chip: light and quiet (owner found the solid capsules too dark) */
-	.chip {
-		display: inline-flex;
+	.brand {
+		display: flex;
 		align-items: center;
-		gap: 0.6rem;
-		padding: 0.4rem 0.9rem;
-		border-radius: 999px;
-		background: rgba(255, 255, 255, 0.04);
-		border: 1px solid rgba(255, 255, 255, 0.14);
-		color: var(--ink-2);
-		font-size: 0.85rem;
+		margin-right: auto;
+	}
+
+	/* 2px down: centres the capitals, because the file's height includes the tail of the g */
+	.brand img {
+		position: relative;
+		top: 2px;
+		width: 244px;
+		height: auto;
+	}
+
+	.site-nav {
+		display: flex;
+		align-items: center;
+		gap: 30px;
+		margin-right: 34px;
+	}
+
+	.site-nav a {
+		padding-block: 12px;
+		font-size: 16px;
 		font-weight: 550;
+		white-space: nowrap;
 	}
 
-	.chip-dot {
-		width: 7px;
-		height: 7px;
-		border-radius: 999px;
-		background: var(--azure);
-		box-shadow: 0 0 0 4px rgba(26, 140, 240, 0.18);
+	.site-nav a:hover,
+	.site-nav a[aria-current="page"] {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
 	}
 
-	.chip-dot svg {
+	.site-nav .tel {
+		font-weight: 700;
+	}
+
+	.menu-btn {
 		display: none;
 	}
 
-	.on-navy .chip {
-		background: rgba(255, 255, 255, 0.05);
-		color: var(--on-navy-2);
-	}
-
-	/* ── Buttons: white pill, dark text, small azure arrow disc (owner-approved), outline ── */
-
-	.btn {
-		display: inline-flex;
+	.bookbar {
+		display: flex;
 		align-items: center;
-		justify-content: center;
-		gap: 0.75rem;
-		min-height: 52px;
-		padding: 0 0.5rem 0 1.4rem;
-		border-radius: 999px;
-		border: 1px solid transparent;
-		font-weight: 650;
-		font-size: 0.98rem;
-		line-height: 1;
-		white-space: nowrap;
-		cursor: pointer;
-		transition:
-			transform 160ms var(--ease-out),
-			background-color 180ms ease,
-			border-color 180ms ease,
-			color 180ms ease;
-	}
-
-	.btn:active {
-		transform: scale(0.97);
-	}
-
-	.btn:disabled {
-		opacity: 0.45;
-		cursor: not-allowed;
-		transform: none;
-	}
-
-	/* the arrow disc inside a pill */
-	.btn-disc {
-		display: grid;
-		place-items: center;
-		width: 38px;
-		height: 38px;
-		border-radius: 999px;
-		transition: transform 240ms var(--ease-out);
-	}
-
-	.btn-plain {
-		padding: 0 1.4rem;
-	}
-
-	/* the one primary action: white pill with the azure arrow disc */
-	.btn-primary {
-		background: #ffffff;
-		color: var(--on-azure);
-	}
-
-	.btn-primary .btn-disc {
-		background: var(--azure);
-		color: var(--on-azure);
-	}
-
-	.btn-outline {
-		background: transparent;
-		color: var(--ink);
-		border-color: var(--rule-strong);
-	}
-
-	.btn-outline .btn-disc {
-		background: var(--mist-2);
-	}
-
-	.on-navy .btn-outline {
+		padding: 0 var(--side) 0 32px;
+		background: var(--char);
 		color: #ffffff;
-		border-color: rgba(255, 255, 255, 0.28);
+		font-weight: 650;
+		white-space: nowrap;
 	}
 
-	.btn-sm {
-		min-height: 44px;
-		font-size: 0.92rem;
+	.bookbar:hover {
+		background: var(--blue);
 	}
 
-	.btn-sm .btn-disc {
-		width: 32px;
-		height: 32px;
+	/* ── Contact strip, footer, and the phone bar ── */
+
+	.contact-strip {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 14px 40px;
+		padding: 28px var(--side);
+		background: var(--blue);
+		color: #ffffff;
 	}
+
+	.contact-strip > * {
+		padding-block: 6px;
+		font: 750 clamp(1.5rem, 2.3vw, 2rem) / 1.1 var(--head);
+		overflow-wrap: anywhere;
+	}
+
+	.contact-strip a:hover {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+	}
+
+	.site-foot {
+		padding: clamp(44px, 5vw, 72px) var(--side) 32px;
+		background: var(--char);
+		color: var(--on-dark);
+		font-size: 16px;
+	}
+
+	.site-foot .cols {
+		display: grid;
+		grid-template-columns: 4fr 2fr 3fr 3fr;
+		gap: 32px;
+	}
+
+	.site-foot h2 {
+		color: #ffffff;
+	}
+
+	.site-foot h2 {
+		margin-bottom: 10px;
+		font-size: 1.35rem;
+	}
+
+	.site-foot li :is(a, span) {
+		display: inline-block;
+		padding-block: 5px;
+	}
+
+	.site-foot li a:hover {
+		color: #ffffff;
+		text-decoration: underline;
+	}
+
+	.site-foot .about-line {
+		max-width: 36ch;
+		margin-top: 14px;
+	}
+
+	.site-foot .legal {
+		margin-top: clamp(32px, 4vw, 56px);
+	}
+
+	.dock {
+		display: none;
+	}
+
+	@media (max-width: 1240px) {
+		.site-nav {
+			gap: 22px;
+			margin-right: 24px;
+		}
+
+		.site-nav .tel {
+			display: none;
+		}
+	}
+
+	@media (max-width: 1000px) {
+		.menu-btn {
+			display: flex;
+			align-items: center;
+			padding: 0 22px;
+			font-weight: 650;
+		}
+
+		.site-nav {
+			position: absolute;
+			inset: 100% 0 auto;
+			display: none;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+			max-height: calc(100dvh - 100%);
+			margin: 0;
+			padding: 6px var(--side) 18px;
+			overflow-y: auto;
+			background: #ffffff;
+			box-shadow: 0 14px 24px #191c1f1f;
+		}
+
+		.site-nav[data-open="true"] {
+			display: flex;
+		}
+
+		.site-nav :is(a, .tel) {
+			display: block;
+			padding-block: 14px;
+			font: 750 1.6rem/1 var(--head);
+		}
+	}
+
+	@media (max-width: 780px) {
+		.site-foot .cols {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.site-foot .cols > :first-child {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (max-width: 640px) {
+		body {
+			padding-bottom: calc(60px + env(safe-area-inset-bottom));
+			font-size: 16px;
+		}
+
+		.site-head {
+			min-height: 62px;
+		}
+
+		.brand img {
+			width: 206px;
+		}
+
+		.bookbar {
+			display: none;
+		}
+
+		.menu-btn {
+			padding: 0 var(--side);
+		}
+
+		.contact-strip {
+			flex-direction: column;
+			gap: 6px;
+		}
+
+		/* Call, WhatsApp and booking stay one tap away on phones */
+		.dock {
+			position: fixed;
+			inset: auto 0 0;
+			z-index: 30;
+			display: grid;
+			grid-template-columns: 1fr 1fr 1.3fr;
+			padding-bottom: env(safe-area-inset-bottom);
+			background: #ffffff;
+			box-shadow: 0 -2px 14px #191c1f2e;
+		}
+
+		.dock a {
+			display: grid;
+			place-items: center;
+			min-height: 60px;
+			font-weight: 650;
+		}
+
+		.dock a:last-child {
+			background: var(--char);
+			color: #ffffff;
+		}
+	}
+
+	/* ── Links in text ── */
 
 	.link {
 		color: var(--azure-ink);
 		font-weight: 600;
 		text-decoration: underline;
-		text-decoration-color: color-mix(in srgb, var(--azure-ink) 35%, transparent);
-		transition: text-decoration-color 180ms ease;
 	}
 
-	.on-navy .link {
-		color: #8cc8fb;
+	/* ── Buttons: black on light grounds, white on dark ones ── */
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+		min-height: 54px;
+		padding: 0 26px;
+		border-radius: 2px;
+		background: var(--char);
+		color: #ffffff;
+		font-weight: 650;
+		line-height: 1.2;
+		text-align: center;
+		transition: background-color 150ms;
 	}
 
-	/* ── Header ── */
-
-	.nav-link {
-		position: relative;
-		padding: 0.5rem 0;
-		font-size: 0.95rem;
-		font-weight: 550;
-		color: var(--ink-2);
-		transition: color 180ms ease;
+	.btn-outline,
+	.dark .btn {
+		background: #ffffff;
+		color: var(--char);
 	}
 
-	.nav-link[aria-current="page"] {
-		color: var(--ink);
+	.card .btn-outline,
+	.on-paper .btn-outline {
+		background: var(--mist-2);
 	}
 
-	/* Floating nav: hovers inside the hero panel, settles to the top once the page scrolls */
-	.float-nav {
-		--nav-offset: 16px; /* 16px inside the hero panel */
-		transform: translateY(var(--nav-offset));
-		transition: transform 420ms var(--ease-out);
+	.dark .on-paper .btn-primary {
+		background: var(--char);
+		color: #ffffff;
 	}
 
-	.float-nav[data-scrolled="true"] {
-		--nav-offset: 0px;
+	.dark .on-paper .btn-outline {
+		background: var(--grey);
+		color: var(--char);
 	}
 
-	.nav-pill {
-		background: rgba(12, 16, 22, 0.42);
-		border: 1px solid rgba(255, 255, 255, 0.12);
-		-webkit-backdrop-filter: blur(16px) saturate(150%);
-		backdrop-filter: blur(16px) saturate(150%);
-		transition:
-			background-color 300ms ease,
-			box-shadow 300ms ease,
-			border-color 300ms ease;
+	.btn:hover:not(:disabled),
+	.dark .on-paper .btn:hover:not(:disabled) {
+		background: var(--blue);
+		color: #ffffff;
 	}
 
-	.float-nav[data-scrolled="true"] .nav-pill {
-		background: rgba(12, 16, 22, 0.88);
-		border-color: rgba(255, 255, 255, 0.1);
-		box-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.95);
+	.btn:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
 	}
 
-	.menu-panel {
-		opacity: 0;
-		transform: translateY(-6px);
-		visibility: hidden;
-		transition:
-			opacity 180ms var(--ease-out),
-			transform 180ms var(--ease-out),
-			visibility 0s linear 180ms;
+	.btn-sm {
+		min-height: 46px;
+		padding: 0 18px;
+		font-size: 16px;
 	}
 
-	.menu-panel[data-open="true"] {
-		opacity: 1;
-		transform: none;
-		visibility: visible;
-		transition:
-			opacity 240ms var(--ease-out),
-			transform 240ms var(--ease-out),
-			visibility 0s;
-	}
-
-	/* ── Cards ── */
+	/* ── Cards and fact tables ── */
 
 	.card {
 		border-radius: var(--r-card);
 		background: var(--paper);
-		border: 1px solid var(--rule);
 	}
 
-	.icon-tile {
-		display: grid;
-		place-items: center;
-		width: 52px;
-		height: 52px;
-		border-radius: 14px;
-		background: var(--azure-tint);
-		color: var(--azure-ink);
-		transition:
-			background-color 220ms ease,
-			color 220ms ease;
-	}
-
-	/* Services list (transitions live outside the hover query so they also ease out) */
-	.service-row {
-		transition: background-color 220ms ease;
-	}
-
-	.service-arrow {
-		color: var(--ink);
-		transition:
-			transform 280ms var(--ease-out),
-			background-color 220ms ease,
-			color 220ms ease,
-			border-color 220ms ease,
-			box-shadow 280ms var(--ease-out);
-	}
-
-	.service-name {
-		display: inline-block;
-		transition: transform 280ms var(--ease-out);
-	}
-
-	/* Hero wall: a tilted grid of real client sites behind the dark wash.
-	   Signature motion: on load the sites come into focus (blur, scale and fade
-	   settle together), then on desktop the columns drift slowly in opposite
-	   directions, a living reel of the work. */
-	.hero-wall {
-		overflow: hidden;
-		animation: wall-focus 1500ms var(--ease-out) both;
-	}
-
-	.hero-wall-grid {
-		--wall-gap: 14px;
-		position: absolute;
-		top: -14%;
-		left: -20%;
-		width: 150%;
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--wall-gap);
-		align-items: start;
-		transform: rotate(-9deg);
-		transform-origin: 50% 40%;
-		animation: wall-settle 1800ms var(--ease-out) both;
-	}
-
-	/* each column holds its set twice; the bottom padding equals the gap so -50% loops seamlessly */
-	.hero-col {
-		display: flex;
-		flex-direction: column;
-		gap: var(--wall-gap);
-		padding-bottom: var(--wall-gap);
-	}
-
-	.hero-col:nth-child(2) {
-		margin-top: -12%;
-	}
-
-	@keyframes wall-focus {
-		from {
-			opacity: 0;
-			filter: blur(12px) brightness(1.6);
-		}
-	}
-
-	/* `scale` composes with the grid's rotate, so the tilt never jumps */
-	@keyframes wall-settle {
-		from {
-			scale: 1.12;
-		}
-	}
-
-	@keyframes wall-drift {
-		to {
-			transform: translateY(-50%);
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.hero-wall-grid {
-			--wall-gap: 18px;
-			top: -18%;
-			left: 44%;
-			width: 76%;
-		}
-	}
-
-	@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-		.hero-col {
-			animation: wall-drift 120s linear infinite;
-			will-change: transform;
-		}
-
-		.hero-col:nth-child(2) {
-			animation-duration: 150s;
-			animation-direction: reverse;
-		}
-
-		.hero-wall[data-paused="true"] .hero-col {
-			animation-play-state: paused;
-		}
-	}
-
-	/* Headline: each word rises out of its own mask, after the wall starts to focus */
-	.hero-word {
-		display: inline-block;
-		overflow: hidden;
-		vertical-align: top;
-		padding: 0 0.05em 0.14em;
-		margin: 0 -0.05em -0.14em;
-	}
-
-	.hero-word > span {
-		display: inline-block;
-		animation: word-rise 950ms var(--ease-out) both;
-		animation-delay: calc(200ms + var(--i, 0) * 55ms);
-	}
-
-	@keyframes word-rise {
-		from {
-			transform: translateY(108%);
-		}
-	}
-
-	/* Supporting hero copy: a short rise once the headline lands */
-	.hero-rise {
-		animation: hero-rise 800ms var(--ease-out) both;
-		animation-delay: var(--d, 0ms);
-	}
-
-	@keyframes hero-rise {
-		from {
-			opacity: 0;
-			transform: translateY(14px);
-		}
-	}
-
-	/* Wash over the wall: on phones open at the top so the sites show above the
-	   copy, solid where the text sits; from desktop up solid behind the text and
-	   open on the right */
-	.hero-wash {
-		background: linear-gradient(0deg, rgba(7, 9, 12, 0.95) 0%, rgba(7, 9, 12, 0.88) 52%, rgba(7, 9, 12, 0.5) 100%);
-	}
-
-	@media (min-width: 1024px) {
-		.hero-wash {
-			background:
-				linear-gradient(90deg, rgba(7, 9, 12, 0.94) 0%, rgba(7, 9, 12, 0.86) 42%, rgba(7, 9, 12, 0.3) 70%, rgba(7, 9, 12, 0.06) 100%),
-				linear-gradient(0deg, rgba(7, 9, 12, 0.7) 0%, rgba(7, 9, 12, 0) 45%);
-		}
-	}
-
-	/* Floating proof cards: settle onto the hero photo once */
-	.float-card {
-		background: rgba(19, 25, 32, 0.86);
-		color: var(--ink);
-		border: 1px solid rgba(255, 255, 255, 0.1);
-		-webkit-backdrop-filter: blur(14px) saturate(140%);
-		backdrop-filter: blur(14px) saturate(140%);
-		border-radius: 16px;
-		box-shadow: var(--shadow-float);
-		transition:
-			transform 900ms var(--ease-out),
-			opacity 700ms var(--ease-out);
-		transition-delay: var(--d, 0ms);
-	}
-
-	/* Hero cards settle on first paint; cards marked data-reveal wait until they scroll into view */
-	@starting-style {
-		.float-card:not([data-reveal]) {
-			opacity: 0;
-			transform: translateY(24px) scale(0.96);
-		}
-	}
-
-	.motion .float-card[data-reveal]:not([data-in]) {
-		opacity: 0;
-		transform: translateY(24px) scale(0.96);
-	}
-
-	/* ── Work reveal (home cards and /portfolio sheets) ──
-	   The card rises while its screenshot wipes up from the bottom edge and
-	   settles from a slight zoom, as if the site were being pulled into view. */
-	.work-reveal {
-		transition:
-			opacity 700ms var(--ease-out),
-			transform 900ms var(--ease-out);
-		transition-delay: var(--d, 0ms);
-	}
-
-	.work-reveal .zoom {
-		clip-path: inset(0 0 0 0 round 14px);
-		transition: clip-path 1100ms var(--ease-out);
-		transition-delay: calc(var(--d, 0ms) + 120ms);
-	}
-
-	.work-reveal .zoom img {
-		transition:
-			scale 1400ms var(--ease-out) calc(var(--d, 0ms) + 120ms),
-			transform 700ms var(--ease-out);
-	}
-
-	.motion .work-reveal:not([data-in]) {
-		opacity: 0;
-		transform: translateY(32px);
-	}
-
-	.motion .work-reveal:not([data-in]) .zoom {
-		clip-path: inset(100% 0 0 0 round 14px);
-	}
-
-	.motion .work-reveal:not([data-in]) .zoom img {
-		scale: 1.14;
-	}
-
-	.work-arrow {
-		transition:
-			transform 280ms var(--ease-out),
-			background-color 220ms ease,
-			border-color 220ms ease,
-			color 220ms ease;
-	}
-
-	/* ── Client-name marquee (the page's one marquee) ── */
-
-	.marquee {
-		display: flex;
-		overflow: hidden;
-		-webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-		mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-	}
-
-	.marquee-track {
-		display: flex;
-		flex-shrink: 0;
-		align-items: center;
-		gap: 3rem;
-		padding-right: 3rem;
-		animation: marquee 40s linear infinite;
-	}
-
-	@keyframes marquee {
-		to {
-			transform: translateX(-100%);
-		}
-	}
-
-	/* Key/value table (booking receipt, project facts) */
 	.facts {
 		width: 100%;
 		border-collapse: collapse;
 	}
 
-	.facts th,
-	.facts td {
+	.facts :is(th, td) {
+		padding: 0.7rem 0;
+		border-top: 1px solid var(--rule);
 		text-align: left;
 		vertical-align: top;
-		padding: 0.75rem 0;
-		border-top: 1px solid var(--rule);
 	}
 
 	.facts th {
 		width: 38%;
 		padding-right: 1rem;
+		color: var(--ink-3);
 		font-weight: 500;
-		color: var(--ink-3);
-		font-size: 0.9rem;
 	}
 
-	.on-navy .facts th,
-	.on-navy .facts td {
-		border-color: var(--navy-3);
-	}
-
-	.on-navy .facts th {
-		color: var(--on-navy-3);
-	}
-
-	/* A white card inside a navy panel returns to light-surface styling. */
-	.on-navy .on-paper {
-		color: var(--ink);
-	}
-
-	.on-navy .on-paper .btn-outline {
-		color: var(--ink);
-		border-color: var(--rule-strong);
-	}
-
-	.on-navy .on-paper .link {
-		color: var(--azure-ink);
-	}
-
-	.on-navy .on-paper .facts th,
-	.on-navy .on-paper .facts td {
-		border-color: var(--rule);
-	}
-
-	.on-navy .on-paper .facts th {
-		color: var(--ink-3);
-	}
-
-	/* ── FAQ ── */
-
-	.faq summary {
-		list-style: none;
-		cursor: pointer;
-	}
-
-	.faq summary::-webkit-details-marker {
-		display: none;
-	}
-
-	.faq .faq-icon {
-		transition: transform 240ms var(--ease-out), background-color 200ms ease, color 200ms ease;
-	}
-
-	.faq[open] .faq-icon {
-		transform: rotate(45deg);
-		background: var(--azure);
-		color: var(--on-azure);
-	}
-
-	/* ── Booking slip ── */
+	/* ── Form controls (booking and admin) ── */
 
 	.option {
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
-		min-height: 48px;
+		min-height: 50px;
 		padding: 0.6rem 0.95rem;
-		border: 1px solid var(--rule-strong);
-		border-radius: var(--r-input);
-		background: var(--bg-2);
-		color: var(--ink);
+		border-radius: 2px;
+		background: var(--grey);
+		color: var(--char);
 		font-weight: 550;
+		line-height: 1.25;
 		text-align: left;
-		cursor: pointer;
-		transition:
-			border-color 160ms ease,
-			background-color 160ms ease,
-			color 160ms ease,
-			transform 160ms var(--ease-out);
+		transition: background-color 150ms;
 	}
 
-	.option:active {
-		transform: scale(0.98);
+	.option:hover:not(:disabled) {
+		background: var(--azure-tint);
 	}
 
 	/* selected state is shown by form (fill + tick), not colour alone */
-	.option[aria-pressed="true"],
-	.option[aria-checked="true"] {
-		background: #ffffff;
-		border-color: #ffffff;
-		color: var(--on-azure);
+	.option:is([aria-pressed="true"], [aria-checked="true"]) {
+		background: var(--char);
+		color: #ffffff;
 	}
 
 	.input {
 		width: 100%;
-		min-height: 48px;
-		padding: 0.7rem 0.95rem;
-		border: 1px solid var(--rule-strong);
-		border-radius: var(--r-input);
-		background: var(--bg-2);
-		color: var(--ink);
+		min-height: 52px;
+		padding: 11px 14px;
+		border-radius: 2px;
+		background: var(--grey);
+		box-shadow: inset 0 -2px 0 var(--rule-strong);
+		color: var(--char);
 		font: inherit;
 		font-size: 1rem;
-		transition:
-			border-color 160ms ease,
-			box-shadow 160ms ease;
+		font-weight: 400;
+	}
+
+	.card .input {
+		background: #ffffff;
 	}
 
 	.input::placeholder {
-		color: #6f7b8c;
-	}
-
-	.input:focus {
-		outline: none;
-		border-color: var(--azure);
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--azure) 22%, transparent);
+		color: #59626a;
 	}
 
 	.input[aria-invalid="true"] {
-		border-color: var(--danger);
+		box-shadow: inset 0 -3px 0 var(--danger);
 	}
 
 	.field-error {
 		color: var(--danger);
-		font-size: 0.85rem;
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	/* Booking progress: done, current and later steps differ in fill and in text */
+	.progress li {
+		padding-top: 10px;
+		box-shadow: inset 0 5px 0 var(--mist-2);
+		color: var(--ink-3);
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	.progress li[data-state="done"] {
+		box-shadow: inset 0 5px 0 var(--blue);
+		color: var(--char);
+	}
+
+	.progress li[data-state="current"] {
+		box-shadow: inset 0 5px 0 var(--char);
+		color: var(--char);
 	}
 
 	.step-in {
-		animation: step-in 320ms var(--ease-out) both;
+		animation: step-in 260ms ease-out both;
 	}
 
 	@keyframes step-in {
 		from {
 			opacity: 0;
 			transform: translateY(8px);
-			filter: blur(3px);
 		}
 	}
 
-	/* Receipt: the ring closes, the tick strokes in, then the details land row by row */
+	/* Receipt: the ring closes, then the tick strokes in */
 	.booked-tick {
 		flex-shrink: 0;
 	}
@@ -786,18 +551,17 @@
 	.booked-ring,
 	.booked-check {
 		stroke-dasharray: 1;
-		stroke-dashoffset: 0;
 	}
 
 	.booked-ring {
 		transform: rotate(-90deg);
 		transform-origin: center;
 		transform-box: fill-box;
-		animation: draw-stroke 640ms var(--ease-out) 120ms both;
+		animation: draw-stroke 640ms ease-out 120ms both;
 	}
 
 	.booked-check {
-		animation: draw-stroke 380ms var(--ease-out) 620ms both;
+		animation: draw-stroke 380ms ease-out 620ms both;
 	}
 
 	@keyframes draw-stroke {
@@ -806,374 +570,16 @@
 		}
 	}
 
-	.receipt-facts tr {
-		animation: step-in 420ms var(--ease-out) both;
-		animation-delay: 380ms;
-	}
-
-	.receipt-facts tr:nth-child(2) {
-		animation-delay: 440ms;
-	}
-
-	.receipt-facts tr:nth-child(3) {
-		animation-delay: 500ms;
-	}
-
-	.receipt-facts tr:nth-child(4) {
-		animation-delay: 560ms;
-	}
-
-	.receipt-facts tr:nth-child(5) {
-		animation-delay: 620ms;
-	}
-
-	/* Back to top: glass like the floating nav; fades in after the first screen */
-	.back-to-top {
-		color: #ffffff;
-		background: rgba(19, 25, 32, 0.78);
-		border: 1px solid rgba(255, 255, 255, 0.14);
-		-webkit-backdrop-filter: blur(14px) saturate(140%);
-		backdrop-filter: blur(14px) saturate(140%);
-		box-shadow: var(--shadow-float);
-		cursor: pointer;
-		opacity: 0;
-		transform: translateY(12px) scale(0.94);
-		pointer-events: none;
-		transition:
-			opacity 220ms var(--ease-out),
-			transform 260ms var(--ease-out),
-			background-color 200ms ease,
-			color 200ms ease,
-			border-color 200ms ease;
-	}
-
-	.back-to-top[data-visible="true"] {
-		opacity: 1;
-		transform: none;
-		pointer-events: auto;
-	}
-
-	.back-to-top:active {
-		transform: scale(0.94);
-	}
-
-	.action-bar {
-		padding-bottom: env(safe-area-inset-bottom);
-		box-shadow: 0 -12px 30px -18px rgba(0, 0, 0, 0.9);
-		transition: transform 320ms var(--ease-out);
-	}
-
-	.action-bar[data-hidden] {
-		transform: translateY(110%);
-		transition-duration: 220ms;
-	}
-
-	/* ── Typing ──
-	   Hero: the outcome word types, holds, deletes and cycles. Section headlines: the
-	   azure phrase types once on arrival. The caret is solid while typing, blinks when idle. */
-	.type-slot {
-		display: inline-grid;
-	}
-
-	.type-slot > * {
-		grid-area: 1 / 1;
-		justify-self: start;
-		white-space: nowrap;
-	}
-
-	/* Width holders: drawn from data-text so the words never enter the page text
-	   (otherwise Google reads every phrase inside the h1). */
-	.type-ghost {
-		visibility: hidden;
-	}
-
-	.type-ghost::before {
-		content: attr(data-text);
-	}
-
-	.caret {
-		display: inline-block;
-		width: 0.065em;
-		height: 0.9em;
-		margin-left: 0.06em;
-		margin-right: -0.125em; /* the caret never takes up room in the line */
-		vertical-align: -0.06em;
-		border-radius: 2px;
-		background: currentColor;
-		animation: caret-blink 1.05s steps(1) infinite;
-	}
-
-	.caret[data-typing] {
-		animation: none;
-	}
-
-	.caret[data-done] {
-		animation:
-			caret-blink 1.05s steps(1) 3,
-			caret-out 400ms ease 3.15s forwards;
-	}
-
-	@keyframes caret-blink {
-		50% {
-			opacity: 0;
-		}
-	}
-
-	@keyframes caret-out {
-		to {
-			opacity: 0;
-		}
-	}
-
-	/* Hero wall follows the pointer a little (desktop); `translate` composes with the tilt */
-	.hero-wall-grid {
-		translate: calc(var(--px, 0) * -28px) calc(var(--py, 0) * -18px);
-		transition: translate 1200ms var(--ease-out);
-	}
-
-	/* Nav: the section you are reading carries a small azure dot */
-	.nav-link::after {
-		content: "";
-		position: absolute;
-		left: 50%;
-		bottom: -2px;
-		width: 5px;
-		height: 5px;
-		margin-left: -2.5px;
-		border-radius: 999px;
-		background: var(--azure);
-		opacity: 0;
-		transform: scale(0);
-		transition:
-			opacity 220ms ease,
-			transform 320ms var(--ease-out);
-	}
-
-	.nav-link[data-active] {
-		color: var(--ink);
-	}
-
-	.nav-link[data-active]::after {
-		opacity: 1;
-		transform: none;
-	}
-
-	/* Statement: each word brightens as it scrolls into place */
-	@supports (animation-timeline: view()) {
-		.motion .scrub-w {
-			animation: scrub-in linear both;
-			animation-timeline: view();
-			animation-range: entry 40% cover 42%;
-		}
-	}
-
-	@keyframes scrub-in {
-		from {
-			opacity: 0.16;
-		}
-	}
-
-	/* Cursor light on cards (position set from main.jsx) */
-	.spot {
-		position: relative;
-		isolation: isolate;
-	}
-
-	.spot::before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		border-radius: inherit;
-		background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(26, 140, 240, 0.16), transparent 62%);
-		opacity: 0;
-		transition: opacity 360ms ease;
-		pointer-events: none;
-	}
-
-	.link-arrow {
-		transition: transform 240ms var(--ease-out);
-	}
-
-	/* ── Hover (real pointers only) ── */
-
-	@media (hover: hover) and (pointer: fine) {
-		.btn-primary:hover {
-			background: #e6edf5;
-		}
-
-		.btn-outline:hover {
-			border-color: currentColor;
-		}
-
-		/* every ↗ arrow answers hover the same way: a quarter-turn forward to → */
-		.btn:hover .btn-disc,
-		.group:hover .btn-disc {
-			transform: rotate(45deg);
-		}
-
-		.spot:hover::before {
-			opacity: 1;
-		}
-
-		.group:hover .link-arrow {
-			transform: rotate(45deg);
-		}
-
-		.group:hover .work-arrow {
-			transform: rotate(45deg);
-			background: var(--azure);
-			border-color: var(--azure);
-			color: var(--on-azure);
-		}
-
-		.link:hover {
-			text-decoration-color: currentColor;
-		}
-
-		.nav-link:hover {
-			color: var(--ink);
-		}
-
-		.lift {
-			transition:
-				transform 320ms var(--ease-out),
-				box-shadow 320ms var(--ease-out);
-		}
-
-		.lift:hover {
-			transform: translateY(-4px);
-			box-shadow: var(--shadow-card);
-		}
-
-		.zoom img {
-			transition: transform 700ms var(--ease-out);
-		}
-
-		.group:hover .zoom img {
-			transform: scale(1.04);
-		}
-
-		.option:hover:not([aria-pressed="true"]):not([aria-checked="true"]):not(:disabled) {
-			border-color: var(--azure);
-			background: var(--azure-tint);
-		}
-
-		.marquee:hover .marquee-track {
-			animation-play-state: paused;
-		}
-
-		/* Services list: the row lights up; the arrow becomes the azure disc used in
-		   every pill button, the icon tile fills, and the name nudges forward. */
-		.service-row:hover {
-			background: linear-gradient(90deg, rgba(26, 140, 240, 0.08), transparent 75%);
-		}
-
-		.service-row:hover .service-arrow {
-			background: var(--azure);
-			border-color: var(--azure);
-			color: var(--on-azure);
-			box-shadow: 0 0 0 6px rgba(26, 140, 240, 0.14);
-			transform: rotate(45deg);
-		}
-
-		.service-row:hover .icon-tile {
-			background: var(--azure);
-			color: var(--on-azure);
-		}
-
-		.service-row:hover .service-name {
-			transform: translateX(6px);
-		}
-
-		.back-to-top[data-visible="true"]:hover {
-			background: var(--azure);
-			border-color: var(--azure);
-			color: var(--on-azure);
-			transform: translateY(-2px);
-		}
-	}
-
-	/* ── Reduced motion ── */
-
 	@media (prefers-reduced-motion: reduce) {
 		html {
 			scroll-behavior: auto;
 		}
 
-		.float-card,
-		.float-nav,
-		.service-name,
-		.service-arrow,
-		.back-to-top {
-			transition: none;
-		}
-
-		@starting-style {
-			.float-card {
-				opacity: 1;
-				transform: none;
-			}
-		}
-
-		.marquee-track,
-		.step-in,
-		.hero-wall,
-		.hero-wall-grid,
-		.hero-word > span,
-		.hero-rise,
-		.booked-ring,
-		.booked-check,
-		.receipt-facts tr,
-		.caret {
-			animation: none;
-		}
-
-		.hero-wall-grid {
-			translate: none;
-		}
-
-		.menu-panel,
-		.menu-panel[data-open="true"] {
-			transition: none;
-		}
-
-		/* No marquee: the client names wrap in place, all of them readable */
-		.marquee {
-			-webkit-mask-image: none;
-			mask-image: none;
-		}
-
-		.marquee-track {
-			flex-wrap: wrap;
-			flex-shrink: 1;
-			gap: 0.5rem 2rem;
-			padding-right: 0;
-		}
-
-		.marquee-track[aria-hidden="true"] {
-			display: none;
-		}
-
-		/* Spatial hover and press motion goes; colour feedback and the FAQ +/× state stay */
-		.btn:active,
-		.option:active,
-		.back-to-top:active,
-		.btn:hover .btn-disc,
-		.group:hover .btn-disc,
-		.group:hover .work-arrow,
-		.group:hover .link-arrow,
-		.group:hover .zoom img,
-		.service-row:hover .service-arrow,
-		.service-row:hover .service-name,
-		.back-to-top[data-visible="true"]:hover {
-			transform: none;
-		}
-
-		.faq .faq-icon {
-			transition:
-				background-color 200ms ease,
-				color 200ms ease;
+		*,
+		*::before,
+		*::after {
+			animation: none !important;
+			transition: none !important;
 		}
 	}
 }

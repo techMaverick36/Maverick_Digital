@@ -1,3 +1,5 @@
+/* Full service list, including the two hidden for now (owner, 2026-10-08): Social Media Management and Data Analysis.
+   The home page and service pages read src/content/services.js. */
 export const services = [
 	{
 		eyebrow: "Web Delivery",
@@ -73,10 +75,12 @@ export const services = [
 	},
 ];
 
+/* `home` is the order on the home page; quotes without it stay off that page. */
 export const testimonials = [
 	{
 		name: "Aine Joram Jones",
 		role: "CEO, JOPE Forwarders Limited",
+		home: 1,
 		content:
 			"Maverick Digital Hub helped us present the business much better online. The process felt smooth, professional, and easy to trust.",
 		avatar: "AJ",
@@ -89,8 +93,9 @@ export const testimonials = [
 		avatar: "DC",
 	},
 	{
-		name: "Byoreko",
-		role: "Byoreko Holdings Limited",
+		name: "Byoreko Holdings Limited",
+		role: "Client",
+		home: 3,
 		content:
 			"The final result felt polished and reliable, and the support throughout the project made the whole experience much easier.",
 		avatar: "B",
@@ -101,6 +106,7 @@ export const testimonials = [
 	{
 		name: "Sultans Wife",
 		source: "google",
+		home: 2,
 		rating: 5,
 		date: "2026-10-08",
 		content:
@@ -157,6 +163,7 @@ export const techStack = [
 ];
 
 /* Each project also has a case study page at /work/<slug>.
+   `summary` is the one-line "what was built" shown on the home page.
    The brief and "built" lists are written from the project facts below; review them with each client.
    To show a Results section, add e.g. results: [{ value: "3x", label: "more enquiries", source: "Google Analytics, Jan to Jun 2026" }]
    only with a real source. Never estimate.
@@ -164,6 +171,7 @@ export const techStack = [
 export const projects = [
 	{
 		id: 10,
+		summary: "Itineraries across six West African countries.",
 		title: "Djamana Tours & Travels",
 		slug: "djamana-tours",
 		sector: "Tours and travel",
@@ -190,6 +198,7 @@ export const projects = [
 	},
 	{
 		id: 11,
+		summary: "Service pages and an online appointment form.",
 		title: "Kaleef Kreations",
 		slug: "kaleef-kreations",
 		sector: "Home and Airbnb cleaning",
@@ -216,6 +225,7 @@ export const projects = [
 	},
 	{
 		id: 12,
+		summary: "A visitor guide with live time and weather at the line.",
 		title: "Uganda Equator",
 		slug: "uganda-equator",
 		sector: "Tourism",
@@ -242,6 +252,7 @@ export const projects = [
 	},
 	{
 		id: 13,
+		summary: "A page for each safari, with planning and booking forms.",
 		title: "Love Nature Safari & Beyond",
 		slug: "love-nature",
 		sector: "Safari tours",
@@ -268,6 +279,7 @@ export const projects = [
 	},
 	{
 		id: 14,
+		summary: "Safari pages with a booking request form.",
 		title: "Kalwizi Travel Agency",
 		slug: "kalwizi-travel",
 		sector: "Travel agency",
@@ -294,6 +306,7 @@ export const projects = [
 	},
 	{
 		id: 2,
+		summary: "Each service explained, with contact routes on every page.",
 		title: "JOPE Forwarders Limited",
 		slug: "jope-forwarders",
 		sector: "Clearing and forwarding",
@@ -310,13 +323,13 @@ export const projects = [
 		category: "web",
 		tags: ["Web Design", "Development", "UI/UX"],
 		description:
-			"A company website built to present services clearly and help potential clients understand the business quickly.",
+			"A company website for a Ugandan clearing and forwarding agent, with a page for each service and a quote button in the header.",
 		image: "/jope.webp",
 		thumb: "/thumbs/jope.webp",
 		color: "from-[#234f8f] to-[#182535]",
 		stats: {
 			duration: "2 weeks",
-			tech: "Figma, React, Tailwindcss",
+			tech: "Figma, React, Tailwind CSS",
 		},
 		link: "https://www.jopeforwardersug.com/",
 	},
@@ -344,12 +357,13 @@ export const projects = [
 	// 	color: "from-[#274f8d] to-[#1a2431]",
 	// 	stats: {
 	// 		duration: "4 weeks",
-	// 		tech: "Figma, React, Tailwindcss",
+	// 		tech: "Figma, React, Tailwind CSS",
 	// 	},
 	// 	link: "https://www.byorekoholdingsltd.com/",
 	// },
 	{
 		id: 9,
+		summary: "An online shop with grooming and boarding bookings.",
 		title: "Galaxy Pet Store",
 		slug: "galaxy-pet-store",
 		sector: "Retail and pet care",
@@ -375,12 +389,13 @@ export const projects = [
 		/* TODO: add duration and tech once confirmed */
 		stats: {
 			duration: "4 weeks",
-			tech: "Figma, React, Tailwindcss",
+			tech: "Figma, React, Tailwind CSS",
 		},
 		link: "https://galaxypetstoreug.com/",
 	},
 	{
 		id: 5,
+		summary: "Programme pages, donations and partner sign-ups.",
 		title: "Acts of Love Empowerment Foundation",
 		slug: "acts-of-love-foundation",
 		sector: "Non-profit",
@@ -398,7 +413,7 @@ export const projects = [
 		category: "web",
 		tags: ["Web Design", "Development", "NGO"],
 		description:
-			"A website built for a community-driven foundation focused on empowering people of all ages through outreach and support programmes.",
+			"A website for a Kampala foundation that runs outreach and support programmes, with donation and partner sign-up pages.",
 		image: "/actsoflove.webp",
 		thumb: "/thumbs/actsoflove.webp",
 		color: "from-[#8b1c1c] to-[#1e1010]",
@@ -410,6 +425,7 @@ export const projects = [
 	},
 	{
 		id: 7,
+		summary: "A video showcase with one-tap WhatsApp chat.",
 		title: "RAC Gadgets",
 		slug: "rac-gadgets",
 		sector: "Electronics sales and repair",
@@ -436,6 +452,7 @@ export const projects = [
 	},
 	{
 		id: 8,
+		summary: "Scholarship listings and a guided application path.",
 		title: "StudyInChinaNow",
 		slug: "studyinchinanow",
 		sector: "Education",
@@ -458,12 +475,13 @@ export const projects = [
 		/* TODO: add duration and tech once confirmed */
 		stats: {
 			duration: "4 weeks",
-			tech: "Figma, React, Tailwindcss",
+			tech: "Figma, React, Tailwind CSS",
 		},
 		link: "https://studyinchinanow.com/",
 	},
 	{
 		id: 6,
+		summary: "A product catalogue the client updates in-house.",
 		title: "High Flyer Trading Limited",
 		slug: "high-flyer-trading",
 		sector: "Home appliance retail",
@@ -479,7 +497,7 @@ export const projects = [
 		category: "web",
 		tags: ["Web Design", "Development", "CMS"],
 		description:
-			"An e-commerce website for a home appliance retailer, built with a fully integrated CMS so the team can update products and content themselves.",
+			"An online catalogue for a Kampala home appliance shop, with a content editor so the team can update products themselves.",
 		image: "/highflyer.webp",
 		thumb: "/thumbs/highflyer.webp",
 		color: "from-[#0d7377] to-[#0a2233]",
@@ -491,12 +509,13 @@ export const projects = [
 	},
 	{
 		id: 1,
+		summary: "A product gallery and dealer details.",
 		title: "Kainiu Investments Limited",
 		slug: "kainiu-investments",
-		sector: "Sales and distribution",
+		sector: "Tricycles and spare parts",
 		location: "Uganda",
 		/* Case study page (/work/kainiu-investments) */
-		brief: "Kainiu needed its products and dealer information presented clearly online, so customers and partners could see what the company sells and how to buy from it.",
+		brief: "Kainiu sells two and three-wheeled vehicles, tuk-tuks and spare parts. It needed its products and dealer information online, so customers and partners could see what the company sells and how to buy from it.",
 		built: [
 			"A redesigned company website with a clearer structure",
 			"A product gallery customers can browse on their phones",
@@ -508,7 +527,7 @@ export const projects = [
 		category: "web",
 		tags: ["Web Design", "Development", "UI/UX"],
 		description:
-			"A redesign and development project for a sales company that needed a clearer, stronger online presence.",
+			"A redesigned website for a Ugandan dealer in tricycles, tuk-tuks and spare parts, with a product gallery and dealer details.",
 		image: "/kainiu.webp",
 		thumb: "/thumbs/kainiu.webp",
 		color: "from-[#1c4d87] to-[#162233]",
@@ -519,3 +538,11 @@ export const projects = [
 		link: "https://www.kainiuinvestmentsltd.com/",
 	},
 ];
+
+/* Home page: every project in this order, and the ones in the large panels under the hero. */
+const byId = (id) => projects.find((p) => p.id === id);
+export const homeProjects = [13, 2, 9, 12, 11, 8, 10, 6, 5, 7, 14, 1].map(byId);
+export const panelProjects = [13, 9, 12, 11, 2].map(byId);
+
+export const shortTitle = (p) => p.title.replace(/ Limited$/, "");
+export const placeLine = (p) => [p.sector, p.location].filter(Boolean).join(", ");
