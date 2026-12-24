@@ -20,9 +20,8 @@ export default function Footer() {
 			<footer className="site-foot dark">
 				<div className="cols">
 					<div>
-						<Link to="/" className="brand">
-							<img src="/brand-mark-96.png" alt="" width="38" height="38" />
-							{BUSINESS.name}
+						<Link to="/" className="inline-block" aria-label={`${BUSINESS.name}, home`}>
+							<img src="/logo-stacked.svg" alt="" width="532" height="181" className="h-auto w-[176px]" />
 						</Link>
 						<p className="about-line">Website design, branding and IT support in {place}.</p>
 					</div>

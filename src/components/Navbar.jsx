@@ -34,8 +34,7 @@ export default function Navbar() {
 			</a>
 			<header className="site-head">
 				<Link to="/" className="brand" aria-label={`${BUSINESS.name}, home`} onClick={() => pathname === "/" && window.scrollTo({ top: 0 })}>
-					<img src="/brand-mark-96.png" alt="" width="38" height="38" />
-					{BUSINESS.name}
+					<img src="/logo-inline.svg" alt="" width="1170" height="121" />
 				</Link>
 				<button ref={button} type="button" className="menu-btn" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen((o) => !o)}>
 					{open ? "Close" : "Menu"}

@@ -64,7 +64,7 @@ function SignIn() {
 
 	return (
 		<div className="mx-auto mt-[12vh] w-full max-w-sm">
-			<img src="/brand-mark-96.png" alt="" width="40" height="40" className="h-10 w-10" />
+			<img src="/mark.svg" alt="" width="43" height="40" className="h-10 w-auto" />
 			<h1 className="mt-6 text-2xl font-semibold tracking-[-0.025em]" style={{ color: "var(--ink)" }}>
 				Bookings dashboard
 			</h1>
@@ -294,7 +294,7 @@ function Dashboard({ session }) {
 		<div className="mx-auto w-full max-w-4xl">
 			<header className="flex flex-wrap items-center justify-between gap-4">
 				<div className="flex items-center gap-3">
-					<img src="/brand-mark-96.png" alt="" width="36" height="36" className="h-9 w-9" />
+					<img src="/mark.svg" alt="" width="39" height="36" className="h-9 w-auto" />
 					<div>
 						<h1 className="text-xl font-semibold tracking-[-0.02em]" style={{ color: "var(--ink)" }}>
 							Bookings
