@@ -49,8 +49,8 @@ A founder-led, partner-backed studio: Martin Ssemugabi (founder) leads every pro
 - Live client websites with screenshots in `public/` and `public/thumbs/`: Kainiu Investments, JOPE Forwarders, Byoreko Holdings, Galaxy Pet Store, Acts of Love Empowerment Foundation, RAC Gadgets, StudyInChinaNow, High Flyer Trading.
 - Project facts in `src/utils/constants.jsx`: duration, tech, and a `delivered` line (what the site does). Result percentages were removed on 2026-09-28 because they were unsourced and repeated (four projects claimed ~95% satisfaction). Only reinstate a result with its source and timeframe.
 - Three client testimonials in `src/utils/constants.jsx` (two attributed to the same name; owner to confirm).
-- Founder headshot `public/Martin2.jpeg`; 3D cartoon illustrations of the founder in `public/cartoons/`.
-- Mood photography supplied by the owner in `public/photos/` (from `public/Image1-4.jpg`; Image1 and Image2 are AI-generated and had a Gemini watermark, cropped out). Illustrative only: not photos of Maverick's own team or office.
+- Original founder portraits: `public/Martin2.jpeg` and `public/martin.jpeg`.
+- Stock photos, 3D cartoons and duplicate screenshots were removed on 2026-12-24 at the owner's request. They remain in the Git history.
 - One Google review exists (text and rating not provided).
 - Absent, must not be fabricated: client logos (several clients have none), photos of the founder at work, team photos, review counts or ratings, awards, registration details.
 
