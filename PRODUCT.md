@@ -32,14 +32,14 @@ A founder-led, partner-backed studio: Martin Ssemugabi (founder) leads every pro
 - Stack: React 19 + Vite + Tailwind v4 single-page app with React Router, hosted on Netlify (confirmed from response headers, 2026-10-08). Each public page gets prerendered <head> tags at build; the booking API in api/ runs as Netlify Functions (netlify/functions, routed by public/_redirects).
 - Services: Web Design & Development, Business IT & Tech Solutions, Branding & Identity Design, UI/UX Design. Social Media Management and Data Analysis are hidden for now (still in constants.jsx).
 - Pricing: starting price UGX 1,000,000 (confirmed). Package names, inclusions, and prices above the starting price are open decisions and must be confirmed by the owner.
-- Theme: dark only, StratEdge-style (owner decision 2026-09-28, after a light version read as dull): near-black base, rounded panels, white type, Maverick azure as the single accent. No theme toggle.
+- Theme: light, no toggle (owner decision 2026-12-24, replaces the dark-only choice of 2026-09-28): white and light grey sections, charcoal (#191c1f) for contrast, logo blue (#0b72e0) for brand shapes only. Main buttons are black on light and white on dark. Corners 2px. Headings Big Shoulders, body Commissioner. The owner does not want: dark blue pages, eyebrow pills, round buttons with arrows, large rounded corners, gradients, borders on cards, or hover effects for show.
 - Open: Google Business Profile URL, business hours, star rating, typical turnaround, payment terms.
 
 ## Brand Commitments
 
 - Name: Maverick Digital Hub. Brand colours are blue, white, and black (logo at `public/logo.png`, azure mark around #1a8cf0).
 - Voice: warm, confident, plain English that sells outcomes to business owners without jargon; no exclamation marks, no hype words.
-- Standing direction (owner's choice, 2026-09-28): the lively corporate-services standard, at the craft level of the owner's references (Biztop, Creatix and Finoza consulting templates): deep colour fields alternating with light sections, real photography, floating proof cards over photos, pill buttons, a contact bar above the nav. Executed in Maverick's own blue, white and black; never copy the references' green and lime or their layouts one to one. A quiet, all-white document look was tried and rejected as boring. Executed since 2026-09-28 in the dark-only theme (see Theme): the light-section, contact-bar and photo-hero parts of this direction are superseded; its liveliness, rounded panels, pill buttons and floating proof cards stand.
+- Standing direction (owner approved the homepage preview, version 5, on 2026-12-24): a company site that is also a portfolio and an information site, with the right information visible at a glance. The M and V shapes from the logo carry the layout, with the founder standing inside the M. Only the founder appears as a person; no stock people on the home page. Every page is written into its HTML at build time so search engines and AI tools can read it. Next: redesign the case study, guide and service pages in the same style.
 
 ## Evidence on Hand
 

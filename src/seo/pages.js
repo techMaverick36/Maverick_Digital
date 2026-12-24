@@ -26,7 +26,7 @@ const crumbs = (site, items) => ({
 
 export const homeMeta = {
 	title: "Web Design Company in Kampala, Uganda",
-	description: `Web design company in Kampala. Professional websites, online shops and branding for Ugandan businesses, from ${formatUGX(BUSINESS.startingPrice)}. Book a free consultation.`,
+	description: `Web design company in Kampala. Professional websites, online shops and branding for Ugandan businesses, from ${formatUGX(BUSINESS.startingPrice)}. Book a free call.`,
 	path: "/",
 	faq: FAQ,
 };

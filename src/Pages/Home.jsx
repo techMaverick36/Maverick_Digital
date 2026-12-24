@@ -1,16 +1,15 @@
 import Navbar from "../components/Navbar";
-import Hero from "../components/Hero";
-import { Clients, Statement } from "../components/Proof";
-import Services from "../components/Services";
-import About from "../components/About";
-import SelectedWork from "../components/SelectedWork";
-import Process from "../components/Process";
-import Fees from "../components/Fees";
-import Testimonials from "../components/Testimonials";
-import Questions from "../components/Questions";
-import Booking from "../components/Booking";
 import Footer from "../components/Footer";
 import Seo from "../components/Seo";
+import Hero from "../components/home/Hero";
+import ProjectPanels from "../components/home/ProjectPanels";
+import Services from "../components/home/Services";
+import Work from "../components/home/Work";
+import Process from "../components/home/Process";
+import Pricing from "../components/home/Pricing";
+import About from "../components/home/About";
+import Questions from "../components/home/Questions";
+import Booking from "../components/Booking";
 import { homeMeta } from "../seo/pages";
 
 export default function Home() {
@@ -18,16 +17,14 @@ export default function Home() {
 		<>
 			<Seo {...homeMeta} />
 			<Navbar />
-			<main id="main">
+			<main id="main" className="home">
 				<Hero />
-				<Clients />
-				<SelectedWork />
-				<Statement />
+				<ProjectPanels />
 				<Services />
-				<About />
+				<Work />
 				<Process />
-				<Fees />
-				<Testimonials />
+				<Pricing />
+				<About />
 				<Questions />
 				<Booking />
 			</main>

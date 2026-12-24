@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowUpRight, CheckCircle, Quotes } from "@phosphor-icons/react";
+import { CheckCircle, Quotes } from "@phosphor-icons/react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CtaPanel from "../components/CtaPanel";
@@ -36,8 +36,8 @@ export default function CaseStudy() {
 			<Navbar />
 
 			<main id="main">
-				<section aria-labelledby="page-title" className="px-3 pt-3 md:px-4">
-					<div className="on-navy rounded-[28px] px-5 pb-12 pt-28 md:px-10 md:pb-16 md:pt-36" style={{ background: "var(--navy)" }}>
+				<section aria-labelledby="page-title">
+					<div className="on-navy px-5 pb-12 pt-12 md:px-10 md:pb-16 md:pt-20" style={{ background: "var(--navy)" }}>
 						<div className="mx-auto max-w-6xl">
 							<nav aria-label="Breadcrumb">
 								<ol className="flex flex-wrap items-center gap-2 text-[0.95rem]" style={{ color: "var(--on-navy-3)" }}>
@@ -50,23 +50,16 @@ export default function CaseStudy() {
 									<li aria-current="page">{p.title}</li>
 								</ol>
 							</nav>
-							<p className="chip mt-7">
-								<span className="chip-dot" aria-hidden="true" />
-								{p.sector} website{p.location && `, ${p.location}`}
-							</p>
 							<h1 id="page-title" className="h-hero mt-5 max-w-4xl text-[2.6rem] text-white md:text-6xl">
 								{p.title}
 							</h1>
 							<p className="lede mt-5 max-w-2xl">{p.description}</p>
 							<div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-								<a href={p.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary group">
+								<a href={p.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
 									Visit {host(p.link)}
-									<span className="btn-disc" aria-hidden="true">
-										<ArrowUpRight size={17} weight="bold" />
-									</span>
 									<span className="sr-only">(opens in a new tab)</span>
 								</a>
-								<Link to={bookHref("Website")} className="btn btn-outline btn-plain">
+								<Link to={bookHref("Website")} className="btn btn-outline">
 									Talk to us about a similar project
 								</Link>
 							</div>
@@ -82,10 +75,10 @@ export default function CaseStudy() {
 							width="1920"
 							height="1028"
 							fetchPriority="high"
-							className="block aspect-[16/10] w-full rounded-[14px] object-cover object-top"
+							className="block aspect-[16/10] w-full object-cover object-top"
 						/>
 						{p.detail && (
-							<div className="absolute -bottom-4 right-6 hidden w-[30%] overflow-hidden rounded-[12px] border-4 sm:block" style={{ boxShadow: "var(--shadow-float)", borderColor: "var(--paper)" }}>
+							<div className="absolute -bottom-4 right-6 hidden w-[30%] overflow-hidden border-4 sm:block" style={{ boxShadow: "var(--shadow-float)", borderColor: "var(--paper)" }}>
 								<img src={p.detail} alt={`${p.title} shop page on the website`} width="1200" height="604" loading="lazy" className="block w-full" />
 							</div>
 						)}
@@ -123,7 +116,7 @@ export default function CaseStudy() {
 												<dt className="text-sm" style={{ color: "var(--ink-3)" }}>
 													{r.label}
 												</dt>
-												<dd className="num mt-1 text-3xl font-bold tracking-[-0.03em]" style={{ color: "var(--ink)" }}>
+												<dd className="num mt-1 text-3xl font-bold" style={{ color: "var(--ink)" }}>
 													{r.value}
 												</dd>
 												{r.source && (
@@ -202,10 +195,10 @@ export default function CaseStudy() {
 								{more.map((o) => (
 									<li key={o.id}>
 										<Link to={`/work/${o.slug}`} className="card group block h-full p-3">
-											<div className="zoom overflow-hidden rounded-[12px]">
+											<div className="overflow-hidden">
 												<img src={o.thumb} alt={`${o.title} website`} width="900" height="482" loading="lazy" className="block aspect-[16/10] w-full object-cover object-top" />
 											</div>
-											<p className="mt-4 px-2 text-lg font-semibold tracking-[-0.02em]" style={{ color: "var(--ink)" }}>
+											<p className="mt-4 px-2 text-lg font-semibold" style={{ color: "var(--ink)" }}>
 												{o.title}
 											</p>
 											<p className="mt-1 px-2 pb-2 text-[0.95rem]" style={{ color: "var(--ink-3)" }}>
@@ -219,7 +212,7 @@ export default function CaseStudy() {
 					</section>
 				)}
 
-				<CtaPanel title="Want a website like" highlight="this one?" lede="Book a free 30-minute consultation. You get a written quote before any work begins." topic="Website" />
+				<CtaPanel title="Want a website like" highlight="this one?" lede="Book a free 30-minute call. You get a written quote before any work begins." topic="Website" />
 			</main>
 
 			<Footer />

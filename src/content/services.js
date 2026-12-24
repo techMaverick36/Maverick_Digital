@@ -9,14 +9,14 @@ import { BUSINESS, formatUGX } from "../utils/business.js";
  * leave the field out: the page then hides that part instead of guessing.
  *
  * Fields
- *   slug, name (short), topic (booking topic, must be in SERVICES in utils/booking.js)
+ *   slug, footerName (footer link text), name (short), topic (booking topic, must be in SERVICES in utils/booking.js)
  *   seoTitle, seoDescription: for Google and link previews
  *   image, imagePosition: photo behind the header (optional)
  *   title + highlight: the h1;  lede: one-sentence summary
  *   forWho: who it suits (optional);  explainer: plain-English meaning (optional)
  *   includes: [{ title, text }]: what the client gets
  *   extras: [{ title, text }]: available, quoted separately (optional)
- *   price: { from } in UGX, or null for "quoted after a free consultation"
+ *   price: { from } in UGX, or null for "quoted after a free call"
  *   workTag: projects whose tags include this appear as related work (optional)
  *   faqs: [{ q, a }]: only questions with confirmed answers, and nothing already said above
  *   guides: slugs from content/guides.js that help with this service
@@ -25,6 +25,7 @@ import { BUSINESS, formatUGX } from "../utils/business.js";
 export const servicePages = [
 	{
 		slug: "web-design",
+		footerName: "Web design in Kampala",
 		image: "/photos/service-web-design.webp",
 		imagePosition: "75% center",
 		name: "Web design",
@@ -68,6 +69,7 @@ export const servicePages = [
 	},
 	{
 		slug: "branding",
+		footerName: "Logo design and branding",
 		image: "/photos/service-branding.webp",
 		imagePosition: "65% center",
 		name: "Branding",
@@ -100,6 +102,7 @@ export const servicePages = [
 	},
 	{
 		slug: "ui-ux-design",
+		footerName: "UI/UX design for apps",
 		image: "/photos/service-ui-ux-design.webp",
 		imagePosition: "center",
 		name: "UI/UX design",
@@ -130,6 +133,7 @@ export const servicePages = [
 	},
 	{
 		slug: "it-support",
+		footerName: "Business IT support",
 		image: "/photos/service-it-support.webp",
 		imagePosition: "center 40%",
 		name: "IT support",

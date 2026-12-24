@@ -1,5 +1,5 @@
-import React, { Suspense, lazy } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Suspense, lazy } from "react";
+import { Routes, Route } from "react-router-dom";
 import Home from "./Pages/Home";
 import Portfolio from "./Pages/Portfolio";
 import CaseStudy from "./Pages/CaseStudy";
@@ -12,9 +12,10 @@ import ScrollToTop from "./components/ScrollToTop";
 /* Loaded only when /admin is opened, so visitors never download the dashboard or Supabase. */
 const Admin = lazy(() => import("./Pages/Admin"));
 
+/* Every route. The router itself is added by main.jsx (browser) and entry-server.jsx (build). */
 const App = () => {
 	return (
-		<Router>
+		<>
 			<ScrollToTop />
 			<Routes>
 				<Route path="/" element={<Home />} />
@@ -33,7 +34,7 @@ const App = () => {
 				/>
 				<Route path="*" element={<NotFound />} />
 			</Routes>
-		</Router>
+		</>
 	);
 };
 

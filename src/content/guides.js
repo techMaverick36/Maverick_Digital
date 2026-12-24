@@ -2,7 +2,7 @@ import { BUSINESS, formatUGX } from "../utils/business.js";
 
 /*
  * Guides for business owners (/guides). Each answers a question Ugandan business
- * owners search for before they hire a web designer, then offers a free consultation.
+ * owners search for before they hire a web designer, then offers a free call.
  *
  * Writing rules: short sentences, everyday words, and explain any technical term the
  * first time it appears. Many readers use English as a second language and are not
@@ -19,6 +19,7 @@ const START = formatUGX(BUSINESS.startingPrice);
 export const guides = [
 	{
 		slug: "website-cost-in-uganda",
+		teaser: "What changes the price, and the costs that come back every year.",
 		image: "/photos/hero-laptop.webp",
 		imagePosition: "70% 50%",
 		title: "How much does a website cost in Uganda?",
@@ -85,7 +86,7 @@ export const guides = [
 			{
 				heading: "How we price our work",
 				paragraphs: [
-					"We start with a free 30-minute consultation, where we learn about your business and what you need the website to do. Then we send you a written quote. It lists the pages, the features, the timeline and the yearly costs, so there are no surprises.",
+					"We start with a free 30-minute call, where we learn about your business and what you need the website to do. Then we send you a written quote. It lists the pages, the features, the timeline and the yearly costs, so there are no surprises.",
 					"Every website on our work page is live. Open them and judge our work before you decide.",
 				],
 			},
@@ -93,6 +94,7 @@ export const guides = [
 	},
 	{
 		slug: "signs-your-website-is-outdated",
+		teaser: "Check your current site before you pay for a new one.",
 		image: "/photos/office-wireframes.webp",
 		imagePosition: "center 35%",
 		title: "7 signs your company website is outdated",
@@ -157,6 +159,7 @@ export const guides = [
 	},
 	{
 		slug: "before-you-hire-a-web-designer",
+		teaser: "What to gather first, and why it saves time.",
 		image: "/photos/wireframe-sketch.webp",
 		imagePosition: "center 60%",
 		title: "What to prepare before you hire a web designer",
@@ -166,7 +169,7 @@ export const guides = [
 		intro:
 			"Most website projects are not slowed down by the design. They are slowed down by waiting: for text, for photos, for passwords and for decisions. If you prepare a few things first, you can save weeks and keep the cost down.",
 		topic: "Website",
-		cta: "Book a free consultation",
+		cta: "Book a free call",
 		sections: [
 			{
 				heading: "Decide the main job of your website",
@@ -221,12 +224,13 @@ export const guides = [
 			},
 			{
 				heading: "Not ready yet?",
-				paragraphs: ["That is fine. Bring what you have to a free consultation. We will tell you what is missing and help you prepare the rest."],
+				paragraphs: ["That is fine. Bring what you have to a free call. We will tell you what is missing and help you prepare the rest."],
 			},
 		],
 	},
 	{
 		slug: "mobile-money-payments-on-your-website",
+		teaser: "Taking payments online in Uganda.",
 		image: "/galaxypet-shop.webp",
 		imagePosition: "center top",
 		title: "Accepting Mobile Money on your website",
@@ -289,7 +293,7 @@ export const guides = [
 				heading: "Do you need online payments yet?",
 				paragraphs: [
 					"If you sell a few large services, an invoice and your Mobile Money merchant number may be enough for now. Online payments are most useful when you have many smaller payments, such as shop orders, bookings, event tickets or donations.",
-					"We build websites that take payments, including online shops and booking systems. Book a free consultation and tell us how your customers like to pay.",
+					"We build websites that take payments, including online shops and booking systems. Book a free call and tell us how your customers like to pay.",
 				],
 			},
 		],

@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, CheckCircle, Phone } from "@phosphor-icons/react";
+import { CheckCircle, Phone } from "@phosphor-icons/react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CtaPanel from "../components/CtaPanel";
@@ -15,7 +15,7 @@ import { panelPhoto } from "../utils/panelPhoto";
 
 /* How every service starts: true for all of them, and the main worry it answers is "what am I committing to?" */
 const START_STEPS = [
-	{ title: "Free consultation", text: `A 30-minute call or meeting with ${BUSINESS.founder.split(" ")[0]} about your business and what you need.` },
+	{ title: "Free call", text: `A 30-minute call or meeting with ${BUSINESS.founder.split(" ")[0]} about your business and what you need.` },
 	{ title: "Written quote", text: "The scope, timeline and fee, in writing." },
 	{ title: "Work starts when you approve", text: "Nothing begins until you have agreed the quote." },
 ];
@@ -44,8 +44,8 @@ export default function ServicePage() {
 			<Navbar />
 
 			<main id="main">
-				<section aria-labelledby="page-title" className="px-3 pt-3 md:px-4">
-					<div className="on-navy rounded-[28px] px-5 pb-12 pt-28 md:px-10 md:pb-16 md:pt-36" style={s.image ? panelPhoto(s.image, s.imagePosition) : { background: "var(--navy)" }}>
+				<section aria-labelledby="page-title">
+					<div className="on-navy px-5 pb-12 pt-12 md:px-10 md:pb-16 md:pt-20" style={s.image ? panelPhoto(s.image, s.imagePosition) : { background: "var(--navy)" }}>
 						<div className="mx-auto max-w-6xl">
 							<nav aria-label="Breadcrumb">
 								<ol className="flex flex-wrap items-center gap-2 text-[0.95rem]" style={{ color: "var(--on-navy-3)" }}>
@@ -59,7 +59,7 @@ export default function ServicePage() {
 								</ol>
 							</nav>
 							<h1 id="page-title" className="h-hero mt-7 max-w-4xl text-[2.6rem] text-white md:text-6xl">
-								{s.title} <span className="hl">{s.highlight}</span>
+								{s.title} {s.highlight}
 							</h1>
 							<p className="lede mt-5 max-w-2xl">{s.lede}</p>
 							<p className="mt-6 text-[1.05rem] text-white">
@@ -69,17 +69,14 @@ export default function ServicePage() {
 										<span style={{ color: "var(--on-navy-3)" }}>, with a written quote before any work begins.</span>
 									</>
 								) : (
-									<span style={{ color: "var(--on-navy-2)" }}>Priced in a written quote after your free consultation.</span>
+									<span style={{ color: "var(--on-navy-2)" }}>Priced in a written quote after your free call.</span>
 								)}
 							</p>
 							<div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-								<Link to={bookHref(s.topic)} className="btn btn-primary group">
-									Book a free consultation
-									<span className="btn-disc" aria-hidden="true">
-										<ArrowUpRight size={17} weight="bold" />
-									</span>
+								<Link to={bookHref(s.topic)} className="btn btn-primary">
+									Book a free call
 								</Link>
-								<a href={telHref()} className="btn btn-outline btn-plain">
+								<a href={telHref()} className="btn btn-outline">
 									<Phone size={18} weight="bold" aria-hidden="true" />
 									<span className="num">Call {BUSINESS.phones[0].display}</span>
 								</a>
@@ -128,7 +125,7 @@ export default function ServicePage() {
 								<section aria-labelledby="extras" className="mt-14">
 									<H2 id="extras">Also available</H2>
 									<p className="mt-3 text-[1.05rem]" style={{ color: "var(--ink-3)" }}>
-										Quoted separately, after your free consultation.
+										Quoted separately, after your free call.
 									</p>
 									<ul className="mt-6 grid gap-4">
 										{s.extras.map((item) => (
@@ -151,7 +148,7 @@ export default function ServicePage() {
 									<dl className="mt-6 grid gap-6">
 										{s.faqs.map((f) => (
 											<div key={f.q} className="border-t pt-6" style={{ borderColor: "var(--rule)" }}>
-												<dt className="text-lg font-semibold tracking-[-0.015em]" style={{ color: "var(--ink)" }}>
+												<dt className="text-lg font-semibold" style={{ color: "var(--ink)" }}>
 													{f.q}
 												</dt>
 												<dd className="mt-2 leading-relaxed" style={{ color: "var(--ink-2)" }}>
@@ -185,11 +182,8 @@ export default function ServicePage() {
 										</li>
 									))}
 								</ol>
-								<Link to={bookHref(s.topic)} className="btn btn-primary group mt-7 w-full justify-between">
-									Book a free consultation
-									<span className="btn-disc" aria-hidden="true">
-										<ArrowUpRight size={17} weight="bold" />
-									</span>
+								<Link to={bookHref(s.topic)} className="btn btn-primary mt-7 w-full">
+									Book a free call
 								</Link>
 							</div>
 						</aside>
@@ -209,10 +203,10 @@ export default function ServicePage() {
 								{work.map((p) => (
 									<li key={p.id}>
 										<Link to={`/work/${p.slug}`} className="card group block h-full p-3">
-											<div className="zoom overflow-hidden rounded-[12px]">
+											<div className="overflow-hidden">
 												<img src={p.thumb} alt={`${p.title} website`} width="900" height="482" loading="lazy" className="block aspect-[16/10] w-full object-cover object-top" />
 											</div>
-											<p className="mt-4 px-2 text-lg font-semibold tracking-[-0.02em]" style={{ color: "var(--ink)" }}>
+											<p className="mt-4 px-2 text-lg font-semibold" style={{ color: "var(--ink)" }}>
 												{p.title}
 											</p>
 											<p className="mt-1 px-2 pb-2 text-[0.95rem]" style={{ color: "var(--ink-3)" }}>
@@ -238,7 +232,6 @@ export default function ServicePage() {
 										<li key={g.slug}>
 											<Link to={`/guides/${g.slug}`} className="link inline-flex items-center gap-2 py-1.5 text-[1.05rem]">
 												{g.title}
-												<ArrowRight size={15} aria-hidden="true" />
 											</Link>
 										</li>
 									))}
@@ -254,7 +247,6 @@ export default function ServicePage() {
 									<li key={o.slug}>
 										<Link to={`/services/${o.slug}`} className="link inline-flex items-center gap-2 py-1.5 text-[1.05rem]">
 											{o.name}
-											<ArrowRight size={15} aria-hidden="true" />
 										</Link>
 									</li>
 								))}

@@ -2,5 +2,7 @@
 # Real files win: each page's prerendered .html, images, sitemap.xml are served as they are.
 # The booking API (api/*.js, wrapped in netlify/functions/)
 /api/*  /.netlify/functions/:splat  200
-# Every other path is a page of the React app (e.g. /admin, /work/<slug>)
-/*      /index.html                 200
+# The bookings dashboard is not prerendered: an empty shell that React fills in
+/admin  /app.html  200
+# Anything else is a page that does not exist
+/*      /404.html  404

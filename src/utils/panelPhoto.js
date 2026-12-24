@@ -1,8 +1,7 @@
-/* Photo behind a navy header panel: a navy wash keeps the white text readable on the
-   left, and lets the photo show through on the right. */
+/* Photo behind a page header, under one flat dark wash so the white text stays readable. */
 export const panelPhoto = (src, position = "center") => ({
 	backgroundColor: "var(--navy)",
-	backgroundImage: `linear-gradient(90deg, rgba(16,21,28,0.94) 0%, rgba(16,21,28,0.84) 50%, rgba(16,21,28,0.6) 100%), url('${src}')`,
+	backgroundImage: `linear-gradient(#191c1fd1, #191c1fd1), url('${src}')`,
 	backgroundSize: "cover",
 	backgroundPosition: position,
 });

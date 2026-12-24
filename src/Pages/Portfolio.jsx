@@ -7,6 +7,7 @@ import CtaPanel from "../components/CtaPanel";
 import Seo from "../components/Seo";
 import { projects } from "../utils/constants";
 import { portfolioMeta } from "../seo/pages";
+import { panelPhoto } from "../utils/panelPhoto";
 
 export default function PortfolioPage() {
 	return (
@@ -15,21 +16,15 @@ export default function PortfolioPage() {
 			<Navbar />
 
 			<main id="main">
-				<section aria-labelledby="page-title" className="px-3 pt-3 md:px-4">
-					<div className="on-navy rounded-[28px] px-5 pb-14 pt-28 md:px-10 md:pb-20 md:pt-36" style={{
-							backgroundColor: "var(--navy)",
-							backgroundImage:
-								"linear-gradient(90deg, rgba(16,21,28,0.94) 0%, rgba(16,21,28,0.82) 55%, rgba(16,21,28,0.6) 100%), url('/photos/hero-laptop.webp')",
-							backgroundSize: "cover",
-							backgroundPosition: "center 40%",
-						}}>
+				<section aria-labelledby="page-title">
+					<div className="on-navy px-5 pb-14 pt-12 md:px-10 md:pb-20 md:pt-20" style={panelPhoto("/photos/hero-laptop.webp", "center 40%")}>
 						<div className="mx-auto max-w-6xl">
 							<Link to="/" className="link inline-flex items-center gap-1.5 text-[0.95rem]">
 								<ArrowLeft size={16} aria-hidden="true" />
 								Back to home
 							</Link>
 							<h1 id="page-title" className="h-hero mt-7 max-w-4xl text-5xl text-white md:text-[4rem]">
-								Every project, <span className="hl">all live.</span>
+								Every project, all live.
 							</h1>
 							<p className="lede mt-5">
 								{projects.length} websites for organisations in Uganda and beyond, from tour operators and safari companies

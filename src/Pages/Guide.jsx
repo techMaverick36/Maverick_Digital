@@ -1,5 +1,4 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowUpRight } from "@phosphor-icons/react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CtaPanel from "../components/CtaPanel";
@@ -33,8 +32,8 @@ export default function Guide() {
 
 			<main id="main">
 				<article>
-					<header className="px-3 pt-3 md:px-4">
-						<div className="on-navy rounded-[28px] px-5 pb-12 pt-28 md:px-10 md:pb-16 md:pt-36" style={panelPhoto(g.image, g.imagePosition)}>
+					<header>
+						<div className="on-navy px-5 pb-12 pt-12 md:px-10 md:pb-16 md:pt-20" style={panelPhoto(g.image, g.imagePosition)}>
 							<div className="mx-auto max-w-3xl">
 								<nav aria-label="Breadcrumb">
 									<ol className="flex flex-wrap items-center gap-2 text-[0.95rem]" style={{ color: "var(--on-navy-3)" }}>
@@ -105,14 +104,11 @@ export default function Guide() {
 							))}
 
 							<div className="card mt-14 flex flex-col items-start gap-5 p-7 sm:flex-row sm:items-center sm:justify-between" style={{ background: "var(--azure-tint)", borderColor: "transparent" }}>
-								<p className="text-lg font-semibold tracking-[-0.02em]" style={{ color: "var(--ink)" }}>
+								<p className="text-lg font-semibold" style={{ color: "var(--ink)" }}>
 									Free, 30 minutes, with {BUSINESS.founder.split(" ")[0]}. No obligation.
 								</p>
-								<Link to={bookHref(g.topic)} className="btn btn-primary group shrink-0">
+								<Link to={bookHref(g.topic)} className="btn btn-primary shrink-0">
 									{g.cta}
-									<span className="btn-disc" aria-hidden="true">
-										<ArrowUpRight size={17} weight="bold" />
-									</span>
 								</Link>
 							</div>
 						</div>
@@ -128,11 +124,11 @@ export default function Guide() {
 							<ul className="mt-6 grid gap-4 md:grid-cols-3">
 								{others.map((o) => (
 									<li key={o.slug}>
-										<Link to={`/guides/${o.slug}`} className="card spot block h-full p-6">
+										<Link to={`/guides/${o.slug}`} className="card block h-full p-6">
 											<p className="text-sm" style={{ color: "var(--ink-3)" }}>
 												{readMinutes(o)} min read
 											</p>
-											<p className="mt-2 text-lg font-semibold tracking-[-0.02em]" style={{ color: "var(--ink)" }}>
+											<p className="mt-2 text-lg font-semibold" style={{ color: "var(--ink)" }}>
 												{o.title}
 											</p>
 										</Link>

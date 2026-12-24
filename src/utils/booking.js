@@ -141,7 +141,7 @@ export function bookingMessage({ reference, day, hour, service, callType, detail
 	return [
 		`Hello ${BUSINESS.founder.split(" ")[0]},`,
 		"",
-		"I would like to book a free consultation with Maverick Digital Hub.",
+		"I would like to book a free call with Maverick Digital Hub.",
 		"",
 		`Reference: ${reference}`,
 		`Preferred time: ${day.long}, ${formatHour(hour)} (EAT)`,
