@@ -17,7 +17,7 @@ export default function Home() {
 		<>
 			<Seo {...homeMeta} />
 			<Navbar />
-			<main id="main" className="home">
+			<main id="main" className="site home">
 				<Hero />
 				<ProjectPanels />
 				<Services />

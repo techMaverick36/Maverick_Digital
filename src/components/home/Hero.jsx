@@ -1,8 +1,8 @@
+import FounderM from "../FounderM";
 import { BUSINESS, formatUGX, whatsappHref } from "../../utils/business";
 
 const FIRST = BUSINESS.founder.split(" ")[0];
 
-/* The blue M is the shape in the logo, drawn in two parts: the V sits behind Martin, the legs in front. */
 export default function Hero() {
 	return (
 		<section className="hero" aria-labelledby="hero-title">
@@ -24,16 +24,11 @@ export default function Hero() {
 				</div>
 			</div>
 			<div className="stand">
-				<svg viewBox="0 0 760 690" aria-hidden="true">
-					<path d="M0 20 380 318 760 20V200L380 498 0 200Z" />
-				</svg>
-				<img src="/martin-cutout.webp" width="880" height="1100" fetchPriority="high" alt={`${BUSINESS.founder}, founder of ${BUSINESS.name}`} />
-				<svg viewBox="0 0 760 690" aria-hidden="true">
-					<path d="M0 20 150 138V690H0ZM760 20 610 138V690H760Z" />
-				</svg>
-				<p className="name-tag">
-					<b>{BUSINESS.founder}</b> Founder
-				</p>
+				<FounderM src="/martin-cutout.webp" width="880" height="1100" fetchPriority="high" alt={`${BUSINESS.founder}, founder of ${BUSINESS.name}`}>
+					<p className="name-tag">
+						<b>{BUSINESS.founder}</b> Founder
+					</p>
+				</FounderM>
 			</div>
 		</section>
 	);

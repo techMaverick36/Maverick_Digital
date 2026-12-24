@@ -39,7 +39,10 @@ A founder-led, partner-backed studio: Martin Ssemugabi (founder) leads every pro
 
 - Name: Maverick Digital Hub. Brand colours are blue, white, and black (azure #1a8cf0). Logo (2026-12-24): the M of "Maverick" has a mouse pointer as its left leg; master files in `brand/`. Never set the M mark beside the full name, it reads as a double M.
 - Voice: warm, confident, plain English that sells outcomes to business owners without jargon; no exclamation marks, no hype words.
-- Standing direction (owner approved the homepage preview, version 5, on 2026-12-24): a company site that is also a portfolio and an information site, with the right information visible at a glance. The M and V shapes from the logo carry the layout, with the founder standing inside the M. Only the founder appears as a person; no stock people on the home page. Every page is written into its HTML at build time so search engines and AI tools can read it. Next: redesign the case study, guide and service pages in the same style.
+- Standing direction (owner approved the homepage preview, version 5, on 2026-12-24): a company site that is also a portfolio and an information site, with the right information visible at a glance. The M and V shapes from the logo carry the layout, with the founder standing inside the M. Only the founder appears as a person; no stock people on the home page. Every page is written into its HTML at build time so search engines and AI tools can read it. The work, case study, guide and service pages use the same style (2026-12-24).
+- Case study pages: only facts visible on the client's live site or confirmed by the owner. Notes and close-up crops are in `src/content/work.js`.
+- Guides: each one opens with a direct answer of 40 to 60 words, because search engines and AI tools quote it. Prices from other companies stay out until the owner confirms them.
+- Link preview images are in `public/og/` (1200x630): one per project, guide and service.
 
 ## Evidence on Hand
 

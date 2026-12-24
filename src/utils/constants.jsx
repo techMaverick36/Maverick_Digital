@@ -323,13 +323,13 @@ export const projects = [
 		category: "web",
 		tags: ["Web Design", "Development", "UI/UX"],
 		description:
-			"A company website built to present services clearly and help potential clients understand the business quickly.",
+			"A company website for a Ugandan clearing and forwarding agent, with a page for each service and a quote button in the header.",
 		image: "/jope.webp",
 		thumb: "/thumbs/jope.webp",
 		color: "from-[#234f8f] to-[#182535]",
 		stats: {
 			duration: "2 weeks",
-			tech: "Figma, React, Tailwindcss",
+			tech: "Figma, React, Tailwind CSS",
 		},
 		link: "https://www.jopeforwardersug.com/",
 	},
@@ -357,7 +357,7 @@ export const projects = [
 	// 	color: "from-[#274f8d] to-[#1a2431]",
 	// 	stats: {
 	// 		duration: "4 weeks",
-	// 		tech: "Figma, React, Tailwindcss",
+	// 		tech: "Figma, React, Tailwind CSS",
 	// 	},
 	// 	link: "https://www.byorekoholdingsltd.com/",
 	// },
@@ -389,7 +389,7 @@ export const projects = [
 		/* TODO: add duration and tech once confirmed */
 		stats: {
 			duration: "4 weeks",
-			tech: "Figma, React, Tailwindcss",
+			tech: "Figma, React, Tailwind CSS",
 		},
 		link: "https://galaxypetstoreug.com/",
 	},
@@ -413,7 +413,7 @@ export const projects = [
 		category: "web",
 		tags: ["Web Design", "Development", "NGO"],
 		description:
-			"A website built for a community-driven foundation focused on empowering people of all ages through outreach and support programmes.",
+			"A website for a Kampala foundation that runs outreach and support programmes, with donation and partner sign-up pages.",
 		image: "/actsoflove.webp",
 		thumb: "/thumbs/actsoflove.webp",
 		color: "from-[#8b1c1c] to-[#1e1010]",
@@ -475,7 +475,7 @@ export const projects = [
 		/* TODO: add duration and tech once confirmed */
 		stats: {
 			duration: "4 weeks",
-			tech: "Figma, React, Tailwindcss",
+			tech: "Figma, React, Tailwind CSS",
 		},
 		link: "https://studyinchinanow.com/",
 	},
@@ -497,7 +497,7 @@ export const projects = [
 		category: "web",
 		tags: ["Web Design", "Development", "CMS"],
 		description:
-			"An e-commerce website for a home appliance retailer, built with a fully integrated CMS so the team can update products and content themselves.",
+			"An online catalogue for a Kampala home appliance shop, with a content editor so the team can update products themselves.",
 		image: "/highflyer.webp",
 		thumb: "/thumbs/highflyer.webp",
 		color: "from-[#0d7377] to-[#0a2233]",
@@ -512,10 +512,10 @@ export const projects = [
 		summary: "A product gallery and dealer details.",
 		title: "Kainiu Investments Limited",
 		slug: "kainiu-investments",
-		sector: "Sales and distribution",
+		sector: "Tricycles and spare parts",
 		location: "Uganda",
 		/* Case study page (/work/kainiu-investments) */
-		brief: "Kainiu needed its products and dealer information presented clearly online, so customers and partners could see what the company sells and how to buy from it.",
+		brief: "Kainiu sells two and three-wheeled vehicles, tuk-tuks and spare parts. It needed its products and dealer information online, so customers and partners could see what the company sells and how to buy from it.",
 		built: [
 			"A redesigned company website with a clearer structure",
 			"A product gallery customers can browse on their phones",
@@ -527,7 +527,7 @@ export const projects = [
 		category: "web",
 		tags: ["Web Design", "Development", "UI/UX"],
 		description:
-			"A redesign and development project for a sales company that needed a clearer, stronger online presence.",
+			"A redesigned website for a Ugandan dealer in tricycles, tuk-tuks and spare parts, with a product gallery and dealer details.",
 		image: "/kainiu.webp",
 		thumb: "/thumbs/kainiu.webp",
 		color: "from-[#1c4d87] to-[#162233]",

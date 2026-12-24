@@ -1,73 +1,45 @@
 import { Link } from "react-router-dom";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import CtaPanel from "../components/CtaPanel";
-import Seo from "../components/Seo";
-import { guides, readMinutes } from "../content/guides";
+import Page from "../components/Page";
+import { formatGuideDate, guides, readMinutes } from "../content/guides";
 import { guidesMeta } from "../seo/pages";
-import { panelPhoto } from "../utils/panelPhoto";
 
 export default function Guides() {
 	return (
-		<>
-			<Seo {...guidesMeta} />
-			<Navbar />
+		<Page meta={guidesMeta}>
+			<section className="head in">
+				<h1>
+					Website guides <span>for business owners</span> in Uganda
+				</h1>
+				<div className="head-side">
+					<p className="intro">What a website costs, when to replace yours, what to prepare, and how to take Mobile Money. Each guide starts with the short answer.</p>
+				</div>
+			</section>
 
-			<main id="main">
-				<section aria-labelledby="page-title">
-					<div className="on-navy px-5 pb-14 pt-12 md:px-10 md:pb-20 md:pt-20" style={panelPhoto("/photos/digital-profiles.webp", "60% 40%")}>
-						<div className="mx-auto max-w-6xl">
-							<h1 id="page-title" className="h-hero mt-6 max-w-4xl text-5xl text-white md:text-[4rem]">
-								Clear answers about your website.
-							</h1>
-							<p className="lede mt-5 max-w-2xl">
-								What a website costs in Uganda, how to tell if yours needs updating, and what to prepare before you hire a web designer. Written for business
-								owners, in plain English.
-							</p>
-						</div>
-					</div>
-				</section>
-
-				<section aria-label="Guides" className="px-5 py-14 md:px-10 md:py-20">
-					<ul className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2">
-						{guides.map((g) => (
-							<li key={g.slug}>
-								<Link to={`/guides/${g.slug}`} className="card group flex h-full flex-col p-3">
-									<div className="overflow-hidden">
-										<img
-											src={g.image}
-											alt=""
-											width="1600"
-											height="900"
-											loading="lazy"
-											className="block aspect-[16/7] w-full object-cover"
-											style={{ objectPosition: g.imagePosition }}
-										/>
-									</div>
-									<div className="flex flex-1 flex-col px-4 pb-4 pt-6 md:px-5">
-										<p className="text-sm" style={{ color: "var(--ink-3)" }}>
-											{readMinutes(g)} min read
-										</p>
-										<h2 className="mt-3 text-2xl font-semibold" style={{ color: "var(--ink)" }}>
-											{g.title}
-										</h2>
-										<p className="mt-3 leading-relaxed" style={{ color: "var(--ink-2)" }}>
-											{g.intro}
-										</p>
-										<span className="link mt-auto inline-flex items-center gap-1.5 pt-6 font-semibold">
-											Read the guide
-										</span>
-									</div>
+			<section className="in guide-rows" aria-label="Guides">
+				<ul>
+					{guides.map((g) => (
+						<li key={g.slug}>
+							<div>
+								<h2>
+									<Link to={`/guides/${g.slug}`}>{g.title}</Link>
+								</h2>
+								<p className="when">
+									{readMinutes(g)} min read, updated {formatGuideDate(g.updated ?? g.date)}
+								</p>
+							</div>
+							<div>
+								<p>{g.answer}</p>
+								<Link className="text-link" to={`/guides/${g.slug}`} aria-label={`Read the full guide: ${g.title}`}>
+									Read the full guide
 								</Link>
-							</li>
-						))}
-					</ul>
-				</section>
+							</div>
+						</li>
+					))}
+				</ul>
+			</section>
 
-				<CtaPanel title="Have a question about" highlight="your website?" lede="Book a free 30-minute call and ask us directly. No obligation." />
-			</main>
-
-			<Footer />
-		</>
+			<CtaPanel title="Ask Martin your question" text="Book a free 30-minute call, or send it on WhatsApp." message="Hello Martin, I have a question about my website." />
+		</Page>
 	);
 }

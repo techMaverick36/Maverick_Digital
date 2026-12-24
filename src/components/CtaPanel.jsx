@@ -1,34 +1,29 @@
 import { Link } from "react-router-dom";
-import { BUSINESS, telHref } from "../utils/business";
+import FounderM from "./FounderM";
+import { BUSINESS, whatsappHref } from "../utils/business";
 import { bookHref } from "../utils/bookingEvents";
 
-/* Closing call to action for inner pages: book (with a topic preselected) or call. */
-const CtaPanel = ({
-	id = "next-title",
-	title = "Want your business to be",
-	highlight = "next?",
-	lede = "Book a free 30-minute call. No obligation.",
-	cta = "Book a free call",
-	topic,
-}) => (
-	<section aria-labelledby={id} className="on-navy px-5 py-14 text-white md:px-10 md:py-20" style={{ background: "var(--navy)" }}>
-		<div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-			<div>
-				<h2 id={id} className="h-section text-4xl md:text-5xl">
-					{title} {highlight}
-				</h2>
-				<p className="lede mt-3">{lede}</p>
-			</div>
-			<div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-				<Link to={bookHref(topic)} className="btn btn-primary">
-					{cta}
-				</Link>
-				<a href={telHref()} className="btn btn-outline num">
-					Call {BUSINESS.phones[0].display}
-				</a>
-			</div>
-		</div>
-	</section>
-);
+const FIRST = BUSINESS.founder.split(" ")[0];
 
-export default CtaPanel;
+/* Last section of every inner page: book (with a topic preselected) or WhatsApp. The M stands on the blue contact strip. */
+export default function CtaPanel({ title, text = `30 minutes with ${FIRST}. You leave with a clear recommendation and an idea of the cost.`, topic, message = `Hello ${FIRST}, I would like to talk about a project.` }) {
+	return (
+		<section className="cta dark in" aria-labelledby="cta-title">
+			<div>
+				<h2 id="cta-title">{title}</h2>
+				<p className="sub">{text}</p>
+				<div className="actions">
+					<Link to={bookHref(topic)} className="btn">
+						Book a free call
+					</Link>
+					<a href={whatsappHref(message)} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
+						WhatsApp {FIRST}
+					</a>
+				</div>
+			</div>
+			<div className="mini-m">
+				<FounderM src="/martin-cutout-440.webp" width="440" height="550" loading="lazy" alt={`${BUSINESS.founder}, founder`} />
+			</div>
+		</section>
+	);
+}

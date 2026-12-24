@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { homeProjects, placeLine, shortTitle } from "../../utils/constants";
+import ProjectTile from "../ProjectTile";
+import { homeProjects } from "../../utils/constants";
 
 /* Every client website. Phones start with four; the button shows the rest. */
 export default function Work() {
@@ -19,16 +19,7 @@ export default function Work() {
 			</div>
 			<ul className="projects" ref={list} data-all={all}>
 				{homeProjects.map((p) => (
-					<li key={p.id}>
-						<Link to={`/work/${p.slug}`}>
-							<div className="pic">
-								<img src={p.thumb} alt={`${shortTitle(p)} website homepage`} width="900" height="482" loading="lazy" />
-							</div>
-							<h3>{shortTitle(p)}</h3>
-							<p className="sub">{placeLine(p)}</p>
-							<p className="built">{p.summary}</p>
-						</Link>
-					</li>
+					<ProjectTile key={p.id} project={p} />
 				))}
 			</ul>
 			{!all && (

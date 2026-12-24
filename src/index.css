@@ -1,5 +1,7 @@
 @import "tailwindcss";
+@import "./sections.css";
 @import "./home.css";
+@import "./pages.css";
 
 /* ════════════════════════════════════════════════════════════
    Maverick Digital Hub: company site
@@ -9,7 +11,8 @@
    Type:   Big Shoulders (headings), Commissioner (text)
    Shape:  2px corners, no card borders, no gradients
    Z:      phone bar 30, header 40, skip link 60
-   Home page styles are in home.css. Inner pages, booking and /admin use this file.
+   This file: header, footer, buttons, forms, booking and /admin. sections.css: sections every
+   page can use. home.css: home page. pages.css: work, service and guide pages.
    ════════════════════════════════════════════════════════════ */
 
 :root {
@@ -23,9 +26,8 @@
 	--side: max(16px, calc((100vw - 1280px) / 2), 4vw); /* page margin */
 	--head: "Big Shoulders Variable", "Arial Narrow", Impact, sans-serif;
 
-	/* Names the inner pages, booking form and admin already use */
+	/* Names the booking form and admin use */
 	--bg: #ffffff;
-	--bg-2: var(--grey);
 	--navy: var(--char);
 	--navy-2: var(--char-2);
 	--navy-3: #454b51;
@@ -34,13 +36,9 @@
 	--ink: var(--char);
 	--ink-2: var(--text-2);
 	--ink-3: #566068;
-	--on-navy: #ffffff;
-	--on-navy-2: var(--on-dark);
-	--on-navy-3: var(--on-dark);
 	--azure: var(--blue);
 	--azure-ink: var(--blue-dark);
 	--azure-tint: #d6e7fa;
-	--on-azure: #ffffff;
 	--rule: #cfd4d8;
 	--rule-strong: #727b83;
 	--danger: #b3261e;
@@ -93,7 +91,7 @@
 		outline-offset: 3px;
 	}
 
-	:is(.dark, .on-navy, .contact-strip) :focus-visible {
+	:is(.dark, .contact-strip) :focus-visible {
 		outline-color: #ffffff;
 	}
 
@@ -367,40 +365,12 @@
 		}
 	}
 
-	/* ── Type on inner pages ── */
-
-	.h-hero {
-		font-weight: 800;
-		line-height: 0.94;
-	}
-
-	.h-section {
-		font-weight: 800;
-		line-height: 1;
-	}
-
-	.lede {
-		max-width: 60ch;
-		color: var(--ink-2);
-		font-size: 1.15rem;
-	}
-
-	.on-navy .lede {
-		color: var(--on-navy-2);
-	}
+	/* ── Links in text ── */
 
 	.link {
 		color: var(--azure-ink);
 		font-weight: 600;
 		text-decoration: underline;
-	}
-
-	.on-navy .link {
-		color: #ffffff;
-	}
-
-	.on-navy .on-paper .link {
-		color: var(--azure-ink);
 	}
 
 	/* ── Buttons: black on light grounds, white on dark ones ── */
@@ -422,7 +392,6 @@
 	}
 
 	.btn-outline,
-	.on-navy .btn-primary,
 	.dark .btn {
 		background: #ffffff;
 		color: var(--char);
@@ -431,11 +400,6 @@
 	.card .btn-outline,
 	.on-paper .btn-outline {
 		background: var(--mist-2);
-	}
-
-	.on-navy .btn-outline {
-		background: var(--navy-3);
-		color: #ffffff;
 	}
 
 	.dark .on-paper .btn-primary {

@@ -1,51 +1,48 @@
-import { Link } from "react-router-dom";
-import { ArrowLeft } from "@phosphor-icons/react";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import CaseSheet from "../components/CaseSheet";
 import CtaPanel from "../components/CtaPanel";
-import Seo from "../components/Seo";
+import Page from "../components/Page";
+import ProjectTile from "../components/ProjectTile";
+import { projectBySlug, workGroups } from "../content/work";
 import { projects } from "../utils/constants";
 import { portfolioMeta } from "../seo/pages";
-import { panelPhoto } from "../utils/panelPhoto";
 
-export default function PortfolioPage() {
+export default function Portfolio() {
 	return (
-		<>
-			<Seo {...portfolioMeta} />
-			<Navbar />
-
-			<main id="main">
-				<section aria-labelledby="page-title">
-					<div className="on-navy px-5 pb-14 pt-12 md:px-10 md:pb-20 md:pt-20" style={panelPhoto("/photos/hero-laptop.webp", "center 40%")}>
-						<div className="mx-auto max-w-6xl">
-							<Link to="/" className="link inline-flex items-center gap-1.5 text-[0.95rem]">
-								<ArrowLeft size={16} aria-hidden="true" />
-								Back to home
-							</Link>
-							<h1 id="page-title" className="h-hero mt-7 max-w-4xl text-5xl text-white md:text-[4rem]">
-								Every project, all live.
-							</h1>
-							<p className="lede mt-5">
-								{projects.length} websites for organisations in Uganda and beyond, from tour operators and safari companies
-								to forwarders, retailers and a foundation. Open any of them and judge the work for yourself.
-							</p>
-						</div>
-					</div>
-				</section>
-
-				<section aria-label="Projects" className="px-5 py-14 md:px-10 md:py-20">
-					<div className="mx-auto grid max-w-6xl gap-5">
-						{projects.map((p, i) => (
-							<CaseSheet key={p.id} project={p} eager={i === 0} />
+		<Page meta={portfolioMeta}>
+			<section className="head in grey">
+				<h1>
+					{projects.length} websites <span>for businesses</span> in Uganda and beyond
+				</h1>
+				<div className="head-side">
+					<p className="intro">
+						Every website here was designed and built by Maverick Digital Hub, and every one is live. Clients are in Uganda, Botswana and Burkina Faso.
+					</p>
+					<ul className="jump" aria-label="Jump to a type of business">
+						{workGroups.map((g) => (
+							<li key={g.id}>
+								<a className="text-link" href={`#${g.id}`}>
+									{g.name}
+								</a>
+							</li>
 						))}
+					</ul>
+				</div>
+			</section>
+
+			{workGroups.map((g, i) => (
+				<section key={g.id} id={g.id} className={`sec in group${i % 2 ? " grey" : ""}`} aria-labelledby={`${g.id}-title`}>
+					<div className="group-title">
+						<h2 id={`${g.id}-title`}>{g.name}</h2>
+						<p className="sub">{g.text}</p>
 					</div>
+					<ul className="projects large">
+						{g.slugs.map(projectBySlug).map((p) => (
+							<ProjectTile key={p.id} project={p} note={p.stats?.duration && `Finished in ${p.stats.duration}`} />
+						))}
+					</ul>
 				</section>
+			))}
 
-				<CtaPanel />
-			</main>
-
-			<Footer />
-		</>
+			<CtaPanel title="Tell Martin what your business does" topic="Website" />
+		</Page>
 	);
 }
