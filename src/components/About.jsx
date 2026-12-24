@@ -44,7 +44,7 @@ const About = () => {
 					/>
 					{/* settles when the collage scrolls into view, not at page load */}
 					<div ref={card} data-reveal="" className="float-card absolute left-4 top-4 flex items-center gap-3 px-4 py-3" style={{ "--d": "200ms" }}>
-						<img src="/brand-mark-96.png" alt="" width="28" height="28" className="h-7 w-7" />
+						<img src="/mark.svg" alt="" width="30" height="28" className="h-7 w-auto" />
 						<p className="text-sm font-semibold leading-tight" style={{ color: "var(--ink)" }}>
 							Founder-led,
 							<br />

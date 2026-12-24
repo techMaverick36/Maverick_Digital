@@ -23,9 +23,8 @@ const Footer = () => {
 					<div className="mx-auto max-w-6xl">
 						<div className="grid gap-12 pb-14 md:grid-cols-12 md:gap-10">
 							<div className="md:col-span-3">
-								<Link to="/" className="flex items-center gap-2.5" aria-label={`${BUSINESS.name}, home`}>
-									<img src="/brand-mark-96.png" alt="" width="38" height="38" className="h-[38px] w-[38px]" />
-									<span className="text-lg font-bold tracking-[-0.02em] text-white">{BUSINESS.name}</span>
+								<Link to="/" className="inline-block" aria-label={`${BUSINESS.name}, home`}>
+									<img src="/logo-stacked.svg" alt="" width="532" height="181" className="h-auto w-[168px]" />
 								</Link>
 								<p className="mt-5 max-w-sm leading-relaxed">Websites and brands for Ugandan businesses that want to be taken seriously.</p>
 							</div>

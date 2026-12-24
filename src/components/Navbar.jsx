@@ -62,11 +62,9 @@ const Navbar = () => {
 			<header className="float-nav fixed inset-x-0 top-3 z-40 px-5 md:px-8" data-scrolled={scrolled || menuOpen}>
 				<div className="relative mx-auto max-w-6xl">
 					<nav aria-label="Primary" className="nav-pill flex items-center justify-between gap-6 rounded-full pl-4 pr-2 md:pl-5" style={{ height: "var(--nav-h)" }}>
-						<Link to="/" className="flex items-center gap-2.5" aria-label={`${BUSINESS.name}, home`}>
-							<img src="/brand-mark-96.png" alt="" width="32" height="32" className="h-8 w-8" />
-							<span className="whitespace-nowrap text-[0.98rem] font-bold tracking-[-0.02em] md:text-[1.02rem]" style={{ color: "var(--ink)" }}>
-								Maverick <span style={{ color: "var(--azure-ink)" }}>Digital Hub</span>
-							</span>
+						<Link to="/" className="flex shrink-0 items-center" aria-label={`${BUSINESS.name}, home`}>
+							{/* 2px down: centres the capitals, since the file's height includes the g's tail */}
+							<img src="/logo-inline.svg" alt="" width="1170" height="121" className="relative top-0.5 h-auto w-[196px] md:w-[214px]" />
 						</Link>
 
 						<ul className="hidden items-center gap-7 lg:flex">
