@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import FaqList from "../FaqList";
 import GuideList from "../GuideList";
 import { guides } from "../../content/guides";
@@ -13,7 +14,10 @@ export default function Questions() {
 				</div>
 				<div>
 					<h2>Guides</h2>
-					<GuideList guides={guides} />
+					<GuideList guides={guides.slice(0, 5)} />
+					<Link className="text-link" to="/guides">
+						See all {guides.length} guides
+					</Link>
 				</div>
 			</div>
 		</section>

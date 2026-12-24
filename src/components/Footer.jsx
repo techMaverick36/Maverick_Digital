@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import HashLink from "./HashLink";
 import { servicePages } from "../content/services";
@@ -6,7 +7,13 @@ import { BUSINESS, mailHref, telHref, whatsappHref } from "../utils/business";
 const HELLO = `Hello ${BUSINESS.founder.split(" ")[0]}, I would like to talk about a project.`;
 const place = [BUSINESS.address?.street, BUSINESS.address?.area, BUSINESS.city, BUSINESS.country].filter(Boolean).join(", ");
 
+/* The page starts with the year it was built, so it matches the saved HTML, then switches to today's year */
+const never = () => () => {};
+const thisYear = () => new Date().getFullYear();
+const builtYear = () => __BUILD_YEAR__;
+
 export default function Footer() {
+	const year = useSyncExternalStore(never, thisYear, builtYear);
 	return (
 		<>
 			<div className="contact-strip">
@@ -84,7 +91,7 @@ export default function Footer() {
 					</div>
 				</div>
 				<p className="legal">
-					&copy; {new Date().getFullYear()} {BUSINESS.name}
+					&copy; {year} {BUSINESS.name}
 				</p>
 			</footer>
 

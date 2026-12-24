@@ -3,22 +3,37 @@ import { projectBySlug } from "../content/work";
 import { BUSINESS, telHref } from "../utils/business";
 import { shortTitle } from "../utils/constants";
 
-/* Client homepages cut into the V of the logo. `x` is the part of the picture to show. */
-const SCREENS = [
-	["galaxy-pet-store", "72%"],
-	["jope-forwarders", "38%"],
-	["love-nature", "72%"],
-	["kaleef-kreations", "93%"],
-].map(([slug, x]) => ({ p: projectBySlug(slug), x }));
+/* Client homepages cut into the V of the logo, per service. The percentage is the part of the picture to show. */
+const screens = (list) => list.map(([slug, x]) => ({ p: projectBySlug(slug), x }));
+const SCREENS = {
+	"web-design": screens([
+		["galaxy-pet-store", "72%"],
+		["jope-forwarders", "38%"],
+		["love-nature", "72%"],
+		["kaleef-kreations", "93%"],
+	]),
+	"online-shops": screens([
+		["kainiu-investments", "78%"],
+		["galaxy-pet-store", "72%"],
+		["rac-gadgets", "32%"],
+		["high-flyer-trading", "22%"],
+	]),
+	"travel-websites": screens([
+		["uganda-equator", "62%"],
+		["love-nature", "72%"],
+		["kalwizi-travel", "20%"],
+		["djamana-tours", "50%"],
+	]),
+};
 
 /* The picture beside each service title. Real work only: client sites, Maverick's own brand, or Martin. */
 export default function ServiceVisual({ slug }) {
-	if (slug === "web-design")
+	if (SCREENS[slug])
 		return (
-			<div className="v-screens" role="img" aria-label={`Parts of 4 client websites: ${SCREENS.map(({ p }) => shortTitle(p)).join(", ")}`}>
-				{SCREENS.map(({ p, x }) => (
+			<div className="v-screens" role="img" aria-label={`Parts of 4 client websites: ${SCREENS[slug].map(({ p }) => shortTitle(p)).join(", ")}`}>
+				{SCREENS[slug].map(({ p, x }) => (
 					<div key={p.id}>
-						<img src={p.image} srcSet={`${p.thumb} 900w, ${p.image} 1600w`} sizes="(max-width: 1000px) 440px, 860px" alt="" style={{ objectPosition: `${x} 0` }} />
+						<img src={p.image} srcSet={`${p.thumb} 900w, ${p.image} 1600w`} sizes="(max-width: 1000px) 440px, 860px" width="1600" height="857" alt="" style={{ objectPosition: `${x} 0` }} />
 					</div>
 				))}
 			</div>

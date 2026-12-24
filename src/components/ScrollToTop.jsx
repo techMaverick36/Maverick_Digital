@@ -8,7 +8,7 @@ const ScrollToTop = () => {
 		if (hash) {
 			// Small delay so the target page fully renders before scrolling
 			const timer = setTimeout(() => {
-				const el = document.querySelector(hash);
+				const el = document.getElementById(decodeURIComponent(hash.slice(1)));
 				if (el) {
 					el.scrollIntoView({ behavior: "smooth" });
 				}

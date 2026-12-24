@@ -28,8 +28,8 @@ export default function ServicePage() {
 	if (!s) return <NotFound />;
 
 	/* Projects already shown under "extras" are not repeated */
-	const shown = new Set(s.extras?.map((x) => x.slug));
-	const work = s.workTag ? homeProjects.filter((p) => p.tags.includes(s.workTag) && !shown.has(p.slug)).slice(0, 4) : [];
+	const shown = new Set(s.extras?.map((x) => x.to));
+	const work = s.workTag ? homeProjects.filter((p) => p.tags.includes(s.workTag) && !shown.has(`/work/${p.slug}`)).slice(0, 4) : [];
 	const reading = s.guides.map((g) => guides.find((x) => x.slug === g)).filter(Boolean);
 
 	return (
@@ -83,13 +83,13 @@ export default function ServicePage() {
 			{s.extras && (
 				<section className="sec in grey" aria-labelledby="extras-title">
 					<div className="two">
-						<h2 id="extras-title">Shops, bookings and catalogues</h2>
-						<p className="sub">These add to the price of a standard website. The quote lists each one.</p>
+						<h2 id="extras-title">{s.extrasTitle}</h2>
+						<p className="sub">{s.extrasNote}</p>
 					</div>
 					<ul className="projects three">
 						{s.extras.map((x) => (
 							<li key={x.title}>
-								<Link to={`/work/${x.slug}`}>
+								<Link to={x.to}>
 									<div className="pic">
 										<img src={x.image} alt="" width="900" height="482" loading="lazy" />
 									</div>
@@ -120,7 +120,7 @@ export default function ServicePage() {
 			{work.length > 0 && (
 				<section className="sec in" aria-labelledby="work-title">
 					<div className="two">
-						<h2 id="work-title">{slug === "web-design" ? "More client websites" : "Live sites with UI/UX work"}</h2>
+						<h2 id="work-title">{s.workTitle}</h2>
 						<p>
 							<Link className="text-link" to="/portfolio">
 								See all client websites
@@ -161,7 +161,7 @@ export default function ServicePage() {
 				</ul>
 			</section>
 
-			<CtaPanel title="Tell Martin what you need" topic={s.topic} message={`Hello Martin, I would like to ask about ${s.name === "Web design" ? "a website" : s.name.replace(/^Branding/, "branding")}.`} />
+			<CtaPanel title="Tell Martin what you need" topic={s.topic} message={`Hello Martin, I would like to ask about ${s.ask}.`} />
 		</Page>
 	);
 }

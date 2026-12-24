@@ -153,8 +153,8 @@ export default function CaseStudy() {
 							{p.stats?.duration ? `This project took ${p.stats.duration}. ` : ""}Past projects have taken between 2 weeks and 3 months. The timeline is agreed before
 							work starts.
 						</p>
-						<Link className="text-link" to="/services/web-design">
-							See what a website includes
+						<Link className="text-link" to={group.service.to}>
+							{group.service.label}
 						</Link>
 					</div>
 				</div>

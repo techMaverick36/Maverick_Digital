@@ -67,12 +67,12 @@ try {
 	write("404.html", { title: "Page not found", description: "This page does not exist.", path: "/404", noindex: true }, `<div id="root" data-page="*">${render("/404")}</div>`);
 	write("app.html", { title: "Bookings", description: "Private page.", path: "/admin", noindex: true }, shell);
 
-	const today = new Date().toISOString().slice(0, 10);
+	/* A date only where the text has a real one: Google stops trusting dates that change on every build */
 	const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages
 	.filter((p) => !p.noindex)
-	.map((p) => `  <url>\n    <loc>${site}${p.path === "/" ? "/" : p.path}</loc>\n    <lastmod>${p.lastmod ?? today}</lastmod>\n    <priority>${p.priority ?? "0.5"}</priority>\n  </url>`)
+	.map((p) => `  <url>\n    <loc>${site}${p.path === "/" ? "/" : p.path}</loc>\n${p.lastmod ? `    <lastmod>${p.lastmod}</lastmod>\n` : ""}    <priority>${p.priority ?? "0.5"}</priority>\n  </url>`)
 	.join("\n")}
 </urlset>
 `;

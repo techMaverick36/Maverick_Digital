@@ -42,6 +42,7 @@ A founder-led, partner-backed studio: Martin Ssemugabi (founder) leads every pro
 - Standing direction (owner approved the homepage preview, version 5, on 2026-12-24): a company site that is also a portfolio and an information site, with the right information visible at a glance. The M and V shapes from the logo carry the layout, with the founder standing inside the M. Only the founder appears as a person; no stock people on the home page. Every page is written into its HTML at build time so search engines and AI tools can read it. The work, case study, guide and service pages use the same style (2026-12-24).
 - Case study pages: only facts visible on the client's live site or confirmed by the owner. Notes and close-up crops are in `src/content/work.js`.
 - Guides: each one opens with a direct answer of 40 to 60 words, because search engines and AI tools quote it. Prices from other companies stay out until the owner confirms them.
+- Service pages for one kind of customer (online shops, tour companies) exist only where there are live client projects to show. No near-copies per town or industry: Google treats those as spam.
 - Link preview images are in `public/og/` (1200x630): one per project, guide and service.
 
 ## Evidence on Hand

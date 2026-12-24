@@ -105,6 +105,7 @@ export const workGroups = [
 		slugs: ["uganda-equator", "love-nature", "djamana-tours", "kalwizi-travel"],
 		ready: "Your trips, with the length, the price and what is included. Your own photos. The details you need from a traveller before you can confirm a booking.",
 		changes: "The number of trip pages and the kind of booking form",
+		service: { to: "/services/travel-websites", label: "See what a tour website includes" },
 	},
 	{
 		id: "shops",
@@ -114,6 +115,7 @@ export const workGroups = [
 		slugs: ["galaxy-pet-store", "high-flyer-trading", "rac-gadgets", "kainiu-investments"],
 		ready: "Product names, prices and photos. How you deliver. The name of the person on your team who will keep the list up to date.",
 		changes: "The number of products, online payments and a content editor for your team",
+		service: { to: "/services/online-shops", label: "See what an online shop includes" },
 	},
 	{
 		id: "services",
@@ -123,6 +125,7 @@ export const workGroups = [
 		slugs: ["jope-forwarders", "kaleef-kreations", "studyinchinanow", "acts-of-love-foundation"],
 		ready: "A short description of each service. The questions customers always ask. The name of the person who answers each enquiry.",
 		changes: "The number of service pages, and forms for bookings, applications or donations",
+		service: { to: "/services/web-design", label: "See what a website includes" },
 	},
 ];
 

@@ -283,6 +283,8 @@ function BookingForm({ restore }) {
 					? "We could not confirm your booking online just now. Send it to us on WhatsApp instead, and we will confirm your time there."
 					: "We lost the connection before we could confirm your booking. If no confirmation email arrives in the next few minutes, send it to us on WhatsApp and we will sort it out.",
 				whatsapp: whatsappHref(bookingMessage({ reference, day, hour, service, callType, details })),
+				/* Only when the server answered: with no answer the booking may exist already */
+				calendar: Boolean(res),
 			});
 			return;
 		}
@@ -561,6 +563,15 @@ function BookingForm({ restore }) {
 														<WhatsappLogo size={18} weight="fill" aria-hidden="true" />
 														Send my booking on WhatsApp
 													</a>
+												)}
+												{formError.calendar && BUSINESS.calendarBookingUrl && (
+													<p className="mt-4 text-[0.95rem]" style={{ color: "var(--ink)" }}>
+														Or{" "}
+														<a href={BUSINESS.calendarBookingUrl} target="_blank" rel="noopener noreferrer" className="underline">
+															choose a time on Google Calendar
+														</a>
+														.
+													</p>
 												)}
 											</div>
 										)}

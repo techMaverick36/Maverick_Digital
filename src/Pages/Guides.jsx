@@ -12,7 +12,7 @@ export default function Guides() {
 					Website guides <span>for business owners</span> in Uganda
 				</h1>
 				<div className="head-side">
-					<p className="intro">What a website costs, when to replace yours, what to prepare, and how to take Mobile Money. Each guide starts with the short answer.</p>
+					<p className="intro">Prices, build times, domain names, Google Maps, Mobile Money and more. Each guide starts with the short answer.</p>
 				</div>
 			</section>
 

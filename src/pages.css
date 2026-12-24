@@ -321,7 +321,7 @@
 		/* taller than its column, so the white strip under some screenshots is cut off */
 		.v-screens img {
 			width: 100%;
-			height: 120%;
+			height: 128%;
 			object-fit: cover;
 		}
 

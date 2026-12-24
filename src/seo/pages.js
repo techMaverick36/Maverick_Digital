@@ -54,7 +54,7 @@ export const portfolioMeta = {
 
 export const guidesMeta = {
 	title: "Website Guides for Ugandan Businesses",
-	description: "Plain-English guides for business owners in Uganda: what a website costs, signs yours is outdated, accepting Mobile Money, and what to prepare first.",
+	description: "Plain-English guides for business owners in Uganda: website prices, build times, .ug or .com, Google Maps, Mobile Money and what to prepare first.",
 	path: "/guides",
 	schema: (site) => [crumbs(site, [["Home", "/"], ["Guides", "/guides"]]), itemList(site, "Guides", guides.map((g) => [g.title, `/guides/${g.slug}`]))],
 };
@@ -105,7 +105,7 @@ export const guideMeta = (g) => ({
 			image: `${site}/og/guide-${g.slug}.jpg`,
 			mainEntityOfPage: `${site}/guides/${g.slug}`,
 			abstract: g.answer,
-			author: { "@type": "Person", name: BUSINESS.founder, url: `${site}/#about` },
+			author: { "@id": `${site}/#founder`, "@type": "Person", name: BUSINESS.founder, url: `${site}/#about` },
 			publisher: { "@id": `${site}/#business` },
 			...(g.sources ? { citation: g.sources.map((x) => x.url) } : {}),
 		},
@@ -163,7 +163,22 @@ const organization = (site, image) => ({
 	telephone: BUSINESS.phones[0].tel,
 	priceRange: `From ${formatUGX(BUSINESS.startingPrice)}`,
 	currenciesAccepted: BUSINESS.currency,
-	founder: { "@type": "Person", name: BUSINESS.founder },
+	founder: {
+		"@type": "Person",
+		"@id": `${site}/#founder`,
+		name: BUSINESS.founder,
+		jobTitle: "Founder and web designer",
+		image: `${site}/Martin2.webp`,
+		url: `${site}/#about`,
+		worksFor: { "@id": `${site}/#business` },
+	},
+	contactPoint: BUSINESS.phones.map((p) => ({ "@type": "ContactPoint", contactType: "sales", telephone: p.tel, areaServed: BUSINESS.countryCode, availableLanguage: "English" })),
+	hasOfferCatalog: {
+		"@type": "OfferCatalog",
+		name: "Services",
+		itemListElement: servicePages.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: `${site}/services/${s.slug}` } })),
+	},
+	...(BUSINESS.googlePlaceId ? { hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE_NAME)}&query_place_id=${BUSINESS.googlePlaceId}` } : {}),
 	address: {
 		"@type": "PostalAddress",
 		...(BUSINESS.address?.street ? { streetAddress: BUSINESS.address.street } : {}),
@@ -196,7 +211,7 @@ export function headFor(page, site) {
 
 	const jsonLd = [
 		{ id: "organization-schema", data: organization(site, `${site}${DEFAULT_IMAGE}`) },
-		{ id: "website-schema", data: { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: site } },
+		{ id: "website-schema", data: { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: site, inLanguage: "en", publisher: { "@id": `${site}/#business` } } },
 	];
 	if (page.faq?.length) {
 		jsonLd.push({
@@ -214,7 +229,7 @@ export function headFor(page, site) {
 		title,
 		meta: [
 			{ name: "description", content: page.description },
-			{ name: "robots", content: page.noindex ? "noindex, nofollow" : "index, follow" },
+			{ name: "robots", content: page.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1" },
 			{ property: "og:type", content: page.type ?? "website" },
 			{ property: "og:site_name", content: SITE_NAME },
 			{ property: "og:locale", content: "en_UG" },

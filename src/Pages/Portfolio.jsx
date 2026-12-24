@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import CtaPanel from "../components/CtaPanel";
 import Page from "../components/Page";
 import ProjectTile from "../components/ProjectTile";
@@ -33,6 +34,9 @@ export default function Portfolio() {
 					<div className="group-title">
 						<h2 id={`${g.id}-title`}>{g.name}</h2>
 						<p className="sub">{g.text}</p>
+						<Link className="text-link mt-3 inline-block" to={g.service.to}>
+							{g.service.label}
+						</Link>
 					</div>
 					<ul className="projects large">
 						{g.slugs.map(projectBySlug).map((p) => (

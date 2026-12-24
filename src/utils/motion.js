@@ -4,7 +4,8 @@ export const onceVisible = (el, threshold, fn) => {
 	if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
 	const io = new IntersectionObserver(
 		([entry]) => {
-			if (!entry.isIntersecting) return;
+			/* Some browsers also report the first pixel, before the threshold is reached */
+			if (!entry.isIntersecting || entry.intersectionRatio < threshold) return;
 			io.disconnect();
 			fn();
 		},

@@ -20,13 +20,25 @@ export default function ProjectPanels() {
 	}, [on, live]);
 
 	return (
-		<section className="reel dark" aria-label="Recent client websites">
+		<section className="reel dark" aria-labelledby="recent-title">
+			<h2 id="recent-title" className="sr-only">
+				Recent client websites
+			</h2>
 			<div className="floor" />
 			<div className="in">
 				<div ref={list} className={live ? "panels live" : "panels"}>
 					{panelProjects.map((p, i) => (
 						<article key={p.id} className="panel" data-on={i === on}>
-							<img src={p.image} alt="" width="1600" height="857" style={p.slug === "jope-forwarders" ? { objectPosition: "62% 0" } : undefined} />
+							<img
+								src={p.image}
+								srcSet={`${p.thumb} 900w, ${p.image} 1600w`}
+								sizes="(max-width: 640px) 300px, 880px"
+								alt=""
+								width="1600"
+								height="857"
+								loading={i ? "lazy" : undefined}
+								style={p.slug === "jope-forwarders" ? { objectPosition: "62% 0" } : undefined}
+							/>
 							<button
 								type="button"
 								className="tab"

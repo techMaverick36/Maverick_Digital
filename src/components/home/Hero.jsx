@@ -24,7 +24,15 @@ export default function Hero() {
 				</div>
 			</div>
 			<div className="stand">
-				<FounderM src="/martin-cutout.webp" width="880" height="1100" fetchPriority="high" alt={`${BUSINESS.founder}, founder of ${BUSINESS.name}`}>
+				<FounderM
+					src="/martin-cutout.webp"
+					srcSet="/martin-cutout-440.webp 440w, /martin-cutout.webp 880w"
+					sizes="(max-width: 640px) 200px, 440px"
+					width="880"
+					height="1100"
+					fetchPriority="high"
+					alt={`${BUSINESS.founder}, founder of ${BUSINESS.name}`}
+				>
 					<p className="name-tag">
 						<b>{BUSINESS.founder}</b> Founder
 					</p>

@@ -157,8 +157,8 @@ export default function Guide() {
 						</ul>
 					</div>
 					<div>
-						<h2>More guides</h2>
-						<GuideList guides={guides.filter((x) => x.slug !== g.slug)} />
+						<h2>Read next</h2>
+						<GuideList guides={g.related.map((r) => guides.find((x) => x.slug === r))} />
 					</div>
 				</div>
 			</section>
