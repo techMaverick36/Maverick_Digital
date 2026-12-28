@@ -13,7 +13,7 @@ export default function About() {
 				<div>
 					<h2 id="about-title">One contact from first call to launch</h2>
 					<p>
-						{BUSINESS.founder} founded {BUSINESS.name} so good businesses look as good online as they do in person.
+						{BUSINESS.founder} founded {BUSINESS.name} to help businesses show up online with the same quality they bring to their work.
 					</p>
 					{/* True for solo projects and for larger builds with partner developers (see PRODUCT.md, Positioning). */}
 					<p>

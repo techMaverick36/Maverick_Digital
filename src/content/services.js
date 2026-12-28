@@ -36,7 +36,7 @@ export const servicePages = [
 		seoDescription: `Website design and development in Kampala: company websites, online shops and web apps for Ugandan businesses, from ${formatUGX(BUSINESS.startingPrice)}. Book a free call.`,
 		title: "Website design and development",
 		place: "in Kampala",
-		lede: "Company websites, online shops and web apps, built for the moment someone looks you up on their phone. They can call or WhatsApp you from any page, and the site is set up so Google can list it.",
+		lede: "Company websites, online shops and web apps, designed around what your business does well. People can call or WhatsApp you from any page, and the site is set up so Google can list it.",
 		priceLine: `From ${formatUGX(BUSINESS.startingPrice)}, with a written quote before work starts.`,
 		price: { from: BUSINESS.startingPrice },
 		facts: [
@@ -141,7 +141,7 @@ export const servicePages = [
 		seoDescription: "Website design for tour operators and safari companies, from Kampala. A page for each trip, prices and booking requests. See 4 live travel websites.",
 		title: "Websites for tour operators",
 		place: "and safari companies",
-		lede: "A traveller has your site open next to several others. Yours shows each trip, what’s included and a form for their dates, so asking you is easy. 4 travel websites are already live, in Uganda, Botswana and Burkina Faso.",
+		lede: "Show each trip the way you’d describe it in person: the route, the days, what’s included and your own photos. Travellers send a request with their dates from the same page. 4 travel websites are already live, in Uganda, Botswana and Burkina Faso.",
 		priceLine: `Websites start from ${formatUGX(BUSINESS.startingPrice)}. The number of trip pages and the kind of booking form change the price.`,
 		facts: [
 			{ value: "4 live sites", label: "Safari companies, a tour operator and a visitor guide" },
@@ -190,7 +190,7 @@ export const servicePages = [
 		seoDescription: "Logo design and branding in Kampala: your logo, colours and brand guidelines, so your business looks the same on your website, documents and signs.",
 		title: "Logo design and branding",
 		place: "in Kampala",
-		lede: "Your website, documents, signs and social pages should look like one company. You get a logo, colours and a short guide to using them, so anyone who designs for you gets it right.",
+		lede: "One logo and one set of colours, used the same way on your website, documents, signs and social pages. You also get a short guide, so anyone who designs for you gets it right.",
 		priceLine: QUOTED,
 		/* TODO (owner): starting price, typical timeline, and the exact files a client receives. */
 		includesTitle: "What branding includes",
@@ -222,7 +222,7 @@ export const servicePages = [
 		seoDescription: "UI/UX design in Kampala for apps, customer portals and websites: planned around how people use them, then designed as screens that are simple to use.",
 		title: "UI/UX design for apps",
 		place: "and customer portals",
-		lede: "People leave an app when they can’t work out the next step. Each screen starts as a simple sketch you can question, then becomes a finished design in your brand.",
+		lede: "Screens people can use the first time they open your app. You see a simple sketch of each one and ask for changes, then get the finished design in your brand.",
 		priceLine: QUOTED,
 		explainer: {
 			q: "What does UI/UX mean?",
@@ -256,7 +256,7 @@ export const servicePages = [
 		seoDescription: "Business IT setup and support in Kampala: a review of how your team works, systems and software that fit, and someone to call when something stops working.",
 		title: "Business IT setup and support",
 		place: "in Kampala",
-		lede: "When a system stops, so does the work. You get a review of how your team works, software that fits it, and someone to call when something breaks.",
+		lede: "Systems and software that fit the way your team works, and someone to call when you need help. It starts with a look at how you work today.",
 		priceLine: QUOTED,
 		includesTitle: "What IT support includes",
 		includes: [

@@ -40,7 +40,7 @@ A founder-led, partner-backed studio: Martin Ssemugabi (founder) leads every pro
 - Name: Maverick Digital Hub. Brand colours are blue, white, and black (azure #1a8cf0). Logo (2026-12-24): the M of "Maverick" has a mouse pointer as its left leg; master files in `brand/`. Never set the M mark beside the full name, it reads as a double M.
 - Voice: warm, confident, plain English that sells outcomes to business owners without jargon; no exclamation marks, no hype words. The site speaks as the company ("us", "Maverick"). The founder is named in the About section, on guides as author, and on the photo (owner, 2026-12-28).
 - Audience of the copy: a business in any country (owner, 2026-12-28). Kampala and Uganda appear as the company's location, in Google titles, and in guides about Uganda. The starting price stays out of the hero and services section.
-- Thread: the homepage title is "Stop losing enquiries to a slow site". Every section follows from it: what is costing you customers, a business like yours, the design, the price, the person, the questions, the call.
+- Thread: the homepage title is "Look as good as the work you do" (owner chose this voice, 2026-12-28). Every section follows from it: what people see, 12 businesses shown properly, your design, the price, the person, the questions, "show us what you do".
 - Copy checklist. A line that fails one of these gets rewritten:
   1. Swap: a competitor could not put their name on it.
   2. Reader first: it starts with the client or their customer.
@@ -48,6 +48,7 @@ A founder-led, partner-backed studio: Martin Ssemugabi (founder) leads every pro
   4. Picture: it names something you can see (a phone, a form, a sign).
   5. Proof: it can be checked on the site. Nothing invented.
   6. Open door: a business in any country feels addressed.
+     Neutral tone: it starts from respect for the client's work. No scare lines and no lists of what is wrong with their business.
   7. Out loud: a person would say it.
   8. Next step: the reader knows what happens after the click.
   9. Short: no word can go without losing meaning.

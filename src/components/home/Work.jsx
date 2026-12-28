@@ -14,9 +14,9 @@ export default function Work() {
 	return (
 		<section className="sec in grey" id="work" aria-labelledby="work-title">
 			<div className="two">
-				<h2 id="work-title">Find a business like yours</h2>
+				<h2 id="work-title">{homeProjects.length} businesses, shown properly</h2>
 				<p className="sub">
-					{homeProjects.length} client websites, all live. Open one on your phone and see how easily you find what you need.
+					Safari companies, shops, a forwarder, a charity. Each site is built around what its customers come for. Find the one closest to yours.
 				</p>
 			</div>
 			<ul className="projects" ref={list} data-all={all}>

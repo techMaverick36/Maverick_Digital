@@ -46,7 +46,7 @@ export default function Portfolio() {
 				</section>
 			))}
 
-			<CtaPanel title="Tell us what your business does" topic="Website" />
+			<CtaPanel title="Show us what you do" topic="Website" />
 		</Page>
 	);
 }

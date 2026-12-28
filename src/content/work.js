@@ -101,7 +101,7 @@ export const workGroups = [
 		id: "travel",
 		name: "Travel and tourism",
 		more: "More travel websites",
-		text: "People planning a trip keep a lot of tabs open. These sites let them compare trips and send a request without leaving the page.",
+		text: "Tour operators, safari companies and a visitor guide. Travellers compare trips and send a request from the same page.",
 		slugs: ["uganda-equator", "love-nature", "djamana-tours", "kalwizi-travel"],
 		ready: "Your trips, with the length, the price and what is included. Your own photos. The details you need from a traveller before you can confirm a booking.",
 		changes: "The number of trip pages and the kind of booking form",

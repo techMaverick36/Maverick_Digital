@@ -6,7 +6,7 @@ import { requestBooking } from "../../utils/bookingEvents";
 const PACKAGES = [
 	{
 		name: "Business website",
-		who: "For a business people look up before they call.",
+		who: "For a business that wants its website to match its work.",
 		fee: `${formatUGX(BUSINESS.startingPrice)}+`,
 		gets: "Custom design in your brand, pages that work on every phone, call and WhatsApp buttons, an enquiry form, and the setup Google needs to list it.",
 		cta: "Get a website quote",
@@ -15,14 +15,14 @@ const PACKAGES = [
 	},
 	{
 		name: "Brand and website",
-		who: "For a new business, or one that has outgrown its logo.",
+		who: "For a new business, or one ready for a new look.",
 		gets: "Logo and brand identity, brand guidelines, and everything in the business website.",
 		cta: "Get a branding quote",
 		topic: "Branding",
 	},
 	{
 		name: "Systems and support",
-		who: "For selling online, running a customer portal, or getting help when something breaks.",
+		who: "For selling online, running a customer portal, or day-to-day IT support.",
 		gets: "Online shops and web apps, business IT setup and support, website maintenance.",
 		cta: "Get a systems quote",
 		topic: "Online shop or system",
