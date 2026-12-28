@@ -17,7 +17,6 @@ import {
 import { onBookingRequest, topicFromUrl } from "../utils/bookingEvents";
 
 const STEPS = ["Topic", "When and how", "Your details"];
-const FIRST = BUSINESS.founder.split(" ")[0];
 const TURNSTILE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY;
 
 const emptyDetails = { fullname: "", company: "", phone: "", email: "", budget: "", notes: "" };
@@ -318,19 +317,19 @@ function BookingForm({ restore }) {
 								</h3>
 								<p className="mt-3 leading-relaxed" style={{ color: "var(--ink-2)" }}>
 									{callType === "Phone call"
-										? `${FIRST} will call you on ${receipt.phone} at the time below. `
+										? `Expect a call on ${receipt.phone} at the time below. `
 										: callType === "Google Meet"
 											? receipt.meetLink
 												? "Join with the Google Meet link below. "
-												: `${FIRST} will send you the Google Meet link before the call. `
-											: `${FIRST} will confirm the meeting place with you before the day. `}
+												: "The Google Meet link will be sent to you before the call. "
+											: "The meeting place will be confirmed with you before the day. "}
 									{receipt.invited ? (
 										<>
 											A calendar invite is on its way to <span style={{ color: "var(--ink)" }}>{receipt.email}</span>. If you cannot see it, check your spam folder.
 										</>
 									) : (
 										<>
-											{FIRST} will email your confirmation to <span style={{ color: "var(--ink)" }}>{receipt.email}</span> shortly.
+											Your confirmation will be emailed to <span style={{ color: "var(--ink)" }}>{receipt.email}</span> shortly.
 										</>
 									)}
 								</p>
@@ -372,13 +371,13 @@ function BookingForm({ restore }) {
 										Add to my calendar
 									</a>
 									<a
-										href={whatsappHref(`Hello ${FIRST}, about my booking ${receipt.reference}: `)}
+										href={whatsappHref(`Hello, about my booking ${receipt.reference}: `)}
 										target="_blank"
 										rel="noopener noreferrer"
 										className="btn btn-outline"
 									>
 										<WhatsappLogo size={18} weight="fill" aria-hidden="true" />
-										Need to change it? WhatsApp {FIRST}
+										Need to change it? WhatsApp us
 									</a>
 								</div>
 								<button type="button" onClick={reset} className="link mt-6 text-[0.95rem]">
@@ -425,7 +424,7 @@ function BookingForm({ restore }) {
 											When suits you?
 										</h3>
 										<p className="mt-2" style={{ color: "var(--ink-3)" }}>
-											Times are East Africa Time. Only times {FIRST} is free are shown, and your booking is confirmed straight away.
+											Times are East Africa Time. Only free times are shown, and your booking is confirmed straight away.
 										</p>
 
 										<h4 className="mt-6 font-semibold">
@@ -446,13 +445,13 @@ function BookingForm({ restore }) {
 										{availability === "loading" ? (
 											<p className="mt-3 flex items-center gap-2 text-[0.95rem]" style={{ color: "var(--ink-2)" }} role="status">
 												<CircleNotch size={18} weight="bold" className="animate-spin" aria-hidden="true" />
-												Checking {FIRST}’s calendar for free times…
+												Checking the calendar for free times…
 											</p>
 										) : !openDays.length ? (
 											<p className="mt-3 text-[0.95rem]" style={{ color: "var(--ink-2)" }}>
 												Every time in the next week is taken.{" "}
-												<a href={whatsappHref(`Hello ${FIRST}, I would like to book a free call.`)} target="_blank" rel="noopener noreferrer" className="link">
-													Message {FIRST} on WhatsApp
+												<a href={whatsappHref("Hello, I would like to book a free call.")} target="_blank" rel="noopener noreferrer" className="link">
+													Message us on WhatsApp
 												</a>{" "}
 												to find another time.
 											</p>
@@ -613,10 +612,10 @@ export default function Booking() {
 					<h2 id="book-title">
 						Book your <span>free call</span>
 					</h2>
-					<p className="sub">30 minutes with {FIRST}. You leave with a clear recommendation and an idea of the cost.</p>
+					<p className="sub">It takes 30 minutes. You leave with a clear recommendation and an idea of the cost.</p>
 					<p className="chat">
 						Prefer to chat?{" "}
-						<a className="text-link num" href={whatsappHref(`Hello ${FIRST}, I would like to talk about a project.`)} target="_blank" rel="noopener noreferrer">
+						<a className="text-link num" href={whatsappHref("Hello, I would like to talk about a project.")} target="_blank" rel="noopener noreferrer">
 							WhatsApp {BUSINESS.phones[0].display}
 						</a>
 					</p>

@@ -139,7 +139,7 @@ export function bookingReference({ day, hour }) {
 
 export function bookingMessage({ reference, day, hour, service, callType, details }) {
 	return [
-		`Hello ${BUSINESS.founder.split(" ")[0]},`,
+		"Hello,",
 		"",
 		"I would like to book a free call with Maverick Digital Hub.",
 		"",

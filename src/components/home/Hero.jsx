@@ -1,7 +1,5 @@
 import FounderM from "../FounderM";
-import { BUSINESS, formatUGX, whatsappHref } from "../../utils/business";
-
-const FIRST = BUSINESS.founder.split(" ")[0];
+import { BUSINESS, whatsappHref } from "../../utils/business";
 
 export default function Hero() {
 	return (
@@ -11,16 +9,15 @@ export default function Hero() {
 					<b>Stop losing</b> <span>enquiries to</span> a slow site
 				</h1>
 				<p>
-					<strong>Website design for businesses in {BUSINESS.country}.</strong> Company websites and online shops, built in {BUSINESS.city} by{" "}
-					{BUSINESS.founder}. From{" "}
-					{formatUGX(BUSINESS.startingPrice).replace(" ", "\u00a0")}, with a written quote before work starts.
+					{BUSINESS.name} designs and builds websites for businesses in {BUSINESS.country}. They open fast on a phone, so customers can call, order or book
+					without waiting.
 				</p>
 				<div className="go">
 					<a className="btn" href="#book">
 						Book a free call
 					</a>
-					<a className="btn btn-white" href={whatsappHref(`Hello ${FIRST}, I would like to talk about a project.`)} target="_blank" rel="noopener noreferrer">
-						WhatsApp {FIRST}
+					<a className="btn btn-white" href={whatsappHref("Hello, I would like to talk about a project.")} target="_blank" rel="noopener noreferrer">
+						WhatsApp us
 					</a>
 				</div>
 			</div>

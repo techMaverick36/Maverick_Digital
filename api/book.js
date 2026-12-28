@@ -98,7 +98,7 @@ export async function POST(request) {
 		return json({ error: "Something went wrong on our side." }, 500);
 	}
 	if (limit.count >= MAX_UPCOMING_PER_CLIENT) {
-		return json({ error: `You already have ${limit.count} upcoming consultations with us. To change one, message ${first} on WhatsApp.`, code: "limit" }, 429);
+		return json({ error: `You already have ${limit.count} upcoming consultations with us. To change one, message us on WhatsApp.`, code: "limit" }, 429);
 	}
 	if (calendarBusy) return json(TAKEN, 409);
 

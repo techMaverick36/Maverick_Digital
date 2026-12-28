@@ -4,7 +4,7 @@ import HashLink from "./HashLink";
 import { servicePages } from "../content/services";
 import { BUSINESS, mailHref, telHref, whatsappHref } from "../utils/business";
 
-const HELLO = `Hello ${BUSINESS.founder.split(" ")[0]}, I would like to talk about a project.`;
+const HELLO = "Hello, I would like to talk about a project.";
 const place = [BUSINESS.address?.street, BUSINESS.address?.area, BUSINESS.city, BUSINESS.country].filter(Boolean).join(", ");
 
 /* The page starts with the year it was built, so it matches the saved HTML, then switches to today's year */

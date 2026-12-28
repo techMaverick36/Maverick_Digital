@@ -1,7 +1,6 @@
 import { BUSINESS, formatUGX } from "./business.js";
 
 /* Plain-text answers: rendered on the home page and reused for Google's FAQ structured data. */
-const FIRST = BUSINESS.founder.split(" ")[0];
 
 export const FAQ = [
 	{
@@ -14,11 +13,11 @@ export const FAQ = [
 	},
 	{
 		q: "What happens on the free call?",
-		a: `A 30-minute call or meeting with ${FIRST} about your business, goals and budget, followed by a recommendation. There is no obligation.`,
+		a: "A 30-minute call or meeting about your business, goals and budget, followed by a recommendation. There is no obligation.",
 	},
 	{
 		q: "Do I need my content and photos ready?",
-		a: `No. ${FIRST} tells you exactly what to prepare and helps shape the text for your pages.`,
+		a: "No. Maverick tells you exactly what to prepare and helps shape the text for your pages.",
 	},
 	{
 		q: "Can I update the website myself?",

@@ -176,7 +176,7 @@ export default function CaseStudy() {
 				</ul>
 			</section>
 
-			<CtaPanel title="Want a website like this for your business?" topic="Website" message={`Hello Martin, I saw the ${name} website and would like something similar.`} />
+			<CtaPanel title="Want a website like this for your business?" topic="Website" message={`Hello, I saw the ${name} website and would like something similar.`} />
 		</Page>
 	);
 }

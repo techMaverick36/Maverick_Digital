@@ -5,7 +5,7 @@ import { panelProjects, placeLine, projects, shortTitle } from "../../utils/cons
 const FACTS = [
 	{ value: `${projects.length} websites`, label: "Built for clients in Uganda and abroad, including Botswana and Burkina Faso" },
 	{ value: "2 weeks", label: "Quickest project so far. Larger ones took up to 3 months." },
-	{ value: "1 business day", label: "Reply time, from Martin" },
+	{ value: "1 business day", label: "Reply time" },
 	{ value: "Free", label: "First 30-minute call, with no obligation" },
 ];
 
