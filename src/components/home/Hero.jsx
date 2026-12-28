@@ -8,10 +8,11 @@ export default function Hero() {
 		<section className="hero" aria-labelledby="hero-title">
 			<div className="say">
 				<h1 id="hero-title">
-					<b>Website design</b> <span>for businesses</span> in Uganda
+					<b>People look</b> <span>you up before</span> they call
 				</h1>
 				<p>
-					Company websites and online shops, designed and built in {BUSINESS.city} by {BUSINESS.founder}. From{" "}
+					<strong>Website design for businesses in {BUSINESS.country}.</strong> Company websites and online shops, built in {BUSINESS.city} by{" "}
+					{BUSINESS.founder}. From{" "}
 					{formatUGX(BUSINESS.startingPrice).replace(" ", "\u00a0")}, with a written quote before work starts.
 				</p>
 				<div className="go">
