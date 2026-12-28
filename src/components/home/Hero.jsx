@@ -6,7 +6,7 @@ export default function Hero() {
 		<section className="hero" aria-labelledby="hero-title">
 			<div className="say">
 				<h1 id="hero-title">
-					<b>Look as good</b> <span>as the work</span> you do
+					<b>Stop losing </b> <span> enquiries to</span> a slow site
 				</h1>
 				<p>
 					Your work is good. Your website should make that clear in the first minute. Maverick designs websites, brands and systems for businesses that
