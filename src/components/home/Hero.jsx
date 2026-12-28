@@ -8,7 +8,7 @@ export default function Hero() {
 		<section className="hero" aria-labelledby="hero-title">
 			<div className="say">
 				<h1 id="hero-title">
-					<b>People look</b> <span>you up before</span> they call
+					<b>Stop losing</b> <span>enquiries to</span> a slow site
 				</h1>
 				<p>
 					<strong>Website design for businesses in {BUSINESS.country}.</strong> Company websites and online shops, built in {BUSINESS.city} by{" "}
