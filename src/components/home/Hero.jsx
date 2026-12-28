@@ -11,9 +11,8 @@ export default function Hero() {
 					<b>Stop losing</b> <span>enquiries to</span> a slow site
 				</h1>
 				<p>
-					<strong>Website design for businesses in {BUSINESS.country}.</strong> Company websites and online shops, built in {BUSINESS.city} by{" "}
-					{BUSINESS.founder}. From{" "}
-					{formatUGX(BUSINESS.startingPrice).replace(" ", "\u00a0")}, with a written quote before work starts.
+					{BUSINESS.founder} designs and builds websites that open fast on a phone, so customers can call, order or book without waiting. For businesses in{" "}
+					{BUSINESS.country}, from {formatUGX(BUSINESS.startingPrice).replace(" ", "\u00a0")}.
 				</p>
 				<div className="go">
 					<a className="btn" href="#book">
