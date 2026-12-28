@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { BUSINESS, formatUGX } from "../../utils/business";
+import { BUSINESS } from "../../utils/business";
 import { requestBooking } from "../../utils/bookingEvents";
 import { onceVisible } from "../../utils/motion";
 
@@ -8,7 +8,7 @@ const SERVICES = [
 	{
 		slug: "web-design",
 		title: "Website design and development",
-		text: `Company websites, online shops and web apps, from ${formatUGX(BUSINESS.startingPrice)}.`,
+		text: "Company websites, online shops and web apps, designed and built for you.",
 		gets: ["custom design in your brand", "works on every phone", "call and WhatsApp buttons", "set up so Google can list it"],
 		more: "What a website includes",
 	},

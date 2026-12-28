@@ -1,5 +1,5 @@
 import FounderM from "../FounderM";
-import { BUSINESS, formatUGX, whatsappHref } from "../../utils/business";
+import { BUSINESS, whatsappHref } from "../../utils/business";
 
 const FIRST = BUSINESS.founder.split(" ")[0];
 
@@ -11,8 +11,8 @@ export default function Hero() {
 					<b>Stop losing</b> <span>enquiries to</span> a slow site
 				</h1>
 				<p>
-					{BUSINESS.name} designs and builds websites that open fast on a phone, so customers can call, order or book without waiting. For businesses in{" "}
-					{BUSINESS.country}, from {formatUGX(BUSINESS.startingPrice).replace(" ", "\u00a0")}.
+					{BUSINESS.name} designs and builds websites for businesses in {BUSINESS.country}. They open fast on a phone, so customers can call, order or book
+					without waiting.
 				</p>
 				<div className="go">
 					<a className="btn" href="#book">
