@@ -8,14 +8,14 @@ const SERVICES = [
 	{
 		slug: "web-design",
 		title: "Website design and development",
-		text: "Company websites, online shops and web apps, designed and built for you.",
+		text: "Your site is slow, out of date, or doesn’t exist yet.",
 		gets: ["custom design in your brand", "works on every phone", "call and WhatsApp buttons", "set up so Google can list it"],
 		more: "What a website includes",
 	},
 	{
 		slug: "branding",
 		title: "Branding and identity",
-		text: "One look across your website, documents, signage and social media.",
+		text: "Your logo, documents and signs look like 3 different companies.",
 		gets: ["logo design", "colours", "brand guidelines"],
 		more: "What branding includes",
 		ask: { label: "Ask about branding", topic: "Branding" },
@@ -23,7 +23,7 @@ const SERVICES = [
 	{
 		slug: "ui-ux-design",
 		title: "UI/UX design for apps",
-		text: "Screens for apps and customer portals, planned around how people use them.",
+		text: "People get halfway through your app and give up.",
 		gets: ["the steps customers take", "simple screen sketches", "finished screens"],
 		more: "What app design includes",
 		ask: { label: "Ask about an app", topic: "UI/UX design" },
@@ -31,7 +31,7 @@ const SERVICES = [
 	{
 		slug: "it-support",
 		title: "Business IT support",
-		text: "Systems and software that fit the way your team works.",
+		text: "Something breaks and nobody knows who to call.",
 		gets: ["a review of how you work now", "system setup", "day-to-day support"],
 		more: "What IT support includes",
 		ask: { label: "Ask about IT support", topic: "IT support" },
@@ -59,9 +59,10 @@ export default function Services() {
 	return (
 		<section className="sec in" id="services" aria-labelledby="services-title">
 			<div className="two">
-				<h2 id="services-title">Four services, one contact</h2>
+				<h2 id="services-title">Start with what’s costing you customers</h2>
 				<p className="sub">
-					{BUSINESS.name} is a web design company in {BUSINESS.city}, {BUSINESS.country}. It also does branding, app design and business IT support.
+					{BUSINESS.name} is a web design company in {BUSINESS.city}, {BUSINESS.country}. It also handles branding, app design and IT support, for
+					businesses in any country.
 				</p>
 			</div>
 			<ul className="bars" ref={bars}>

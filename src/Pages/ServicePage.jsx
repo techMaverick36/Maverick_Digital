@@ -15,8 +15,8 @@ import { bookHref } from "../utils/bookingEvents";
 
 /* How every service starts: it answers "what am I committing to?" */
 const START_STEPS = [
-	{ title: "Free call", text: "A 30-minute call or meeting about your business and what you need." },
-	{ title: "Written quote", text: "The scope, timeline and fee, in writing." },
+	{ title: "Free call", text: "30 minutes on your business and what you need." },
+	{ title: "Written quote", text: "What you get, when, and for how much." },
 	{ title: "Your approval", text: "Work starts after you agree the quote." },
 ];
 

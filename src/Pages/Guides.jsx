@@ -9,10 +9,10 @@ export default function Guides() {
 		<Page meta={guidesMeta}>
 			<section className="head in">
 				<h1>
-					Website guides <span>for business owners</span> in Uganda
+					Read these before <span>you pay for</span> a website
 				</h1>
 				<div className="head-side">
-					<p className="intro">Prices, build times, domain names, Google Maps, Mobile Money and more. Each guide starts with the short answer.</p>
+					<p className="intro">{guides.length} short guides on prices, build times, domain names, Google Maps and Mobile Money. Each one opens with the answer, so you can stop after a paragraph.</p>
 				</div>
 			</section>
 

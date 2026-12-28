@@ -14,8 +14,10 @@ export default function Work() {
 	return (
 		<section className="sec in grey" id="work" aria-labelledby="work-title">
 			<div className="two">
-				<h2 id="work-title">{homeProjects.length} client websites</h2>
-				<p className="sub">Find a business like yours and see what was built for it.</p>
+				<h2 id="work-title">Find a business like yours</h2>
+				<p className="sub">
+					{homeProjects.length} client websites, all live. Open one on your phone and see how easily you find what you need.
+				</p>
 			</div>
 			<ul className="projects" ref={list} data-all={all}>
 				{homeProjects.map((p) => (

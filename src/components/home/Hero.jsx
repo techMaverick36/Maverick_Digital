@@ -9,8 +9,8 @@ export default function Hero() {
 					<b>Stop losing</b> <span>enquiries to</span> a slow site
 				</h1>
 				<p>
-					{BUSINESS.name} designs and builds websites for businesses in {BUSINESS.country}. They open fast on a phone, so customers can call, order or book
-					without waiting.
+					Someone taps your link and waits. A few seconds later, they’re calling the next business on the list. Maverick builds websites that open while
+					people are still interested, so the call comes to you.
 				</p>
 				<div className="go">
 					<a className="btn" href="#book">

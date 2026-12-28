@@ -36,13 +36,13 @@ export const servicePages = [
 		seoDescription: `Website design and development in Kampala: company websites, online shops and web apps for Ugandan businesses, from ${formatUGX(BUSINESS.startingPrice)}. Book a free call.`,
 		title: "Website design and development",
 		place: "in Kampala",
-		lede: "Company websites, online shops and web apps for businesses across Uganda. Every site works on phones, has call and WhatsApp buttons, and is set up so Google can list it.",
+		lede: "Company websites, online shops and web apps, built for the moment someone looks you up on their phone. They can call or WhatsApp you from any page, and the site is set up so Google can list it.",
 		priceLine: `From ${formatUGX(BUSINESS.startingPrice)}, with a written quote before work starts.`,
 		price: { from: BUSINESS.startingPrice },
 		facts: [
 			{ value: `From ${formatUGX(BUSINESS.startingPrice)}`, label: "Starting price for a business website" },
 			{ value: "2 weeks to 3 months", label: "How long past projects have taken" },
-			{ value: "12 websites", label: "Built for clients in Uganda and abroad" },
+			{ value: "12 websites", label: "Live now, for clients in 3 countries" },
 		],
 		includesTitle: "What a website includes",
 		includes: [
@@ -87,11 +87,11 @@ export const servicePages = [
 		seoTitle: "Online Shop and E-Commerce Websites in Uganda",
 		seoDescription: "Online shop websites for businesses in Uganda: product pages with prices, a cart, WhatsApp orders and an editor for your team. See 4 live examples.",
 		title: "Online shop websites",
-		place: "in Uganda",
-		lede: "A shop your customers can browse on a phone, with prices in shillings, a cart, and WhatsApp for questions. Your team can add products and change prices without a developer.",
+		place: "your team can run",
+		lede: "Customers browse on a phone, fill a cart and ask questions on WhatsApp. Your team adds products and changes prices without calling a developer.",
 		priceLine: `Websites start from ${formatUGX(BUSINESS.startingPrice)}. The number of products and the ways to pay change the price.`,
 		facts: [
-			{ value: "4 live sites", label: "Shops, dealers and a repair business in Uganda" },
+			{ value: "4 live sites", label: "Shops, dealers and a repair business" },
 			{ value: "4 weeks", label: "To build the Galaxy Pet Store shop and the High Flyer Trading catalogue" },
 			{ value: "Your team", label: "Can change products and prices in a content editor" },
 		],
@@ -141,7 +141,7 @@ export const servicePages = [
 		seoDescription: "Website design for tour operators and safari companies, from Kampala. A page for each trip, prices and booking requests. See 4 live travel websites.",
 		title: "Websites for tour operators",
 		place: "and safari companies",
-		lede: "Travellers compare your trips, see what is included and send a request with their dates. 4 travel websites are already live, for companies in Uganda, Botswana and Burkina Faso.",
+		lede: "A traveller has your site open next to several others. Yours shows each trip, what’s included and a form for their dates, so asking you is easy. 4 travel websites are already live, in Uganda, Botswana and Burkina Faso.",
 		priceLine: `Websites start from ${formatUGX(BUSINESS.startingPrice)}. The number of trip pages and the kind of booking form change the price.`,
 		facts: [
 			{ value: "4 live sites", label: "Safari companies, a tour operator and a visitor guide" },
@@ -190,7 +190,7 @@ export const servicePages = [
 		seoDescription: "Logo design and branding in Kampala: your logo, colours and brand guidelines, so your business looks the same on your website, documents and signs.",
 		title: "Logo design and branding",
 		place: "in Kampala",
-		lede: "A logo, colours and brand guidelines, so your business looks the same everywhere: on your website, documents, signage and social media. For new businesses, and for businesses ready for a new look.",
+		lede: "Your website, documents, signs and social pages should look like one company. You get a logo, colours and a short guide to using them, so anyone who designs for you gets it right.",
 		priceLine: QUOTED,
 		/* TODO (owner): starting price, typical timeline, and the exact files a client receives. */
 		includesTitle: "What branding includes",
@@ -222,7 +222,7 @@ export const servicePages = [
 		seoDescription: "UI/UX design in Kampala for apps, customer portals and websites: planned around how people use them, then designed as screens that are simple to use.",
 		title: "UI/UX design for apps",
 		place: "and customer portals",
-		lede: "Screens for apps, portals and websites, planned around how people use them. You see a simple sketch of each screen first, then the finished design.",
+		lede: "People leave an app when they can’t work out the next step. Each screen starts as a simple sketch you can question, then becomes a finished design in your brand.",
 		priceLine: QUOTED,
 		explainer: {
 			q: "What does UI/UX mean?",
@@ -256,7 +256,7 @@ export const servicePages = [
 		seoDescription: "Business IT setup and support in Kampala: a review of how your team works, systems and software that fit, and someone to call when something stops working.",
 		title: "Business IT setup and support",
 		place: "in Kampala",
-		lede: "A review of how your team works, systems and software that fit, and day-to-day support after setup.",
+		lede: "When a system stops, so does the work. You get a review of how your team works, software that fits it, and someone to call when something breaks.",
 		priceLine: QUOTED,
 		includesTitle: "What IT support includes",
 		includes: [
