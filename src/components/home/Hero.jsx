@@ -11,7 +11,7 @@ export default function Hero() {
 					<b>Stop losing</b> <span>enquiries to</span> a slow site
 				</h1>
 				<p>
-					{BUSINESS.founder} designs and builds websites that open fast on a phone, so customers can call, order or book without waiting. For businesses in{" "}
+					{BUSINESS.name} designs and builds websites that open fast on a phone, so customers can call, order or book without waiting. For businesses in{" "}
 					{BUSINESS.country}, from {formatUGX(BUSINESS.startingPrice).replace(" ", "\u00a0")}.
 				</p>
 				<div className="go">
@@ -19,7 +19,7 @@ export default function Hero() {
 						Book a free call
 					</a>
 					<a className="btn btn-white" href={whatsappHref(`Hello ${FIRST}, I would like to talk about a project.`)} target="_blank" rel="noopener noreferrer">
-						WhatsApp {FIRST}
+						WhatsApp us
 					</a>
 				</div>
 			</div>
