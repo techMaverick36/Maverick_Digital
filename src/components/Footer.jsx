@@ -30,7 +30,7 @@ export default function Footer() {
 						<Link to="/" className="inline-block" aria-label={`${BUSINESS.name}, home`}>
 							<img src="/logo-stacked.svg" alt="" width="532" height="181" className="h-auto w-[176px]" />
 						</Link>
-						<p className="about-line">Website design, branding and IT support in {place}.</p>
+						<p className="about-line">Website design, branding and IT support, from {place}.</p>
 					</div>
 					<nav aria-label="Company">
 						<h2>Company</h2>

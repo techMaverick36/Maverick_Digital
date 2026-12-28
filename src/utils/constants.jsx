@@ -171,7 +171,7 @@ export const techStack = [
 export const projects = [
 	{
 		id: 10,
-		summary: "Itineraries across six West African countries.",
+		summary: "Travellers compare tours across 6 West African countries by length and price.",
 		title: "Djamana Tours & Travels",
 		slug: "djamana-tours",
 		sector: "Tours and travel",
@@ -189,7 +189,7 @@ export const projects = [
 		category: "web",
 		tags: ["Web Design", "Development", "Travel"],
 		description:
-			"A tour company website for guided trips across six West African countries, with destination guides, itineraries, festivals and custom trip planning.",
+			"A tour company website for guided trips across 6 West African countries, with destination guides, itineraries, festivals and custom trip planning.",
 		image: "/djamana.webp",
 		thumb: "/thumbs/djamana.webp",
 		/* TODO: add duration and tech once confirmed */
@@ -198,7 +198,7 @@ export const projects = [
 	},
 	{
 		id: 11,
-		summary: "Service pages and an online appointment form.",
+		summary: "Homeowners and Airbnb hosts book a clean by filling in one form.",
 		title: "Kaleef Kreations",
 		slug: "kaleef-kreations",
 		sector: "Home and Airbnb cleaning",
@@ -225,7 +225,7 @@ export const projects = [
 	},
 	{
 		id: 12,
-		summary: "A visitor guide with live time and weather at the line.",
+		summary: "Travellers check the time, daylight and weather at the line before they stop.",
 		title: "Uganda Equator",
 		slug: "uganda-equator",
 		sector: "Tourism",
@@ -252,7 +252,7 @@ export const projects = [
 	},
 	{
 		id: 13,
-		summary: "A page for each safari, with planning and booking forms.",
+		summary: "Travellers pick a safari and ask to book it from the same page.",
 		title: "Love Nature Safari & Beyond",
 		slug: "love-nature",
 		sector: "Safari tours",
@@ -279,7 +279,7 @@ export const projects = [
 	},
 	{
 		id: 14,
-		summary: "Safari pages with a booking request form.",
+		summary: "Travellers send their dates and the trips they want in one form.",
 		title: "Kalwizi Travel Agency",
 		slug: "kalwizi-travel",
 		sector: "Travel agency",
@@ -306,7 +306,7 @@ export const projects = [
 	},
 	{
 		id: 2,
-		summary: "Each service explained, with contact routes on every page.",
+		summary: "Importers see which services JOPE offers and ask for a quote straight away.",
 		title: "JOPE Forwarders Limited",
 		slug: "jope-forwarders",
 		sector: "Clearing and forwarding",
@@ -363,7 +363,7 @@ export const projects = [
 	// },
 	{
 		id: 9,
-		summary: "An online shop with grooming and boarding bookings.",
+		summary: "Customers fill a cart, or book grooming and boarding, without phoning the shop.",
 		title: "Galaxy Pet Store",
 		slug: "galaxy-pet-store",
 		sector: "Retail and pet care",
@@ -395,7 +395,7 @@ export const projects = [
 	},
 	{
 		id: 5,
-		summary: "Programme pages, donations and partner sign-ups.",
+		summary: "Visitors read about the programmes, then donate or sign up as partners.",
 		title: "Acts of Love Empowerment Foundation",
 		slug: "acts-of-love-foundation",
 		sector: "Non-profit",
@@ -425,7 +425,7 @@ export const projects = [
 	},
 	{
 		id: 7,
-		summary: "A video showcase with one-tap WhatsApp chat.",
+		summary: "Customers watch a repair on video, then ask about theirs on WhatsApp.",
 		title: "RAC Gadgets",
 		slug: "rac-gadgets",
 		sector: "Electronics sales and repair",
@@ -433,7 +433,7 @@ export const projects = [
 		/* Case study page (/work/rac-gadgets) */
 		brief: "RAC Gadgets sells gadgets and repairs devices. The business needed a website that shows its work on video and turns visitors into WhatsApp conversations.",
 		built: [
-			"A showcase of unboxing and repair videos",
+			"Unboxing and repair videos",
 			"Service pages",
 			"Customer reviews",
 			"One-tap WhatsApp chat",
@@ -452,7 +452,7 @@ export const projects = [
 	},
 	{
 		id: 8,
-		summary: "Scholarship listings and a guided application path.",
+		summary: "Students find a scholarship, check the requirements and apply step by step.",
 		title: "StudyInChinaNow",
 		slug: "studyinchinanow",
 		sector: "Education",
@@ -481,7 +481,7 @@ export const projects = [
 	},
 	{
 		id: 6,
-		summary: "A product catalogue the client updates in-house.",
+		summary: "The shop’s own team adds and updates the products.",
 		title: "High Flyer Trading Limited",
 		slug: "high-flyer-trading",
 		sector: "Home appliance retail",
@@ -509,7 +509,7 @@ export const projects = [
 	},
 	{
 		id: 1,
-		summary: "A product gallery and dealer details.",
+		summary: "Buyers look through the tricycles and parts, then contact the dealer.",
 		title: "Kainiu Investments Limited",
 		slug: "kainiu-investments",
 		sector: "Tricycles and spare parts",

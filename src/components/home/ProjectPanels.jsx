@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 import { panelProjects, placeLine, projects, shortTitle } from "../../utils/constants";
 
 const FACTS = [
-	{ value: `${projects.length} websites`, label: "Built for clients in Uganda and abroad, including Botswana and Burkina Faso" },
-	{ value: "2 weeks", label: "Quickest project so far. Larger ones took up to 3 months." },
-	{ value: "1 business day", label: "Reply time" },
-	{ value: "Free", label: "First 30-minute call, with no obligation" },
+	{ value: `${projects.length} websites`, label: "Live now, for clients in 3 countries" },
+	{ value: "2 weeks", label: "The quickest so far. The longest took 3 months." },
+	{ value: "1 business day", label: "To hear back from us" },
+	{ value: "Free", label: "The first call. It takes 30 minutes." },
 ];
 
 /* Five client projects, one open at a time, then four facts. */

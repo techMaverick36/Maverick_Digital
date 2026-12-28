@@ -6,11 +6,11 @@ export default function Hero() {
 		<section className="hero" aria-labelledby="hero-title">
 			<div className="say">
 				<h1 id="hero-title">
-					<b>Stop losing</b> <span>enquiries to</span> a slow site
+					<b>Look as good</b> <span>as the work</span> you do
 				</h1>
 				<p>
-					{BUSINESS.name} designs and builds websites for businesses in {BUSINESS.country}. They open fast on a phone, so customers can call, order or book
-					without waiting.
+					Your work is good. Your website should make that clear in the first minute. Maverick designs websites, brands and systems for businesses that
+					care how they come across.
 				</p>
 				<div className="go">
 					<a className="btn" href="#book">

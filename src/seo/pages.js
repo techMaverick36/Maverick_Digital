@@ -37,7 +37,7 @@ const upperFirst = (t) => t[0].toUpperCase() + t.slice(1);
 
 export const homeMeta = {
 	title: "Web Design Company in Kampala, Uganda",
-	description: `Web design company in Kampala. Professional websites, online shops and branding for Ugandan businesses, from ${formatUGX(BUSINESS.startingPrice)}. Book a free call.`,
+	description: `Web design company in Kampala, Uganda, for businesses at home and abroad. Websites, online shops and branding, from ${formatUGX(BUSINESS.startingPrice)}. Book a free call.`,
 	path: "/",
 	faq: FAQ,
 };
@@ -158,7 +158,7 @@ const organization = (site, image) => ({
 	url: site,
 	logo: `${site}/brand-mark.png`,
 	image,
-	description: "Web design company in Kampala: websites, online shops, branding and digital services for businesses across Uganda.",
+	description: "Web design company in Kampala, Uganda: websites, online shops, branding, app design and IT support for businesses at home and abroad.",
 	email: BUSINESS.email,
 	telephone: BUSINESS.phones[0].tel,
 	priceRange: `From ${formatUGX(BUSINESS.startingPrice)}`,

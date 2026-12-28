@@ -1,11 +1,11 @@
 import SketchSlider from "../SketchSlider";
 
 const STEPS = [
-	{ title: "Free call", text: "30 minutes on your business, goals and budget." },
-	{ title: "Written quote", text: "Scope, timeline and fee. Work starts when you approve it." },
-	{ title: "Design", text: "Your pages, shared for feedback." },
-	{ title: "Build", text: "Tested on phones and computers." },
-	{ title: "Launch", text: "Live, with the Google basics in place." },
+	{ title: "Free call", text: "30 minutes about your business and the work you do." },
+	{ title: "Written quote", text: "What you get, when, and for how much. Work starts when you approve it." },
+	{ title: "Design", text: "Your pages, ready for you to comment on." },
+	{ title: "Build", text: "Made, then tested on phones and computers." },
+	{ title: "Launch", text: "Your site goes live, set up so Google can list it." },
 	{ title: "Support", text: "Updates and improvements after launch." },
 ];
 
@@ -16,7 +16,8 @@ export default function Process() {
 				<div>
 					<h2 id="process-title">See your design before it’s built</h2>
 					<p className="sub">
-						Drag across the Kaleef Kreations homepage to compare a layout sketch with the finished site. Nothing gets built until you approve the design.
+						Drag across the Kaleef Kreations homepage to go from a layout sketch to the finished site. You see your own design before anything is built, and
+						you can ask for changes.
 					</p>
 				</div>
 				<SketchSlider />

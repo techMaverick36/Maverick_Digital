@@ -11,11 +11,11 @@ export default function Portfolio() {
 		<Page meta={portfolioMeta}>
 			<section className="head in grey">
 				<h1>
-					{projects.length} websites <span>for businesses</span> in Uganda and beyond
+					{projects.length} businesses <span>and the websites</span> built for them
 				</h1>
 				<div className="head-side">
 					<p className="intro">
-						Every website here was designed and built by Maverick Digital Hub, and every one is live. Clients are in Uganda, Botswana and Burkina Faso.
+						Every one is live, for clients in Uganda, Botswana and Burkina Faso. Start with the kind of business closest to yours.
 					</p>
 					<ul className="jump" aria-label="Jump to a type of business">
 						{workGroups.map((g) => (
@@ -46,7 +46,7 @@ export default function Portfolio() {
 				</section>
 			))}
 
-			<CtaPanel title="Tell us what your business does" topic="Website" />
+			<CtaPanel title="Show us what you do" topic="Website" />
 		</Page>
 	);
 }

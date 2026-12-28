@@ -612,7 +612,7 @@ export default function Booking() {
 					<h2 id="book-title">
 						Book your <span>free call</span>
 					</h2>
-					<p className="sub">It takes 30 minutes. You leave with a clear recommendation and an idea of the cost.</p>
+					<p className="sub">Show us what you do. After 30 minutes you have a recommendation and an idea of the cost. What happens next is up to you.</p>
 					<p className="chat">
 						Prefer to chat?{" "}
 						<a className="text-link num" href={whatsappHref("Hello, I would like to talk about a project.")} target="_blank" rel="noopener noreferrer">

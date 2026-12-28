@@ -38,7 +38,20 @@ A founder-led, partner-backed studio: Martin Ssemugabi (founder) leads every pro
 ## Brand Commitments
 
 - Name: Maverick Digital Hub. Brand colours are blue, white, and black (azure #1a8cf0). Logo (2026-12-24): the M of "Maverick" has a mouse pointer as its left leg; master files in `brand/`. Never set the M mark beside the full name, it reads as a double M.
-- Voice: warm, confident, plain English that sells outcomes to business owners without jargon; no exclamation marks, no hype words.
+- Voice: warm, confident, plain English that sells outcomes to business owners without jargon; no exclamation marks, no hype words. The site speaks as the company ("us", "Maverick"). The founder is named in the About section, on guides as author, and on the photo (owner, 2026-12-28).
+- Audience of the copy: a business in any country (owner, 2026-12-28). Kampala and Uganda appear as the company's location, in Google titles, and in guides about Uganda. The starting price stays out of the hero and services section.
+- Thread: the homepage title is "Look as good as the work you do" (owner chose this voice, 2026-12-28). Every section follows from it: what people see, 12 businesses shown properly, your design, the price, the person, the questions, "show us what you do".
+- Copy checklist. A line that fails one of these gets rewritten:
+  1. Swap: a competitor could not put their name on it.
+  2. Reader first: it starts with the client or their customer.
+  3. Thread: it follows from the title, or answers the next question in the reader's head.
+  4. Picture: it names something you can see (a phone, a form, a sign).
+  5. Proof: it can be checked on the site. Nothing invented.
+  6. Open door: a business in any country feels addressed.
+     Neutral tone: it starts from respect for the client's work. No scare lines and no lists of what is wrong with their business.
+  7. Out loud: a person would say it.
+  8. Next step: the reader knows what happens after the click.
+  9. Short: no word can go without losing meaning.
 - Standing direction (owner approved the homepage preview, version 5, on 2026-12-24): a company site that is also a portfolio and an information site, with the right information visible at a glance. The M and V shapes from the logo carry the layout, with the founder standing inside the M. Only the founder appears as a person; no stock people on the home page. Every page is written into its HTML at build time so search engines and AI tools can read it. The work, case study, guide and service pages use the same style (2026-12-24).
 - Case study pages: only facts visible on the client's live site or confirmed by the owner. Notes and close-up crops are in `src/content/work.js`.
 - Guides: each one opens with a direct answer of 40 to 60 words, because search engines and AI tools quote it. Prices from other companies stay out until the owner confirms them.

@@ -4,7 +4,7 @@
 	.site {
 		h2 {
 			font-size: clamp(2.5rem, 5vw, 4.4rem);
-			line-height: 0.94;
+			line-height: 1.05;
 		}
 
 		h2 span {
@@ -274,7 +274,7 @@
 
 		.guide-list h3 {
 			font-size: 1.75rem;
-			line-height: 0.98;
+			line-height: 1.05;
 		}
 
 		.guide-list a:hover {

@@ -9,11 +9,11 @@ export default function Questions() {
 		<section className="sec in grey" id="guides" aria-label="Common questions and guides">
 			<div className="qa">
 				<div id="faq">
-					<h2>Common questions</h2>
+					<h2>Questions before you book</h2>
 					<FaqList items={FAQ} />
 				</div>
 				<div>
-					<h2>Guides</h2>
+					<h2>Guides worth reading first</h2>
 					<GuideList guides={guides.slice(0, 5)} />
 					<Link className="text-link" to="/guides">
 						See all {guides.length} guides

@@ -13,12 +13,11 @@ export default function About() {
 				<div>
 					<h2 id="about-title">One contact from first call to launch</h2>
 					<p>
-						{BUSINESS.founder} founded {BUSINESS.name} to help Ugandan businesses show up online with the same quality they bring to their work.
+						{BUSINESS.founder} founded {BUSINESS.name} to help businesses show up online with the same quality they bring to their work.
 					</p>
 					{/* True for solo projects and for larger builds with partner developers (see PRODUCT.md, Positioning). */}
 					<p>
-						The person you first speak to leads your project, and looks after it once it is live. Nothing gets lost between a salesperson and a
-						developer.
+						You explain your business once, to the person who leads your project. That same person looks after the site once it’s live.
 					</p>
 				</div>
 			</div>

@@ -4,7 +4,7 @@ import { BUSINESS, whatsappHref } from "../utils/business";
 import { bookHref } from "../utils/bookingEvents";
 
 /* Last section of every inner page: book (with a topic preselected) or WhatsApp. The M stands on the blue contact strip. */
-export default function CtaPanel({ title, text = "A free 30-minute call. You leave with a clear recommendation and an idea of the cost.", topic, message = "Hello, I would like to talk about a project." }) {
+export default function CtaPanel({ title, text = "The first call is free and takes 30 minutes. You leave with a recommendation and an idea of the cost.", topic, message = "Hello, I would like to talk about a project." }) {
 	return (
 		<section className="cta dark in" aria-labelledby="cta-title">
 			<div>
