@@ -1,8 +1,6 @@
 import FounderM from "../FounderM";
 import { BUSINESS, whatsappHref } from "../../utils/business";
 
-const FIRST = BUSINESS.founder.split(" ")[0];
-
 export default function Hero() {
 	return (
 		<section className="hero" aria-labelledby="hero-title">
@@ -18,7 +16,7 @@ export default function Hero() {
 					<a className="btn" href="#book">
 						Book a free call
 					</a>
-					<a className="btn btn-white" href={whatsappHref(`Hello ${FIRST}, I would like to talk about a project.`)} target="_blank" rel="noopener noreferrer">
+					<a className="btn btn-white" href={whatsappHref("Hello, I would like to talk about a project.")} target="_blank" rel="noopener noreferrer">
 						WhatsApp us
 					</a>
 				</div>

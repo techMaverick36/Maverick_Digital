@@ -39,7 +39,7 @@ export default function Guides() {
 				</ul>
 			</section>
 
-			<CtaPanel title="Ask Martin your question" text="Book a free 30-minute call, or send it on WhatsApp." message="Hello Martin, I have a question about my website." />
+			<CtaPanel title="Ask us your question" text="Book a free 30-minute call, or send it on WhatsApp." message="Hello, I have a question about my website." />
 		</Page>
 	);
 }

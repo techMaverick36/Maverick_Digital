@@ -17,7 +17,6 @@ import { BUSINESS, formatUGX } from "../utils/business.js";
  */
 
 const START = formatUGX(BUSINESS.startingPrice);
-const FIRST = BUSINESS.founder.split(" ")[0];
 
 export const guides = [
 	{
@@ -96,7 +95,7 @@ export const guides = [
 			{
 				heading: "How Maverick prices a website",
 				paragraphs: [
-					`It starts with a free 30-minute call with ${FIRST} about your business and what the website needs to do. After the call you get a written quote with the scope, the timeline and the fee.`,
+					"It starts with a free 30-minute call about your business and what the website needs to do. After the call you get a written quote with the scope, the timeline and the fee.",
 				],
 				link: { to: "/services/web-design", label: "See what a website includes" },
 			},
@@ -516,7 +515,7 @@ export const guides = [
 						["Nobody can update it, or nobody has the login", "Often a new website, on accounts your company owns"],
 					],
 				},
-				after: [`A free website review with ${FIRST} tells you which one you need and what it would cost.`],
+				after: ["A free website review tells you which one you need and what it would cost."],
 			},
 		],
 		faqs: [
@@ -614,7 +613,7 @@ export const guides = [
 		faqs: [
 			{
 				q: "Do I need to write the website text myself?",
-				a: `No. Send what you have, even rough notes. At Maverick, ${FIRST} tells you exactly what to prepare and helps shape the text for your pages.`,
+				a: "No. Send what you have, even rough notes. Maverick tells you exactly what to prepare and helps shape the text for your pages.",
 			},
 			{
 				q: "What if I don’t have a logo?",

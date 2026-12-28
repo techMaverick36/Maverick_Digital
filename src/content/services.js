@@ -23,7 +23,6 @@ import { BUSINESS, formatUGX } from "../utils/business.js";
  *   guides: slugs from content/guides.js that help with this service
  */
 
-const FIRST = BUSINESS.founder.split(" ")[0];
 const QUOTED = "Priced in a written quote after a free 30-minute call.";
 
 export const servicePages = [
@@ -74,7 +73,7 @@ export const servicePages = [
 			},
 			{
 				q: "What do you need from me?",
-				a: `Your logo, the text and photos you already have, and one person who can approve the design. ${FIRST} tells you exactly what else to prepare and helps shape the text.`,
+				a: "Your logo, the text and photos you already have, and one person who can approve the design. Maverick tells you exactly what else to prepare and helps shape the text.",
 			},
 		],
 		guides: ["website-cost-in-uganda", "how-long-does-a-website-take", "before-you-hire-a-web-designer"],

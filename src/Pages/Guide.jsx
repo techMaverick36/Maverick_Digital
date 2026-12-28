@@ -163,7 +163,7 @@ export default function Guide() {
 				</div>
 			</section>
 
-			<CtaPanel title={g.topic === "Website review" ? "Get a free website review" : "Talk it through with Martin"} topic={g.topic} message={`Hello Martin, I read your guide “${g.title}” and have a question.`} />
+			<CtaPanel title={g.topic === "Website review" ? "Get a free website review" : "Talk it through with us"} topic={g.topic} message={`Hello, I read your guide “${g.title}” and have a question.`} />
 		</Page>
 	);
 }

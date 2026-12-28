@@ -13,11 +13,9 @@ import { serviceMeta } from "../seo/pages";
 import { BUSINESS } from "../utils/business";
 import { bookHref } from "../utils/bookingEvents";
 
-const FIRST = BUSINESS.founder.split(" ")[0];
-
 /* How every service starts: it answers "what am I committing to?" */
 const START_STEPS = [
-	{ title: "Free call", text: `A 30-minute call or meeting with ${FIRST} about your business and what you need.` },
+	{ title: "Free call", text: "A 30-minute call or meeting about your business and what you need." },
 	{ title: "Written quote", text: "The scope, timeline and fee, in writing." },
 	{ title: "Your approval", text: "Work starts after you agree the quote." },
 ];
@@ -161,7 +159,7 @@ export default function ServicePage() {
 				</ul>
 			</section>
 
-			<CtaPanel title="Tell Martin what you need" topic={s.topic} message={`Hello Martin, I would like to ask about ${s.ask}.`} />
+			<CtaPanel title="Tell us what you need" topic={s.topic} message={`Hello, I would like to ask about ${s.ask}.`} />
 		</Page>
 	);
 }
